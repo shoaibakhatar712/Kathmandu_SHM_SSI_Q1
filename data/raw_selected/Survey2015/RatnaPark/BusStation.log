@@ -1,0 +1,136 @@
+### Parameters ###
+SIGNAL FILE NAME = XX.STN01..HNZ.D.2015.335.105000.SAC
+FROM TIME TYPE = 0
+FROM TIME TEXT = 2 m
+TO TIME TYPE = 0
+TO TIME TEXT = 26 m
+USE FIRST PICK ONLY = n
+WINDOW MIN LENGTH (s) = 30
+WINDOW MAX LENGTH (s) = 50
+WINDOW LENGTH TYPE (at least/exactly/freq. dep.) = exactly
+DO BAD SAMPLE TOLERANCE (y/n) = n
+BAD SAMPLE TOLERANCE (s) = 0
+DO WINDOW OVERLAP (y/n) = n
+WINDOW OVERLAP (%) = 5
+DO BAD SAMPLE THRESHOLD (y/n) = n
+BAD SAMPLE THRESHOLD (%) = 99
+ANTI-TRIGGERING ON RAW SIGNAL (y/n) = y
+USED RAW COMPONENTS = y, y, y, n, y
+RAW STA (s) = 2
+RAW LTA (s) = 30
+RAW MIN SLTA = 0.3
+RAW MAX SLTA = 2
+ANTI-TRIGGERING ON FILTERED SIGNAL (y/n) = n
+FILTER TYPE (low pass/high pass/band pass/band reject) = low pass
+FILTER METHOD (butterworth/taper) = taper
+FILTER MIN FREQUENCY (Hz) = 5
+FILTER MAX FREQUENCY (Hz) = 10
+FILTER CAUSAL (y/n) = n
+FILTER ORDER = 1
+FILTER WIDTH = 0.1
+USED FILTERED COMPONENTS = y, y, y, n, y
+FILTERED STA (s) = 1
+FILTERED LTA (s) = 30
+FILTERED MIN SLTA = 0.2
+FILTERED MAX SLTA = 2.5
+SMOOTHING TYPE (konno & ohmachi/constant band/proportional/no smoothing) = konno & ohmachi
+SMOOTHING CONSTANT = 40.00
+DO COSINE TAPER = true
+TAPER WIDTH = 5
+DO HIGH PASS = false
+HIGH PASS FREQUENCY = 1
+MINIMUM FREQUENCY = 0.05
+MAXIMUM FREQUENCY = 20
+INVERSED FREQUENCY = n
+SAMPLES NUMBER FREQUENCY = 100
+SAMPLING TYPE FREQUENCY (0=log, 1=linear)= 0
+HORIZONTAL COMPONENTS = Squared
+HORIZONTAL AZIMUTH = 0
+### End Parameters ###
+### Windowing Log ###
+Automatic windowing
+Adding window from 120 to 150 s.
+Adding window from 150.01 to 180.01 s.
+Adding window from 180.02 to 210.02 s.
+Adding window from 232.64 to 262.64 s.
+Adding window from 262.65 to 292.65 s.
+Adding window from 292.66 to 322.66 s.
+Adding window from 322.67 to 352.67 s.
+Adding window from 352.68 to 382.68 s.
+Adding window from 420.55 to 450.55 s.
+Adding window from 450.56 to 480.56 s.
+Adding window from 493.97 to 523.97 s.
+Adding window from 523.98 to 553.98 s.
+Adding window from 614.97 to 644.97 s.
+Adding window from 644.98 to 674.98 s.
+Adding window from 674.99 to 704.99 s.
+Adding window from 705 to 735 s.
+Adding window from 735.01 to 765.01 s.
+Adding window from 765.02 to 795.02 s.
+Adding window from 846.66 to 876.66 s.
+Adding window from 876.67 to 906.67 s.
+Adding window from 937.88 to 967.88 s.
+Adding window from 967.89 to 997.89 s.
+Adding window from 997.9 to 1027.9 s.
+Adding window from 1027.91 to 1057.91 s.
+Adding window from 1057.92 to 1087.92 s.
+Adding window from 1087.93 to 1117.93 s.
+Adding window from 1117.94 to 1147.94 s.
+Adding window from 1147.95 to 1177.95 s.
+Adding window from 1177.96 to 1207.96 s.
+Adding window from 1207.97 to 1237.97 s.
+Adding window from 1237.98 to 1267.98 s.
+Adding window from 1267.99 to 1297.99 s.
+Adding window from 1298 to 1328 s.
+Adding window from 1328.01 to 1358.01 s.
+Adding window from 1358.02 to 1388.02 s.
+Adding window from 1388.03 to 1418.03 s.
+Adding window from 1418.04 to 1448.04 s.
+Adding window from 1468.75 to 1498.75 s.
+Adding window from 1498.76 to 1528.76 s.
+Adding window from 1528.77 to 1558.77 s.
+Removing window from 614.97 to 644.97 s.
+Removing window from 352.68 to 382.68 s.
+Removing window from 1147.95 to 1177.95 s.
+Removing window from 493.97 to 523.97 s.
+### End Windowing Log ###
+### Time Windows ###
+# Number= 36
+# Start time 	 End Time 	 Window length
+120	150	30
+150.01	180.01	30
+180.02	210.02	30
+232.64	262.64	30
+262.65	292.65	30
+292.66	322.66	30
+322.67	352.67	30
+420.55	450.55	30
+450.56	480.56	30
+523.98	553.98	30
+644.98	674.98	30
+674.99	704.99	30
+705	735	30
+735.01	765.01	30
+765.02	795.02	30
+846.66	876.66	30
+876.67	906.67	30
+937.88	967.88	30
+967.89	997.89	30
+997.9	1027.9	30
+1027.91	1057.91	30
+1057.92	1087.92	30
+1087.93	1117.93	30
+1117.94	1147.94	30
+1177.96	1207.96	30
+1207.97	1237.97	30
+1237.98	1267.98	30
+1267.99	1297.99	30
+1298	1328	30
+1328.01	1358.01	30
+1358.02	1388.02	30
+1388.03	1418.03	30
+1418.04	1448.04	30
+1468.75	1498.75	30
+1498.76	1528.76	30
+1528.77	1558.77	30
+### End Time Windows ###

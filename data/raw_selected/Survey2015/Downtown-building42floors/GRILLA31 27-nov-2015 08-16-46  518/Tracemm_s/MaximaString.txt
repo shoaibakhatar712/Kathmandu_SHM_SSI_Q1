@@ -1,0 +1,4 @@
+Max. NS -0.02715 [mm/s]   at sample  11746
+Max. EW 0.02501 [mm/s]   at sample  44607
+Max. Z 0.04703 [mm/s]   at sample  124449
+

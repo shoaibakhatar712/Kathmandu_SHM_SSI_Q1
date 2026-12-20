@@ -1,0 +1,971 @@
+{
+  "grilla31_trc_vs_dat_coherence": {
+    "NS": {
+      "n_samples_trc": 138240,
+      "n_samples_dat": 138240,
+      "median_coherence_1_30Hz": 0.998911
+    },
+    "EW": {
+      "n_samples_trc": 138240,
+      "n_samples_dat": 138240,
+      "median_coherence_1_30Hz": 0.999046
+    },
+    "Z": {
+      "n_samples_trc": 138240,
+      "n_samples_dat": 138240,
+      "median_coherence_1_30Hz": 0.999741
+    }
+  },
+  "report2015_spettriNepal": {
+    "file": "Report2015\\spettriNepal_copy.xlsx",
+    "sheet": "spettriNepal.xls",
+    "n_rows": 201,
+    "T_min_s": 0.0,
+    "T_max_s": 4.000000000000003,
+    "dT_s": 0.020000000000000018,
+    "columns": [
+      "X",
+      "KTP_N",
+      "KTP_E",
+      "PTN_N",
+      "PTN_E",
+      "THM_N",
+      "THM_E",
+      "TVU_N",
+      "TVN_E"
+    ],
+    "peak_psa_cm_s2": {
+      "KTP_N": 574.76,
+      "KTP_E": 951.29,
+      "PTN_N": 444.74,
+      "PTN_E": 351.05,
+      "THM_N": 551.8,
+      "THM_E": 515.18,
+      "TVU_N": 669.16,
+      "TVN_E": 769.7
+    },
+    "peak_T_s": {
+      "KTP_N": 0.26,
+      "KTP_E": 0.26,
+      "PTN_N": 0.44,
+      "PTN_E": 1.38,
+      "THM_N": 3.92,
+      "THM_E": 4.0,
+      "TVU_N": 1.36,
+      "TVN_E": 0.7
+    }
+  },
+  "subsoil_models": [
+    {
+      "file": "Survey2015\\BH2-borehole\\Continuous Site Default 04-12-2015 07-09-48 14-Sep-2017 14-33-37  811\\SubsoilModel.dat",
+      "size_bytes": 176,
+      "fmin_hz": 1.0,
+      "fmax_hz": 50.0,
+      "df_hz": 0.1,
+      "n_layers": 4,
+      "layers": [
+        {
+          "layer": 1,
+          "thickness_m": 2.0,
+          "Vp_m_s": 291.88,
+          "Vs_m_s": 114.0,
+          "rho_g_cm3": 1.7
+        },
+        {
+          "layer": 2,
+          "thickness_m": 13.0,
+          "Vp_m_s": 467.99,
+          "Vs_m_s": 164.0,
+          "rho_g_cm3": 2.4
+        },
+        {
+          "layer": 3,
+          "thickness_m": 65.0,
+          "Vp_m_s": 742.38,
+          "Vs_m_s": 243.0,
+          "rho_g_cm3": 2.4
+        },
+        {
+          "layer": 4,
+          "thickness_m": 0.0,
+          "Vp_m_s": 1567.08,
+          "Vs_m_s": 582.0,
+          "rho_g_cm3": 2.2
+        }
+      ]
+    },
+    {
+      "file": "Survey2015\\BH2-borehole\\GRILLA07 9-dic-2015 15-23-27  695\\SubsoilModel.dat",
+      "size_bytes": 176,
+      "fmin_hz": 0.0,
+      "fmax_hz": 64.0,
+      "df_hz": 0.1,
+      "n_layers": 3,
+      "layers": [
+        {
+          "layer": 1,
+          "thickness_m": 2.5,
+          "Vp_m_s": 514.08,
+          "Vs_m_s": 155.0,
+          "rho_g_cm3": 1.6
+        },
+        {
+          "layer": 2,
+          "thickness_m": 79.5,
+          "Vp_m_s": 1172.77,
+          "Vs_m_s": 230.0,
+          "rho_g_cm3": 1.9
+        },
+        {
+          "layer": 3,
+          "thickness_m": 0.0,
+          "Vp_m_s": 1420.6,
+          "Vs_m_s": 465.0,
+          "rho_g_cm3": 2.2
+        }
+      ]
+    },
+    {
+      "file": "Survey2015\\Downtown-building42floors\\DTPalace\\GRILLA92 27-nov-2015 09-25-36  828\\SubsoilModel.dat",
+      "size_bytes": 176,
+      "fmin_hz": 0.0,
+      "fmax_hz": 64.0,
+      "df_hz": 0.1,
+      "n_layers": 4,
+      "layers": [
+        {
+          "layer": 1,
+          "thickness_m": 156.0,
+          "Vp_m_s": 686.0,
+          "Vs_m_s": 280.0,
+          "rho_g_cm3": 1.8
+        },
+        {
+          "layer": 2,
+          "thickness_m": 170.0,
+          "Vp_m_s": 1225.0,
+          "Vs_m_s": 500.0,
+          "rho_g_cm3": 0.4
+        },
+        {
+          "layer": 3,
+          "thickness_m": 790.0,
+          "Vp_m_s": 2558.0,
+          "Vs_m_s": 950.0,
+          "rho_g_cm3": 2.0
+        },
+        {
+          "layer": 4,
+          "thickness_m": 0.0,
+          "Vp_m_s": 0.0,
+          "Vs_m_s": 0.0,
+          "rho_g_cm3": 2.2
+        }
+      ]
+    },
+    {
+      "file": "Survey2015\\MotherHood\\GRILLA05 9-dic-2015 15-21-47  431\\SubsoilModel.dat",
+      "size_bytes": 144,
+      "fmin_hz": 0.0,
+      "fmax_hz": 64.0,
+      "df_hz": 0.1,
+      "n_layers": 3,
+      "layers": [
+        {
+          "layer": 1,
+          "thickness_m": 8.0,
+          "Vp_m_s": 464.33,
+          "Vs_m_s": 140.0,
+          "rho_g_cm3": 1.8
+        },
+        {
+          "layer": 2,
+          "thickness_m": 41.0,
+          "Vp_m_s": 1223.76,
+          "Vs_m_s": 240.0,
+          "rho_g_cm3": 1.9
+        },
+        {
+          "layer": 3,
+          "thickness_m": 0.0,
+          "Vp_m_s": 1222.02,
+          "Vs_m_s": 400.0,
+          "rho_g_cm3": 2.1
+        }
+      ]
+    },
+    {
+      "file": "Survey2015\\NSET\\Continuous Site Default 04-12-2015 05-33-56 26-May-2017 18-12-12  174\\SubsoilModel.dat",
+      "size_bytes": 176,
+      "fmin_hz": 1.0,
+      "fmax_hz": 50.0,
+      "df_hz": 0.1,
+      "n_layers": 4,
+      "layers": [
+        {
+          "layer": 1,
+          "thickness_m": 5.5,
+          "Vp_m_s": 342.93,
+          "Vs_m_s": 140.0,
+          "rho_g_cm3": 1.7
+        },
+        {
+          "layer": 2,
+          "thickness_m": 43.0,
+          "Vp_m_s": 626.29,
+          "Vs_m_s": 205.0,
+          "rho_g_cm3": 2.3
+        },
+        {
+          "layer": 3,
+          "thickness_m": 135.5,
+          "Vp_m_s": 1293.48,
+          "Vs_m_s": 390.0,
+          "rho_g_cm3": 2.4
+        },
+        {
+          "layer": 4,
+          "thickness_m": 0.0,
+          "Vp_m_s": 1615.55,
+          "Vs_m_s": 600.0,
+          "rho_g_cm3": 2.2
+        }
+      ]
+    },
+    {
+      "file": "Survey2015\\NSET\\GRILLA06 9-dic-2015 15-23-11  500\\SubsoilModel.dat",
+      "size_bytes": 176,
+      "fmin_hz": 0.0,
+      "fmax_hz": 64.0,
+      "df_hz": 0.1,
+      "n_layers": 3,
+      "layers": [
+        {
+          "layer": 1,
+          "thickness_m": 6.0,
+          "Vp_m_s": 500.81,
+          "Vs_m_s": 151.0,
+          "rho_g_cm3": 1.5
+        },
+        {
+          "layer": 2,
+          "thickness_m": 69.0,
+          "Vp_m_s": 1682.68,
+          "Vs_m_s": 330.0,
+          "rho_g_cm3": 1.8
+        },
+        {
+          "layer": 3,
+          "thickness_m": 0.0,
+          "Vp_m_s": 1108.98,
+          "Vs_m_s": 363.0,
+          "rho_g_cm3": 2.0
+        }
+      ]
+    }
+  ],
+  "ratna_mod_curvaBH2": [
+    {
+      "depth_m": 0.0,
+      "Vs_m_s": 147.5
+    },
+    {
+      "depth_m": 23.8,
+      "Vs_m_s": 147.5
+    },
+    {
+      "depth_m": 23.8,
+      "Vs_m_s": 337.2
+    },
+    {
+      "depth_m": 111.0,
+      "Vs_m_s": 337.2
+    },
+    {
+      "depth_m": 111.0,
+      "Vs_m_s": 501.0
+    },
+    {
+      "depth_m": 120.0,
+      "Vs_m_s": 501.0
+    }
+  ],
+  "overlaps": [
+    {
+      "campaign": "Survey2015_Tromino",
+      "site_a": "BH2-borehole",
+      "file_a": "Continuous Site Default 04-12-2015 07-09-48.trc",
+      "label_a": "",
+      "site_b": "TimeCollege-building",
+      "file_b": "GRILLA46.trc",
+      "label_b": "TimeCollage1p",
+      "overlap_start": "2015-12-04T07:09:48",
+      "overlap_end": "2015-12-04T07:22:36",
+      "overlap_s": 768.0,
+      "same_site": false
+    },
+    {
+      "campaign": "Survey2015_Tromino",
+      "site_a": "BH2-borehole",
+      "file_a": "Continuous Site Default 04-12-2015 07-09-48.trc",
+      "label_a": "",
+      "site_b": "TimeCollege-building",
+      "file_b": "GRILLA47.trc",
+      "label_b": "TimeCollage3p",
+      "overlap_start": "2015-12-04T07:26:45",
+      "overlap_end": "2015-12-04T07:39:51",
+      "overlap_s": 786.0,
+      "same_site": false
+    },
+    {
+      "campaign": "Survey2015_Tromino",
+      "site_a": "BH2-borehole",
+      "file_a": "Continuous Site Default 04-12-2015 07-40-06.trc",
+      "label_a": "",
+      "site_b": "TimeCollege-building",
+      "file_b": "GRILLA47.trc",
+      "label_b": "TimeCollage3p",
+      "overlap_start": "2015-12-04T07:40:06",
+      "overlap_end": "2015-12-04T07:44:45",
+      "overlap_s": 279.0,
+      "same_site": false
+    },
+    {
+      "campaign": "Survey2015_Tromino",
+      "site_a": "BH2-borehole",
+      "file_a": "Continuous Site Default 04-12-2015 07-40-06.trc",
+      "label_a": "",
+      "site_b": "TimeCollege-building",
+      "file_b": "GRILLA48.trc",
+      "label_b": "TimeCollage5p",
+      "overlap_start": "2015-12-04T07:46:12",
+      "overlap_end": "2015-12-04T07:58:40",
+      "overlap_s": 748.0,
+      "same_site": false
+    },
+    {
+      "campaign": "Survey2015_Tromino",
+      "site_a": "BH2-borehole",
+      "file_a": "GRILLA07.trc",
+      "label_a": "Nset2misura",
+      "site_b": "TimeCollege-building",
+      "file_b": "GRILLA48.trc",
+      "label_b": "TimeCollage5p",
+      "overlap_start": "2015-12-04T07:59:13",
+      "overlap_end": "2015-12-04T08:02:12",
+      "overlap_s": 179.0,
+      "same_site": false
+    },
+    {
+      "campaign": "Survey2015_Tromino",
+      "site_a": "BH2-borehole",
+      "file_a": "GRILLA07.trc",
+      "label_a": "Nset2misura",
+      "site_b": "TimeCollege-building",
+      "file_b": "GRILLA49.trc",
+      "label_b": "TimeCollage7p",
+      "overlap_start": "2015-12-04T08:03:28",
+      "overlap_end": "2015-12-04T08:19:28",
+      "overlap_s": 960.0,
+      "same_site": false
+    },
+    {
+      "campaign": "Survey2015_Tromino",
+      "site_a": "Downtown-building42floors",
+      "file_a": "GRILLA92.trc",
+      "label_a": "Point4",
+      "site_b": "Downtown-building42floors",
+      "file_b": "GRILLA28.trc",
+      "label_b": "floor4",
+      "overlap_start": "2015-11-27T06:53:58",
+      "overlap_end": "2015-11-27T07:11:58",
+      "overlap_s": 1080.0,
+      "same_site": true
+    },
+    {
+      "campaign": "Survey2015_Tromino",
+      "site_a": "Downtown-building42floors",
+      "file_a": "GRILLA92.trc",
+      "label_a": "Point4",
+      "site_b": "Downtown-building42floors",
+      "file_b": "GRILLA29.trc",
+      "label_b": "floor8",
+      "overlap_start": "2015-11-27T07:15:04",
+      "overlap_end": "2015-11-27T07:15:09",
+      "overlap_s": 5.0,
+      "same_site": true
+    },
+    {
+      "campaign": "Survey2015_Tromino",
+      "site_a": "Downtown-building42floors",
+      "file_a": "GRILLA02.trc",
+      "label_a": "basement2",
+      "site_b": "Downtown-building42floors",
+      "file_b": "GRILLA29.trc",
+      "label_b": "floor8",
+      "overlap_start": "2015-11-27T07:21:34",
+      "overlap_end": "2015-11-27T07:33:04",
+      "overlap_s": 690.0,
+      "same_site": true
+    },
+    {
+      "campaign": "Survey2015_Tromino",
+      "site_a": "Downtown-building42floors",
+      "file_a": "GRILLA02.trc",
+      "label_a": "basement2",
+      "site_b": "Downtown-building42floors",
+      "file_b": "GRILLA30.trc",
+      "label_b": "floor14",
+      "overlap_start": "2015-11-27T07:41:18",
+      "overlap_end": "2015-11-27T07:51:34",
+      "overlap_s": 616.0,
+      "same_site": true
+    },
+    {
+      "campaign": "Survey2015_Tromino",
+      "site_a": "NSET",
+      "file_a": "Continuous Site Default 04-12-2015 05-33-56.trc",
+      "label_a": "",
+      "site_b": "NSET",
+      "file_b": "GRILLA06.trc",
+      "label_b": "Nset1misura",
+      "overlap_start": "2015-12-04T06:00:19",
+      "overlap_end": "2015-12-04T06:03:57",
+      "overlap_s": 218.0,
+      "same_site": true
+    },
+    {
+      "campaign": "Survey2018_DataCube",
+      "site_a": "APEIRON",
+      "file_a": "11200557.AAS",
+      "label_a": "APEIRON",
+      "site_b": "APEIRON",
+      "file_b": "c0aas181120055724.pri0",
+      "label_b": "APEIRON",
+      "overlap_start": "2018-11-20T05:57:24.975000",
+      "overlap_end": "2018-11-20T06:36:56.535000",
+      "overlap_s": 2371.56,
+      "same_site": true
+    },
+    {
+      "campaign": "Survey2018_DataCube",
+      "site_a": "APEIRON",
+      "file_a": "11200557.AAS",
+      "label_a": "APEIRON",
+      "site_b": "APEIRON",
+      "file_b": "c0aas181120055724.pri1",
+      "label_b": "APEIRON",
+      "overlap_start": "2018-11-20T05:57:24.975000",
+      "overlap_end": "2018-11-20T06:36:56.535000",
+      "overlap_s": 2371.56,
+      "same_site": true
+    },
+    {
+      "campaign": "Survey2018_DataCube",
+      "site_a": "APEIRON",
+      "file_a": "11200557.AAS",
+      "label_a": "APEIRON",
+      "site_b": "APEIRON",
+      "file_b": "c0aas181120055724.pri2",
+      "label_b": "APEIRON",
+      "overlap_start": "2018-11-20T05:57:24.975000",
+      "overlap_end": "2018-11-20T06:36:56.535000",
+      "overlap_s": 2371.56,
+      "same_site": true
+    },
+    {
+      "campaign": "Survey2018_DataCube",
+      "site_a": "BALUWATAL",
+      "file_a": "11171640.AAS",
+      "label_a": "BALUWATAL",
+      "site_b": "BALUWATAL",
+      "file_b": "c0aas181117164016.pri0",
+      "label_b": "BALUWATAL",
+      "overlap_start": "2018-11-17T16:40:16.975000",
+      "overlap_end": "2018-11-17T16:44:59.725000",
+      "overlap_s": 282.75,
+      "same_site": true
+    },
+    {
+      "campaign": "Survey2018_DataCube",
+      "site_a": "BALUWATAL",
+      "file_a": "11171640.AAS",
+      "label_a": "BALUWATAL",
+      "site_b": "BALUWATAL",
+      "file_b": "c0aas181117164016.pri1",
+      "label_b": "BALUWATAL",
+      "overlap_start": "2018-11-17T16:40:16.975000",
+      "overlap_end": "2018-11-17T16:44:59.725000",
+      "overlap_s": 282.75,
+      "same_site": true
+    },
+    {
+      "campaign": "Survey2018_DataCube",
+      "site_a": "BALUWATAL",
+      "file_a": "11171640.AAS",
+      "label_a": "BALUWATAL",
+      "site_b": "BALUWATAL",
+      "file_b": "c0aas181117164016.pri2",
+      "label_b": "BALUWATAL",
+      "overlap_start": "2018-11-17T16:40:16.975000",
+      "overlap_end": "2018-11-17T16:44:59.725000",
+      "overlap_s": 282.75,
+      "same_site": true
+    },
+    {
+      "campaign": "Survey2018_DataCube",
+      "site_a": "BALUWATAL",
+      "file_a": "11171647.AAS",
+      "label_a": "BALUWATAL",
+      "site_b": "BALUWATAL",
+      "file_b": "c0aas181117164739.pri0",
+      "label_b": "BALUWATAL",
+      "overlap_start": "2018-11-17T16:47:39.975000",
+      "overlap_end": "2018-11-17T16:51:58.725000",
+      "overlap_s": 258.75,
+      "same_site": true
+    },
+    {
+      "campaign": "Survey2018_DataCube",
+      "site_a": "BALUWATAL",
+      "file_a": "11171647.AAS",
+      "label_a": "BALUWATAL",
+      "site_b": "BALUWATAL",
+      "file_b": "c0aas181117164739.pri1",
+      "label_b": "BALUWATAL",
+      "overlap_start": "2018-11-17T16:47:39.975000",
+      "overlap_end": "2018-11-17T16:51:58.725000",
+      "overlap_s": 258.75,
+      "same_site": true
+    },
+    {
+      "campaign": "Survey2018_DataCube",
+      "site_a": "BALUWATAL",
+      "file_a": "11171647.AAS",
+      "label_a": "BALUWATAL",
+      "site_b": "BALUWATAL",
+      "file_b": "c0aas181117164739.pri2",
+      "label_b": "BALUWATAL",
+      "overlap_start": "2018-11-17T16:47:39.975000",
+      "overlap_end": "2018-11-17T16:51:58.725000",
+      "overlap_s": 258.75,
+      "same_site": true
+    },
+    {
+      "campaign": "Survey2018_DataCube",
+      "site_a": "BALUWATAL",
+      "file_a": "11180742.844",
+      "label_a": "BALUWATAL",
+      "site_b": "BALUWATAL",
+      "file_b": "c0844181118074217.pri0",
+      "label_b": "BALUWATAL",
+      "overlap_start": "2018-11-18T07:42:17.975000",
+      "overlap_end": "2018-11-18T08:28:59.725000",
+      "overlap_s": 2801.75,
+      "same_site": true
+    },
+    {
+      "campaign": "Survey2018_DataCube",
+      "site_a": "BALUWATAL",
+      "file_a": "11180742.844",
+      "label_a": "BALUWATAL",
+      "site_b": "BALUWATAL",
+      "file_b": "c0844181118074217.pri1",
+      "label_b": "BALUWATAL",
+      "overlap_start": "2018-11-18T07:42:17.975000",
+      "overlap_end": "2018-11-18T08:28:59.725000",
+      "overlap_s": 2801.75,
+      "same_site": true
+    },
+    {
+      "campaign": "Survey2018_DataCube",
+      "site_a": "BALUWATAL",
+      "file_a": "11180742.844",
+      "label_a": "BALUWATAL",
+      "site_b": "BALUWATAL",
+      "file_b": "c0844181118074217.pri2",
+      "label_b": "BALUWATAL",
+      "overlap_start": "2018-11-18T07:42:17.975000",
+      "overlap_end": "2018-11-18T08:28:59.725000",
+      "overlap_s": 2801.75,
+      "same_site": true
+    },
+    {
+      "campaign": "Survey2018_DataCube",
+      "site_a": "NSET",
+      "file_a": "c0844181113060243.pri0",
+      "label_a": "NSET",
+      "site_b": "NSET",
+      "file_b": "c0845181113060140.pri0",
+      "label_b": "NSET",
+      "overlap_start": "2018-11-13T06:02:43.975000",
+      "overlap_end": "2018-11-13T06:05:41.725000",
+      "overlap_s": 177.75,
+      "same_site": true
+    },
+    {
+      "campaign": "Survey2018_DataCube",
+      "site_a": "NSET",
+      "file_a": "c0844181113060243.pri0",
+      "label_a": "NSET",
+      "site_b": "NSET",
+      "file_b": "c0aas181113055115.pri0",
+      "label_b": "NSET",
+      "overlap_start": "2018-11-13T06:02:43.975000",
+      "overlap_end": "2018-11-13T06:06:41.725000",
+      "overlap_s": 237.75,
+      "same_site": true
+    },
+    {
+      "campaign": "Survey2018_DataCube",
+      "site_a": "NSET",
+      "file_a": "c0844181113062457.pri0",
+      "label_a": "NSET",
+      "site_b": "NSET",
+      "file_b": "c0845181113062450.pri0",
+      "label_b": "NSET",
+      "overlap_start": "2018-11-13T06:24:57.975000",
+      "overlap_end": "2018-11-13T06:28:58.725000",
+      "overlap_s": 240.75,
+      "same_site": true
+    },
+    {
+      "campaign": "Survey2018_DataCube",
+      "site_a": "NSET",
+      "file_a": "c0844181113062457.pri0",
+      "label_a": "NSET",
+      "site_b": "NSET",
+      "file_b": "c0aas181113055115.pri0",
+      "label_b": "NSET",
+      "overlap_start": "2018-11-13T06:24:57.975000",
+      "overlap_end": "2018-11-13T06:28:58.725000",
+      "overlap_s": 240.75,
+      "same_site": true
+    },
+    {
+      "campaign": "Survey2018_DataCube",
+      "site_a": "NSET",
+      "file_a": "c0844181113065145.pri0",
+      "label_a": "NSET",
+      "site_b": "NSET",
+      "file_b": "c0845181113065143.pri0",
+      "label_b": "NSET",
+      "overlap_start": "2018-11-13T06:51:45.975000",
+      "overlap_end": "2018-11-13T06:55:41.725000",
+      "overlap_s": 235.75,
+      "same_site": true
+    },
+    {
+      "campaign": "Survey2018_DataCube",
+      "site_a": "NSET",
+      "file_a": "c0844181113071502.pri0",
+      "label_a": "NSET",
+      "site_b": "NSET",
+      "file_b": "c0845181113071606.pri0",
+      "label_b": "NSET",
+      "overlap_start": "2018-11-13T07:16:06.975000",
+      "overlap_end": "2018-11-13T07:18:58.725000",
+      "overlap_s": 171.75,
+      "same_site": true
+    },
+    {
+      "campaign": "Survey2018_DataCube",
+      "site_a": "NSET",
+      "file_a": "c0845181113060140.pri0",
+      "label_a": "NSET",
+      "site_b": "NSET",
+      "file_b": "c0aas181113055115.pri0",
+      "label_b": "NSET",
+      "overlap_start": "2018-11-13T06:01:40.975000",
+      "overlap_end": "2018-11-13T06:05:41.725000",
+      "overlap_s": 240.75,
+      "same_site": true
+    },
+    {
+      "campaign": "Survey2018_DataCube",
+      "site_a": "NSET",
+      "file_a": "c0845181113062450.pri0",
+      "label_a": "NSET",
+      "site_b": "NSET",
+      "file_b": "c0aas181113055115.pri0",
+      "label_b": "NSET",
+      "overlap_start": "2018-11-13T06:24:50.975000",
+      "overlap_end": "2018-11-13T06:29:40.725000",
+      "overlap_s": 289.75,
+      "same_site": true
+    },
+    {
+      "campaign": "Survey2018_DataCube",
+      "site_a": "NSET-Avel",
+      "file_a": "c0844181113060243.txt",
+      "label_a": "NSET-Avel",
+      "site_b": "NSET-Avel",
+      "file_b": "c0845181113060140.txt",
+      "label_b": "NSET-Avel",
+      "overlap_start": "2018-11-13T06:02:43.975000",
+      "overlap_end": "2018-11-13T06:05:41.720000",
+      "overlap_s": 177.745,
+      "same_site": true
+    },
+    {
+      "campaign": "Survey2018_DataCube",
+      "site_a": "NSET-Avel",
+      "file_a": "c0844181113060243.txt",
+      "label_a": "NSET-Avel",
+      "site_b": "NSET-Avel",
+      "file_b": "c0aas181113055115.txt",
+      "label_b": "NSET-Avel",
+      "overlap_start": "2018-11-13T06:02:43.975000",
+      "overlap_end": "2018-11-13T06:06:41.720000",
+      "overlap_s": 237.745,
+      "same_site": true
+    },
+    {
+      "campaign": "Survey2018_DataCube",
+      "site_a": "NSET-Avel",
+      "file_a": "c0844181113062457.txt",
+      "label_a": "NSET-Avel",
+      "site_b": "NSET-Avel",
+      "file_b": "c0845181113062450.txt",
+      "label_b": "NSET-Avel",
+      "overlap_start": "2018-11-13T06:24:57.975000",
+      "overlap_end": "2018-11-13T06:28:58.720000",
+      "overlap_s": 240.745,
+      "same_site": true
+    },
+    {
+      "campaign": "Survey2018_DataCube",
+      "site_a": "NSET-Avel",
+      "file_a": "c0844181113062457.txt",
+      "label_a": "NSET-Avel",
+      "site_b": "NSET-Avel",
+      "file_b": "c0aas181113055115.txt",
+      "label_b": "NSET-Avel",
+      "overlap_start": "2018-11-13T06:24:57.975000",
+      "overlap_end": "2018-11-13T06:28:58.720000",
+      "overlap_s": 240.745,
+      "same_site": true
+    },
+    {
+      "campaign": "Survey2018_DataCube",
+      "site_a": "NSET-Avel",
+      "file_a": "c0844181113065145.txt",
+      "label_a": "NSET-Avel",
+      "site_b": "NSET-Avel",
+      "file_b": "c0845181113065143.txt",
+      "label_b": "NSET-Avel",
+      "overlap_start": "2018-11-13T06:51:45.975000",
+      "overlap_end": "2018-11-13T06:55:41.720000",
+      "overlap_s": 235.745,
+      "same_site": true
+    },
+    {
+      "campaign": "Survey2018_DataCube",
+      "site_a": "NSET-Avel",
+      "file_a": "c0844181113071502.txt",
+      "label_a": "NSET-Avel",
+      "site_b": "NSET-Avel",
+      "file_b": "c0845181113071606.txt",
+      "label_b": "NSET-Avel",
+      "overlap_start": "2018-11-13T07:16:06.975000",
+      "overlap_end": "2018-11-13T07:18:58.720000",
+      "overlap_s": 171.745,
+      "same_site": true
+    },
+    {
+      "campaign": "Survey2018_DataCube",
+      "site_a": "NSET-Avel",
+      "file_a": "c0845181113060140.txt",
+      "label_a": "NSET-Avel",
+      "site_b": "NSET-Avel",
+      "file_b": "c0aas181113055115.txt",
+      "label_b": "NSET-Avel",
+      "overlap_start": "2018-11-13T06:01:40.975000",
+      "overlap_end": "2018-11-13T06:05:41.720000",
+      "overlap_s": 240.745,
+      "same_site": true
+    },
+    {
+      "campaign": "Survey2018_DataCube",
+      "site_a": "NSET-Avel",
+      "file_a": "c0845181113062450.txt",
+      "label_a": "NSET-Avel",
+      "site_b": "NSET-Avel",
+      "file_b": "c0aas181113055115.txt",
+      "label_b": "NSET-Avel",
+      "overlap_start": "2018-11-13T06:24:50.975000",
+      "overlap_end": "2018-11-13T06:29:40.720000",
+      "overlap_s": 289.745,
+      "same_site": true
+    },
+    {
+      "campaign": "Survey2018_DataCube",
+      "site_a": "PS03",
+      "file_a": "c0844181119084731.pri0",
+      "label_a": "PS03",
+      "site_b": "PS03",
+      "file_b": "c0aas181119084845.pri0",
+      "label_b": "PS03",
+      "overlap_start": "2018-11-19T08:48:45.975000",
+      "overlap_end": "2018-11-19T08:51:58.725000",
+      "overlap_s": 192.75,
+      "same_site": true
+    },
+    {
+      "campaign": "Survey2018_DataCube",
+      "site_a": "RATNA",
+      "file_a": "c0844181114045845.pri0",
+      "label_a": "RATNA",
+      "site_b": "RATNA",
+      "file_b": "c0845181114052016.pri0",
+      "label_b": "RATNA",
+      "overlap_start": "2018-11-14T05:20:16.975000",
+      "overlap_end": "2018-11-14T06:06:41.725000",
+      "overlap_s": 2784.75,
+      "same_site": true
+    },
+    {
+      "campaign": "Survey2018_DataCube",
+      "site_a": "RATNA",
+      "file_a": "c0844181114045845.pri0",
+      "label_a": "RATNA",
+      "site_b": "RATNA",
+      "file_b": "c0aas181114052304.pri0",
+      "label_b": "RATNA",
+      "overlap_start": "2018-11-14T05:23:04.975000",
+      "overlap_end": "2018-11-14T06:08:59.725000",
+      "overlap_s": 2754.75,
+      "same_site": true
+    },
+    {
+      "campaign": "Survey2018_DataCube",
+      "site_a": "RATNA",
+      "file_a": "c0845181114052016.pri0",
+      "label_a": "RATNA",
+      "site_b": "RATNA",
+      "file_b": "c0aas181114052304.pri0",
+      "label_b": "RATNA",
+      "overlap_start": "2018-11-14T05:23:04.975000",
+      "overlap_end": "2018-11-14T06:06:41.725000",
+      "overlap_s": 2616.75,
+      "same_site": true
+    },
+    {
+      "campaign": "Survey2018_DataCube",
+      "site_a": "TRIBUVAN",
+      "file_a": "c0844181113104923.pri0",
+      "label_a": "TRIBUVAN",
+      "site_b": "TRIBUVAN",
+      "file_b": "c0845181113105241.pri0",
+      "label_b": "TRIBUVAN",
+      "overlap_start": "2018-11-13T10:52:41.975000",
+      "overlap_end": "2018-11-13T10:53:58.725000",
+      "overlap_s": 76.75,
+      "same_site": true
+    },
+    {
+      "campaign": "Survey2018_DataCube",
+      "site_a": "TRIBUVAN",
+      "file_a": "c0844181113104923.pri0",
+      "label_a": "TRIBUVAN",
+      "site_b": "TRIBUVAN",
+      "file_b": "c0aas181113105241.pri0",
+      "label_b": "TRIBUVAN",
+      "overlap_start": "2018-11-13T10:52:41.975000",
+      "overlap_end": "2018-11-13T10:53:58.725000",
+      "overlap_s": 76.75,
+      "same_site": true
+    },
+    {
+      "campaign": "Survey2018_DataCube",
+      "site_a": "TRIBUVAN",
+      "file_a": "c0845181113105241.pri0",
+      "label_a": "TRIBUVAN",
+      "site_b": "TRIBUVAN",
+      "file_b": "c0aas181113105241.pri0",
+      "label_b": "TRIBUVAN",
+      "overlap_start": "2018-11-13T10:52:41.975000",
+      "overlap_end": "2018-11-13T10:56:41.725000",
+      "overlap_s": 239.75,
+      "same_site": true
+    },
+    {
+      "campaign": "Report2015_Gorkha",
+      "site_a": "Report2015",
+      "file_a": "KTP_copy.dat",
+      "label_a": "RC 4F 1F",
+      "site_b": "Report2015",
+      "file_b": "PTN_copy.dat",
+      "label_b": "RC 1F 1F",
+      "overlap_start": "2015-04-25T06:11:25.950000",
+      "overlap_end": "2015-04-25T06:13:05.950000",
+      "overlap_s": 100.0,
+      "same_site": true
+    },
+    {
+      "campaign": "Report2015_Gorkha",
+      "site_a": "Report2015",
+      "file_a": "KTP_copy.dat",
+      "label_a": "RC 4F 1F",
+      "site_b": "Report2015",
+      "file_b": "THM_copy.dat",
+      "label_b": "RC 3F 1F",
+      "overlap_start": "2015-04-25T06:11:25.950000",
+      "overlap_end": "2015-04-25T06:13:05.950000",
+      "overlap_s": 100.0,
+      "same_site": true
+    },
+    {
+      "campaign": "Report2015_Gorkha",
+      "site_a": "Report2015",
+      "file_a": "KTP_copy.dat",
+      "label_a": "RC 4F 1F",
+      "site_b": "Report2015",
+      "file_b": "TVU_copy.dat",
+      "label_b": "RC 2F 1F",
+      "overlap_start": "2015-04-25T06:11:25.950000",
+      "overlap_end": "2015-04-25T06:13:05.950000",
+      "overlap_s": 100.0,
+      "same_site": true
+    },
+    {
+      "campaign": "Report2015_Gorkha",
+      "site_a": "Report2015",
+      "file_a": "PTN_copy.dat",
+      "label_a": "RC 1F 1F",
+      "site_b": "Report2015",
+      "file_b": "THM_copy.dat",
+      "label_b": "RC 3F 1F",
+      "overlap_start": "2015-04-25T06:11:25.950000",
+      "overlap_end": "2015-04-25T06:13:05.950000",
+      "overlap_s": 100.0,
+      "same_site": true
+    },
+    {
+      "campaign": "Report2015_Gorkha",
+      "site_a": "Report2015",
+      "file_a": "PTN_copy.dat",
+      "label_a": "RC 1F 1F",
+      "site_b": "Report2015",
+      "file_b": "TVU_copy.dat",
+      "label_b": "RC 2F 1F",
+      "overlap_start": "2015-04-25T06:11:25.950000",
+      "overlap_end": "2015-04-25T06:13:05.950000",
+      "overlap_s": 100.0,
+      "same_site": true
+    },
+    {
+      "campaign": "Report2015_Gorkha",
+      "site_a": "Report2015",
+      "file_a": "THM_copy.dat",
+      "label_a": "RC 3F 1F",
+      "site_b": "Report2015",
+      "file_b": "TVU_copy.dat",
+      "label_b": "RC 2F 1F",
+      "overlap_start": "2015-04-25T06:11:25.950000",
+      "overlap_end": "2015-04-25T06:13:05.950000",
+      "overlap_s": 100.0,
+      "same_site": true
+    }
+  ]
+}
