@@ -1,0 +1,3942 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kathmandu SHM-SSI 7-Day Master Notes (Interactive & Animated)</title>
+<meta name="color-scheme" content="light dark">
+<script>
+try {
+  var saved = localStorage.getItem("ktm-color-scheme");
+  if (saved) document.querySelector('meta[name="color-scheme"]').content = saved;
+} catch (e) {}
+</script>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f6f5f1, #0d131c);
+  --surface: light-dark(#ffffff, #151e2c);
+  --surface-2: light-dark(#efeee8, #1c2738);
+  --surface-3: light-dark(#e6e4db, #243247);
+  --text: light-dark(#18212f, #e8edf5);
+  --text-muted: light-dark(#4e5b6e, #9fb0c7);
+  --border: light-dark(#d8dce2, #2b3a50);
+  --accent: light-dark(#0f766e, #2dd4bf);
+  --accent-soft: light-dark(#e6f4f2, #123333);
+  --accent-2: light-dark(#b45309, #fbbf24);
+  --accent-2-soft: light-dark(#fef3e2, #382a10);
+  --blue: light-dark(#1d4ed8, #60a5fa);
+  --blue-soft: light-dark(#e8f0fe, #142645);
+  --red: light-dark(#b91c1c, #f87171);
+  --red-soft: light-dark(#fdecec, #3b171b);
+  --green: light-dark(#15803d, #4ade80);
+  --green-soft: light-dark(#e9f7ee, #113020);
+  --purple: light-dark(#6d28d9, #a78bfa);
+  --purple-soft: light-dark(#f1ecfd, #24193d);
+  --shadow: light-dark(0 1px 3px rgb(15 23 42 / 0.06), 0 1px 3px rgb(0 0 0 / 0.35));
+  --shadow-lg: light-dark(0 10px 30px rgb(15 23 42 / 0.08), 0 12px 32px rgb(0 0 0 / 0.45));
+  --radius: 14px;
+  --radius-sm: 9px;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+  --font-math: "Cambria Math", "STIX Two Math", Georgia, "Times New Roman", serif;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 1000;
+  background: var(--accent);
+  color: light-dark(#fff, #042f2e);
+  padding: 0.7rem 1.2rem;
+  font-weight: 600;
+  border-radius: 0 0 10px 0;
+  text-decoration: none;
+}
+.skip-link:focus { left: 0; }
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Focus */
+:where(a:any-link, button, input, select, summary):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.85rem 1.25rem 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.brand-mark {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: light-dark(#fff, #042f2e);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: inset 0 -2px 0 rgb(0 0 0 / 0.15);
+}
+
+.brand-text h1 {
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.2;
+  font-weight: 750;
+  letter-spacing: -0.015em;
+}
+
+.brand-text p {
+  margin: 0.1rem 0 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.progress-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--accent-soft);
+  color: var(--accent);
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 650;
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+.progress-mini-bar {
+  width: 56px;
+  height: 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  overflow: hidden;
+}
+
+.progress-mini-bar > span {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  transition: width 0.35s ease;
+}
+
+.icon-btn {
+  min-block-size: 36px;
+  min-inline-size: 36px;
+  padding: 0.35rem 0.7rem;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.82rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.icon-btn:hover { background: var(--surface-3); }
+
+/* Tabs */
+.tabbar-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.tablist {
+  display: flex;
+  overflow-x: auto;
+  gap: 0.15rem;
+  scroll-snap-type: inline proximity;
+  scrollbar-width: none;
+  padding-bottom: 1px;
+}
+.tablist::-webkit-scrollbar { display: none; }
+
+.tablist button[role="tab"],
+.tablist button[aria-selected] {
+  flex: none;
+  position: relative;
+  min-block-size: 42px;
+  padding: 0.55rem 0.9rem;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  scroll-snap-align: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: color 0.18s ease;
+}
+
+.tablist button:hover { color: var(--text); }
+
+.tablist button[aria-selected="true"] {
+  color: var(--accent);
+}
+.tablist button[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-block-end: 3px solid var(--accent);
+}
+
+.tab-badge {
+  font-size: 0.7rem;
+  padding: 0.08rem 0.42rem;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font-weight: 700;
+}
+.tablist button[aria-selected="true"] .tab-badge {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.tab-done-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  display: none;
+}
+.tab-done .tab-done-dot { display: inline-block; }
+
+/* Main container */
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3.5rem;
+}
+
+/* Important: no border/padding/bg on panel itself for hidden="until-found" */
+.panel-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+/* Hero Banner per Day */
+.day-hero {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem 1.75rem;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.day-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 5px;
+  background: var(--accent);
+}
+.day-hero.amber::before { background: var(--accent-2); }
+.day-hero.blue::before { background: var(--blue); }
+.day-hero.purple::before { background: var(--purple); }
+.day-hero.red::before { background: var(--red); }
+.day-hero.green::before { background: var(--green); }
+
+.day-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.55rem;
+}
+
+.chip {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.chip.amber { background: var(--accent-2-soft); color: var(--accent-2); }
+.chip.blue { background: var(--blue-soft); color: var(--blue); }
+.chip.red { background: var(--red-soft); color: var(--red); }
+.chip.green { background: var(--green-soft); color: var(--green); }
+.chip.purple { background: var(--purple-soft); color: var(--purple); }
+
+.day-hero h2 {
+  margin: 0 0 0.45rem;
+  font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+}
+
+.day-hero p.lead {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 1rem;
+  max-width: 78ch;
+}
+
+.target-box {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--surface-2);
+  border-radius: var(--radius-sm);
+  font-size: 0.92rem;
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+}
+
+/* Cards & Grid */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.35rem 1.5rem;
+  box-shadow: var(--shadow);
+}
+
+.card h3 {
+  margin: 0 0 0.65rem;
+  font-size: 1.14rem;
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.card h4 {
+  margin: 1rem 0 0.4rem;
+  font-size: 0.98rem;
+  color: var(--text);
+}
+
+.card p { margin: 0 0 0.75rem; }
+.card p:last-child { margin-bottom: 0; }
+
+.card ul, .card ol {
+  margin: 0.35rem 0 0.75rem;
+  padding-left: 1.35rem;
+}
+.card li { margin-bottom: 0.35rem; }
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.1rem;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1rem;
+}
+
+.stat-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.95rem 1.1rem;
+}
+.stat-card .stat-val {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.stat-card.amber .stat-val { color: var(--accent-2); }
+.stat-card.blue .stat-val { color: var(--blue); }
+.stat-card.red .stat-val { color: var(--red); }
+.stat-card .stat-lbl {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
+/* Callouts */
+.analogy {
+  background: var(--accent-2-soft);
+  border-left: 4px solid var(--accent-2);
+  padding: 0.85rem 1.05rem;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  margin: 0.75rem 0;
+  font-size: 0.95rem;
+}
+.analogy strong { color: var(--accent-2); }
+
+.tip {
+  background: var(--blue-soft);
+  border-left: 4px solid var(--blue);
+  padding: 0.85rem 1.05rem;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  margin: 0.75rem 0;
+  font-size: 0.94rem;
+}
+.tip strong { color: var(--blue); }
+
+.warn {
+  background: var(--red-soft);
+  border-left: 4px solid var(--red);
+  padding: 0.85rem 1.05rem;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  margin: 0.75rem 0;
+  font-size: 0.94rem;
+}
+.warn strong { color: var(--red); }
+
+.key-point {
+  background: var(--green-soft);
+  border-left: 4px solid var(--green);
+  padding: 0.85rem 1.05rem;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  margin: 0.75rem 0;
+  font-size: 0.94rem;
+}
+.key-point strong { color: var(--green); }
+
+/* Formula boxes */
+.formula-box {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.95rem 1.15rem;
+  margin: 0.75rem 0;
+  overflow-x: auto;
+}
+
+.formula-title {
+  font-size: 0.76rem;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  margin-bottom: 0.4rem;
+}
+
+.eq {
+  font-family: var(--font-math);
+  font-size: 1.24rem;
+  line-height: 1.65;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding: 0.25rem 0;
+}
+
+.frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 0.15rem;
+  line-height: 1.18;
+  font-size: 0.92em;
+}
+.frac > .num {
+  padding: 0 0.35rem 0.14rem;
+  border-bottom: 1.6px solid currentColor;
+}
+.frac > .den {
+  padding: 0.14rem 0.35rem 0;
+}
+
+.sym-list {
+  margin: 0.55rem 0 0;
+  padding-top: 0.55rem;
+  border-top: 1px dashed var(--border);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.3rem 1rem;
+  font-size: 0.87rem;
+  color: var(--text-muted);
+}
+.sym-list b {
+  color: var(--text);
+  font-family: var(--font-math);
+}
+
+/* Worked Numerical Example */
+.example-box {
+  background: light-dark(#f8fafc, #111926);
+  border: 1px solid color-mix(in srgb, var(--blue) 30%, var(--border));
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.15rem;
+  margin: 0.85rem 0;
+}
+.example-box .ex-head {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--blue);
+  background: var(--blue-soft);
+  padding: 0.18rem 0.55rem;
+  border-radius: 6px;
+  margin-bottom: 0.5rem;
+}
+.example-box .step {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 0.55rem 0.75rem;
+  margin: 0.4rem 0;
+  overflow-x: auto;
+  white-space: pre-wrap;
+}
+
+/* Interactive Lab Panel */
+.lab {
+  background: var(--surface);
+  border: 1.5px solid color-mix(in srgb, var(--accent) 40%, var(--border));
+  border-radius: var(--radius);
+  padding: 1.25rem 1.4rem;
+  box-shadow: var(--shadow-lg);
+}
+
+.lab-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+}
+
+.lab-header h3 {
+  margin: 0;
+  font-size: 1.08rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.live-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 0 3px var(--green-soft);
+}
+
+.canvas-wrap {
+  position: relative;
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: light-dark(#fcfcfa, #0b1018);
+  overflow: hidden;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.controls-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 0.85rem;
+  margin-top: 0.9rem;
+  padding: 0.85rem 1rem;
+  background: var(--surface-2);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+
+.ctrl {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.ctrl label {
+  font-size: 0.8rem;
+  font-weight: 650;
+  color: var(--text);
+  display: flex;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.ctrl label output {
+  font-family: var(--font-mono);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.ctrl input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+  min-block-size: 26px;
+  cursor: pointer;
+}
+
+.ctrl select, .ctrl input[type="number"] {
+  min-block-size: 34px;
+  padding: 0.3rem 0.55rem;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.86rem;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-top: 0.75rem;
+}
+
+.btn {
+  min-block-size: 34px;
+  padding: 0.4rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.btn:hover { background: var(--surface-3); }
+.btn.primary {
+  background: var(--accent);
+  color: light-dark(#fff, #042f2e);
+  border-color: var(--accent);
+}
+.btn.primary:hover { filter: brightness(1.06); }
+.btn.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.readout-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 0.8rem;
+}
+
+.readout {
+  flex: 1 1 140px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+}
+.readout .r-lbl {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 650;
+}
+.readout .r-val {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 750;
+  color: var(--text);
+  margin-top: 0.1rem;
+}
+.readout.bad .r-val { color: var(--red); }
+.readout.warn-r .r-val { color: var(--accent-2); }
+.readout.good .r-val { color: var(--green); }
+
+/* Tables */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  margin: 0.75rem 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+caption {
+  caption-side: top;
+  text-align: left;
+  padding: 0.6rem 0.85rem;
+  font-weight: 700;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+}
+
+th, td {
+  padding: 0.55rem 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+thead th {
+  background: var(--surface-2);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover td { background: color-mix(in srgb, var(--accent) 4%, transparent); }
+
+td.num, th.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Status pills in tables */
+.pill {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.pill.green { background: var(--green-soft); color: var(--green); }
+.pill.amber { background: var(--accent-2-soft); color: var(--accent-2); }
+.pill.red { background: var(--red-soft); color: var(--red); }
+.pill.blue { background: var(--blue-soft); color: var(--blue); }
+
+/* Paper Figure Drawer */
+details.paper-fig {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  overflow: hidden;
+  margin: 0.6rem 0;
+}
+details.paper-fig summary {
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  font-weight: 650;
+  font-size: 0.92rem;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+details.paper-fig summary::-webkit-details-marker { display: none; }
+details.paper-fig summary::after {
+  content: "Show figure ▾";
+  font-size: 0.78rem;
+  color: var(--accent);
+}
+details.paper-fig[open] summary::after { content: "Hide figure ▴"; }
+details.paper-fig .fig-body {
+  padding: 0.75rem 1rem 1rem;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+details.paper-fig img {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: #fff;
+}
+details.paper-fig figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+/* Checklist */
+.checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+.check-item:has(input:checked) {
+  background: var(--green-soft);
+  border-color: color-mix(in srgb, var(--green) 45%, transparent);
+}
+.check-item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 0.15rem;
+  accent-color: var(--green);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.check-item strong { display: block; font-size: 0.92rem; }
+.check-item span { font-size: 0.82rem; color: var(--text-muted); }
+
+/* Flow Diagram */
+.pipeline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  align-items: stretch;
+  margin: 0.8rem 0;
+}
+.pipe-node {
+  flex: 1 1 140px;
+  background: var(--surface-2);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.7rem 0.8rem;
+  text-align: left;
+  font-family: inherit;
+  color: var(--text);
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+}
+.pipe-node:hover { border-color: var(--accent); transform: translateY(-1px); }
+.pipe-node.selected {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+.pipe-node .pn-step {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+.pipe-node .pn-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  margin-top: 0.15rem;
+}
+.pipe-node .pn-sub {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 0.15rem;
+}
+.pipe-detail {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.15rem;
+  margin-top: 0.5rem;
+}
+
+/* Code snippet */
+pre.code {
+  background: light-dark(#18212f, #090d14);
+  color: #e6edf5;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.55;
+  margin: 0.6rem 0;
+  border: 1px solid var(--border);
+}
+
+/* Quiz */
+.quiz-q {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.95rem 1.1rem;
+  margin-bottom: 0.75rem;
+}
+.quiz-q p.q-text {
+  font-weight: 650;
+  margin: 0 0 0.55rem;
+}
+.quiz-opts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.quiz-opt {
+  text-align: left;
+  padding: 0.5rem 0.75rem;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: border-color 0.12s ease, background 0.12s ease;
+}
+.quiz-opt:hover { border-color: var(--accent); }
+.quiz-opt.correct {
+  background: var(--green-soft);
+  border-color: var(--green);
+  color: var(--green);
+  font-weight: 650;
+}
+.quiz-opt.wrong {
+  background: var(--red-soft);
+  border-color: var(--red);
+  color: var(--red);
+}
+.quiz-exp {
+  margin-top: 0.55rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 7px;
+  background: var(--blue-soft);
+  font-size: 0.85rem;
+  display: none;
+}
+.quiz-exp.show { display: block; }
+
+/* Layer editor in Day 2 */
+.layer-row {
+  display: grid;
+  grid-template-columns: 70px 1fr 1fr 1fr 36px;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 0.4rem;
+}
+.layer-row input {
+  min-block-size: 32px;
+  padding: 0.2rem 0.45rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  width: 100%;
+}
+.layer-head {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+/* Day Footer Nav */
+.day-nav-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+/* Checkbox inline toggle */
+.toggle-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+}
+.toggle-chip input { accent-color: var(--accent); cursor: pointer; }
+
+/* Scroll hint */
+@media (max-width: 640px) {
+  .layer-row { grid-template-columns: 48px 1fr 1fr 1fr 32px; gap: 0.3rem; }
+  .day-hero { padding: 1.15rem 1.2rem; }
+  .card { padding: 1.05rem 1.1rem; }
+  .eq { font-size: 1.06rem; }
+}
+
+/* Print */
+@media print {
+  .site-header, .controls-bar, .btn-row, .day-nav-footer, .quiz-opts { display: none !important; }
+  [role="tabpanel"] { display: block !important; hidden: false; }
+  [role="tabpanel"][hidden] { content-visibility: visible !important; }
+  .card, .day-hero, .lab { break-inside: avoid; box-shadow: none; }
+}
+
+</style>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="2 12 6 12 9 4 12 20 15 8 18 12 22 12"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>Kathmandu SHM–SSI 7-Day Master Notes</h1>
+        <p>Plain-language theory, formulas, worked numbers &amp; live animations — built from your actual manuscript</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <div class="progress-pill" aria-live="polite">
+        <span id="prog-text">0/7 days</span>
+        <span class="progress-mini-bar" aria-hidden="true"><span id="prog-bar"></span></span>
+      </div>
+      <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle color theme">
+        <span id="theme-icon" aria-hidden="true">◐</span>
+        <span id="theme-label">Theme</span>
+      </button>
+      <button type="button" class="icon-btn" onclick="window.print()" aria-label="Print or save PDF">
+        Print
+      </button>
+    </div>
+  </div>
+  <nav class="tabbar-wrap" aria-label="Study days">
+    <div class="tablist" id="tablist" focusgroup="tablist nomemory" role="tablist" aria-label="7-Day Study Roadmap">
+      <button type="button" role="tab" id="tab-0" aria-selected="true" focusgroupstart>Map <span class="tab-badge">Overview</span></button>
+      <button type="button" role="tab" id="tab-1" aria-selected="false">Day 1 <span class="tab-badge">Signals</span><span class="tab-done-dot" aria-hidden="true"></span></button>
+      <button type="button" role="tab" id="tab-2" aria-selected="false">Day 2 <span class="tab-badge">HVSR</span><span class="tab-done-dot" aria-hidden="true"></span></button>
+      <button type="button" role="tab" id="tab-3" aria-selected="false">Day 3 <span class="tab-badge">OMA</span><span class="tab-done-dot" aria-hidden="true"></span></button>
+      <button type="button" role="tab" id="tab-4" aria-selected="false">Day 4 <span class="tab-badge">Sensors</span><span class="tab-done-dot" aria-hidden="true"></span></button>
+      <button type="button" role="tab" id="tab-5" aria-selected="false">Day 5 <span class="tab-badge">1D EQL</span><span class="tab-done-dot" aria-hidden="true"></span></button>
+      <button type="button" role="tab" id="tab-6" aria-selected="false">Day 6 <span class="tab-badge">Spectra &amp; Rₜ</span><span class="tab-done-dot" aria-hidden="true"></span></button>
+      <button type="button" role="tab" id="tab-7" aria-selected="false">Day 7 <span class="tab-badge">Code &amp; Quiz</span><span class="tab-done-dot" aria-hidden="true"></span></button>
+    </div>
+  </nav>
+</header>
+
+<main id="main-content" tabindex="-1">
+
+<!-- ==================== PANEL 0: OVERVIEW MAP ==================== -->
+<div role="tabpanel" id="panel-0" aria-labelledby="tab-0" tabindex="0">
+<div class="panel-inner">
+
+  <section class="day-hero">
+    <div class="day-meta">
+      <span class="chip">Big Picture</span>
+      <span class="chip amber">1-Week Self-Study Plan</span>
+      <span class="chip blue">Target: Soil Dynamics &amp; Earthquake Eng. (Q1)</span>
+    </div>
+    <h2>What Your Research Paper Actually Does — In 60 Seconds</h2>
+    <p class="lead">
+      Forget stiff textbook jargon. Think of Kathmandu Valley as a <strong>giant bowl of soft jelly</strong> (300–600 m of old lake sediments) sitting on hard rock, with buildings standing on top of that jelly. Your paper asks four simple engineering questions using <strong>real recorded vibrations</strong> — no fake simulations, no black-box AI, no ETABS model.
+    </p>
+    <div class="target-box">
+      <span>🎯</span>
+      <div><strong>Goal of these 7 days:</strong> Spend ~4–6 hours/day playing with the interactive animations below, understanding the intuition behind every equation, and walking through the real Kathmandu numbers. You don't need to memorize formulas for an exam — you just need to <strong>understand the story so clearly you can defend it to any professor or reviewer.</strong></div>
+    </div>
+  </section>
+
+  <section class="grid-3">
+    <div class="stat-card">
+      <div class="stat-val">163</div>
+      <div class="stat-lbl">Files audited across 2015 Tromino (70), 2018 DataCube (88) &amp; 2015 Gorkha (5)</div>
+    </div>
+    <div class="stat-card amber">
+      <div class="stat-val">33.5–126.5×</div>
+      <div class="stat-lbl">Low-frequency size gap between 1 Hz and 4.5 Hz sensors (0.30–0.50 Hz)</div>
+    </div>
+    <div class="stat-card blue">
+      <div class="stat-val">0.98 &amp; 1.09 Hz</div>
+      <div class="stat-lbl">Two close Downtown 14F shaking speeds (Mode 1a &amp; 1b beating!)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val">2.31 → 4.82 s</div>
+      <div class="stat-lbl">340 m basin site period stretch during Gorkha shaking (1D EQL softening)</div>
+    </div>
+    <div class="stat-card red">
+      <div class="stat-val">541.6 cm/s²</div>
+      <div class="stat-lbl">THM observed 4.0 s PSA — <strong>3.30×</strong> NBC 105:2020 &amp; <strong>4.68×</strong> EC8 Soil D</div>
+    </div>
+    <div class="stat-card amber">
+      <div class="stat-val">Rₜ = 0.722</div>
+      <div class="stat-lbl">Downtown 14F vs shallow soil (1.41 s) — Medium Resonance Risk</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>The 4 Pillars of Your Paper</h3>
+    <div class="grid-2">
+      <div class="stat-card">
+        <h4 style="margin-top:0">1. Trust Your Instruments First (Day 4)</h4>
+        <p style="font-size:0.9rem;margin:0">Old 16-bit vs new 32-bit Trominos use a 65,536× bigger number scale. And a 4.5 Hz sensor cannot hear slow 3–4 s deep-soil waves well — so 1 Hz sensors are needed.</p>
+      </div>
+      <div class="stat-card">
+        <h4 style="margin-top:0">2. Listen to the Buildings (Day 3)</h4>
+        <p style="font-size:0.9rem;margin:0">Even tiny invisible wind/traffic vibrations make Downtown 14F, TimeCollege 7F, and Apeiron 2F hum at their natural frequencies. We use FDD, EFDD, and SSI-COV to extract frequencies and damping.</p>
+      </div>
+      <div class="stat-card">
+        <h4 style="margin-top:0">3. Model the Soft Soil (Days 2 &amp; 5)</h4>
+        <p style="font-size:0.9rem;margin:0">HVSR tells us how fast the soil shakes during small waves. Then 1D EQL shows what happens when a big earthquake makes that soft clay weaker and stretches its time period.</p>
+      </div>
+      <div class="stat-card">
+        <h4 style="margin-top:0">4. Check Resonance &amp; Codes (Day 6)</h4>
+        <p style="font-size:0.9rem;margin:0">Compare building period to soil period (Rₜ = T_bldg / T_site). Short 2–14F buildings miss the 3–4 s deep-basin peak, but tall 25+ story buildings face huge deep-basin waves bigger than NBC 105 &amp; Eurocode 8!</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid-2">
+    <div class="card">
+      <h3>Your 7-Day Progress Checklist</h3>
+      <p style="font-size:0.88rem;color:var(--text-muted)">Tick each day as you finish it. Saved automatically in your browser.</p>
+      <div class="checklist" id="checklist">
+        <label class="check-item"><input type="checkbox" data-day="1"><div><strong>Day 1 — Earthquake Vibration &amp; Signal Processing</strong><span>Time vs frequency, FFT, PSD, Welch, Nyquist, Hann leakage, Konno–Ohmachi</span></div></label>
+        <label class="check-item"><input type="checkbox" data-day="2"><div><strong>Day 2 — Microtremors, HVSR &amp; Soil Columns</strong><span>3-component sensors, Nakamura H/V, Vs30, quarter-wavelength, shallow vs deep basin</span></div></label>
+        <label class="check-item"><input type="checkbox" data-day="3"><div><strong>Day 3 — Structural Dynamics &amp; OMA</strong><span>SDOF/MDOF, mode shapes, FDD/SVD, EFDD, SSI-COV, ENBW damping floor, MAC</span></div></label>
+        <label class="check-item"><input type="checkbox" data-day="4"><div><strong>Day 4 — Sensors, Calibration &amp; Coherence</strong><span>Geophone vs accelerometer, 1 Hz vs 4.5 Hz roll-off, 16/32-bit, coherence 95% bound</span></div></label>
+        <label class="check-item"><input type="checkbox" data-day="5"><div><strong>Day 5 — 1D Equivalent-Linear (EQL) Site Response</strong><span>Gmax = ρVs², Vucetic–Dobry curves, PI, Kelvin–Voigt, 0.65γmax iterations</span></div></label>
+        <label class="check-item"><input type="checkbox" data-day="6"><div><strong>Day 6 — Response Spectra, Codes &amp; Resonance (Rₜ)</strong><span>PSA, Nigam–Jennings, NBC 105:2020, EC8 Soil D, SSI lengthening, Rₜ matrix</span></div></label>
+        <label class="check-item"><input type="checkbox" data-day="7"><div><strong>Day 7 — Python Pipeline, Defense &amp; Self-Quiz</strong><span>Scripts 01–05, Q1 reviewer fixes, what was NOT done, Paper #2 idea, 10-question check</span></div></label>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Priority Map (Where to Spend Your Energy)</h3>
+      <div class="table-wrap">
+        <table>
+          <caption>Study priority from your learning plan</caption>
+          <thead><tr><th scope="col">Topic</th><th scope="col">Priority</th><th scope="col">Feel</th></tr></thead>
+          <tbody>
+            <tr><td>FFT, PSD, Welch &amp; Windowing</td><td><span class="pill green">Essential</span></td><td>Medium</td></tr>
+            <tr><td>HVSR &amp; Microtremors</td><td><span class="pill green">Essential</span></td><td>Medium</td></tr>
+            <tr><td>Structural Dynamics (T, f, ζ, modes)</td><td><span class="pill green">Essential</span></td><td>Easy–Med</td></tr>
+            <tr><td>FDD, EFDD, SSI-COV</td><td><span class="pill green">Essential</span></td><td>Hard → Made visual!</td></tr>
+            <tr><td>Sensor Transfer Functions</td><td><span class="pill green">Essential</span></td><td>Hard → Animated!</td></tr>
+            <tr><td>Coherence &amp; ENBW Floor</td><td><span class="pill green">Essential</span></td><td>Hard → Interactive!</td></tr>
+            <tr><td>1D EQL Site Response</td><td><span class="pill green">Essential</span></td><td>Hard → Step-by-step!</td></tr>
+            <tr><td>Response Spectra &amp; Rₜ</td><td><span class="pill green">Essential</span></td><td>Medium</td></tr>
+            <tr><td>2D/3D Basin FEM Modeling</td><td><span class="pill blue">Concept only</span></td><td>Future work (skip math!)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tip">
+        <strong>Paper Score (from your plan):</strong> Overall ~<strong>7.5/10</strong> draft — very good data (9/10) &amp; topic (9/10), Q1 target is <em>Soil Dynamics and Earthquake Engineering</em> (SJR 1.258, Q1). Needs stronger checking (see Day 7) before sending to the journal!
+      </div>
+    </div>
+  </section>
+
+  <div class="card">
+    <h3>Quick Symbol Cheat Sheet (Bookmark This!)</h3>
+    <div class="grid-3" style="font-size:0.88rem">
+      <div><strong>f</strong> = frequency (Hz, cycles per second)<br><strong>T = 1/f</strong> = period (seconds per cycle)<br><strong>fₛ</strong> = sampling rate (samples per second)<br><strong>Δf = fₛ/N</strong> = frequency bin spacing</div>
+      <div><strong>Vₛ</strong> = shear wave velocity (m/s)<br><strong>Gmax = ρVₛ²</strong> = max soil shear stiffness<br><strong>γ</strong> = shear strain (how much soil distorts)<br><strong>ζ (or ξ)</strong> = damping ratio (% energy lost/cycle)</div>
+      <div><strong>γ²xy(f)</strong> = coherence (0 = not related, 1 = same)<br><strong>MAC</strong> = mode-shape match (0 to 1)<br><strong>PSA</strong> = Pseudo-Spectral Acceleration (cm/s²)<br><strong>Rₜ = T_bldg / T_site</strong> = resonance ratio</div>
+    </div>
+  </div>
+
+  <div class="day-nav-footer">
+    <span style="color:var(--text-muted);font-size:0.88rem">Ready to start? Go straight into Day 1!</span>
+    <button type="button" class="btn primary" data-go-tab="1">Start Day 1: Signals &amp; FFT →</button>
+  </div>
+
+</div>
+</div>
+
+<!-- ==================== PANEL 1: DAY 1 ==================== -->
+<div role="tabpanel" id="panel-1" aria-labelledby="tab-1" hidden="until-found">
+<div class="panel-inner">
+
+  <section class="day-hero blue">
+    <div class="day-meta">
+      <span class="chip blue">Day 1 of 7</span>
+      <span class="chip">Foundation</span>
+      <span class="chip amber">~4–5 hours</span>
+    </div>
+    <h2>Earthquake Vibration &amp; Signal Processing</h2>
+    <p class="lead">How does a messy wiggly line from the ground turn into clear answers like "this building shakes at 0.98 Hz" or "this soil shakes every 4 seconds"?</p>
+    <div class="target-box">
+      <span>✅</span>
+      <div><strong>End-of-day goal:</strong> Given a raw shaking record, explain step-by-step how you turn it into a clean frequency graph — without getting tricked by aliasing or leakage.</div>
+    </div>
+  </section>
+
+  <!-- Interactive Lab 1A -->
+  <section class="lab" aria-label="Interactive FFT, Windowing, and Aliasing Simulator">
+    <div class="lab-header">
+      <h3><span class="live-dot" aria-hidden="true"></span> Live Lab 1: Time Domain → Window → FFT Spectrum</h3>
+      <div class="btn-row" style="margin-top:0">
+        <button type="button" class="btn active" id="d1-win-rect" data-d1-win="rect">Rectangular (No Window)</button>
+        <button type="button" class="btn" id="d1-win-hann" data-d1-win="hann">Hann Window</button>
+        <button type="button" class="btn" id="d1-play">Pause</button>
+      </div>
+    </div>
+    <p style="font-size:0.88rem;color:var(--text-muted);margin:0 0 0.7rem">
+      Try setting <strong>f₁ = 1.0 Hz</strong> (like Downtown 14F) and <strong>f₂ = 0.25 Hz</strong> (deep basin), then drag <strong>Cycles in Window</strong> to a non-integer like <code>6.4</code>! Switch between <strong>Rectangular</strong> and <strong>Hann Window</strong> to <em>see spectral leakage vanish</em>! Also drop <strong>Sampling fₛ</strong> below <code>2 × f₁</code> to watch <strong>aliasing</strong> lie about the frequency.
+    </p>
+    <div class="canvas-wrap">
+      <canvas id="canvas-d1" width="1060" height="360" aria-label="Animated time-domain signal and FFT spectrum"></canvas>
+    </div>
+    <div class="controls-bar">
+      <div class="ctrl">
+        <label for="d1-f1">Wave 1 Frequency f₁ (building) <output id="d1-f1-out">1.00 Hz</output></label>
+        <input type="range" id="d1-f1" min="0.2" max="5.0" step="0.05" value="1.00">
+      </div>
+      <div class="ctrl">
+        <label for="d1-f2">Wave 2 Frequency f₂ (soil) <output id="d1-f2-out">0.25 Hz</output></label>
+        <input type="range" id="d1-f2" min="0.1" max="3.0" step="0.05" value="0.25">
+      </div>
+      <div class="ctrl">
+        <label for="d1-fs">Sampling Rate fₛ <output id="d1-fs-out">16 Hz</output></label>
+        <input type="range" id="d1-fs" min="2" max="32" step="1" value="16">
+      </div>
+      <div class="ctrl">
+        <label for="d1-dur">Window Length L_w <output id="d1-dur-out">8.4 s</output></label>
+        <input type="range" id="d1-dur" min="4.0" max="16.0" step="0.2" value="8.4">
+      </div>
+    </div>
+    <div class="readout-strip">
+      <div class="readout"><div class="r-lbl">Period T₁ = 1/f₁</div><div class="r-val" id="d1-r-t1">1.00 s</div></div>
+      <div class="readout"><div class="r-lbl">Period T₂ = 1/f₂</div><div class="r-val" id="d1-r-t2">4.00 s</div></div>
+      <div class="readout" id="d1-nyq-card"><div class="r-lbl">Nyquist Limit (fₛ/2)</div><div class="r-val" id="d1-r-nyq">8.0 Hz (OK)</div></div>
+      <div class="readout"><div class="r-lbl">Freq. Resolution Δf = 1/L_w</div><div class="r-val" id="d1-r-df">0.119 Hz</div></div>
+      <div class="readout"><div class="r-lbl">ENBW Floor (Hann) at f₁</div><div class="r-val" id="d1-r-enbw">8.93%</div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>1.1 The Big 3 Ground Motion Signals: a, v, d</h3>
+    <p>An earthquake shakes the ground in three linked ways. Think of riding a bus:</p>
+    <ul>
+      <li><strong>Displacement d(t)</strong> [m or cm]: How far the ground moved from its starting spot (like a bus moving 50 meters).</li>
+      <li><strong>Velocity v(t)</strong> [m/s or mm/s]: How fast it is moving right now (the speedometer). <em>Tromino &amp; DataCube sensors measure velocity!</em></li>
+      <li><strong>Acceleration a(t)</strong> [m/s² or cm/s²]: How hard you feel pushed back into your seat when the bus speeds up or brakes. <em>Gorkha Mitutoyo sensors measure acceleration!</em> Because <code>F = m·a</code>, engineers love acceleration.</li>
+    </ul>
+    <div class="analogy">
+      <strong>Simple math link:</strong> Velocity = how fast displacement changes (<code>v = dd/dt</code>). Acceleration = how fast velocity changes (<code>a = dv/dt</code>). Going backward (integration) makes <strong>slow waves</strong> bigger; going forward (differentiating) makes <strong>fast sharp shakes</strong> bigger.
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>1.2 Frequency, Period, Sampling &amp; Nyquist Theorem</h3>
+    <p>Imagine pushing a kid on a swing:</p>
+    <ul>
+      <li><strong>Frequency (f)</strong> = how many back-and-forth swings happen in <strong>1 second</strong> (unit: Hertz, Hz).</li>
+      <li><strong>Period (T)</strong> = how many seconds it takes for <strong>1 full swing</strong> (unit: seconds, s).</li>
+    </ul>
+    <div class="formula-box">
+      <div class="formula-title">Frequency ↔ Period &amp; Sampling Formulas</div>
+      <div class="eq">
+        T = <span class="frac"><span class="num">1</span><span class="den">f</span></span>
+        &nbsp;&nbsp;,&nbsp;&nbsp;
+        f<sub>Nyquist</sub> = <span class="frac"><span class="num">f<sub>s</sub></span><span class="den">2</span></span>
+        &nbsp;&nbsp;,&nbsp;&nbsp;
+        Δf = <span class="frac"><span class="num">f<sub>s</sub></span><span class="den">N</span></span> = <span class="frac"><span class="num">1</span><span class="den">L<sub>w</sub></span></span>
+      </div>
+      <div class="sym-list">
+        <div><b>T</b>: Period (seconds per cycle)</div>
+        <div><b>f</b>: Frequency (cycles per second, Hz)</div>
+        <div><b>f<sub>s</sub></b>: Sampling rate (readings per second)</div>
+        <div><b>f<sub>Nyquist</sub></b>: Highest frequency you can capture truthfully</div>
+        <div><b>N</b>: Number of samples in one FFT chunk (<code>nperseg</code>)</div>
+        <div><b>L<sub>w</sub></b>: Duration of that chunk in seconds (<code>N / f<sub>s</sub></code>)</div>
+        <div><b>Δf</b>: Spacing between frequency bins (sharpness!)</div>
+      </div>
+    </div>
+
+    <div class="analogy">
+      <strong>Why Nyquist happens (the spinning wheel trick):</strong> If you take photos of a fast fan too slowly, it looks like it's spinning backwards or standing still! That fake low frequency is called <strong>aliasing</strong>. To catch a wave honestly, you need <strong>more than 2 samples per cycle</strong> (in practice, 10–20× faster).
+    </div>
+
+    <div class="example-box">
+      <div class="ex-head">Worked Example 1 — Real Paper Numbers (Survey2015 Tromino)</div>
+      <p style="margin:0 0 0.4rem">Downtown 14F Tromino records at <code>fₛ = 128 Hz</code>. In your paper's FDD script, <code>nperseg = 8192</code> samples.</p>
+      <div class="step">1) Nyquist frequency: f_Nyq = 128 / 2 = 64 Hz  (easily captures 0.25–10 Hz!)
+2) Window duration:   L_w   = 8192 / 128 = 64.0 seconds per chunk
+3) Freq. resolution:  Δf    = 128 / 8192 = 0.015625 Hz  (~0.016 Hz spacing!)
+4) Deep basin peak:   f = 0.25 Hz  →  T = 1 / 0.25 = 4.0 seconds per sway!
+5) Downtown 14F mode: f = 0.9844 Hz → T = 1 / 0.9844 = 1.016 seconds per sway!</div>
+      <p style="margin:0.4rem 0 0;font-size:0.88rem"><strong>Check yourself:</strong> Why can't you see a 0.25 Hz peak clearly if your chunk is only 4 seconds long? Because Δf = 1/4 = 0.25 Hz — the whole 0.25 Hz wave gets stuffed into a single blurry bin! Longer windows = sharper frequency bins.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>1.3 Fourier Transform (FFT), PSD &amp; Welch's Method</h3>
+    <div class="analogy">
+      <strong>The Juice Analogy:</strong> A ground shaking record is like mixed fruit juice — many simple waves mixed together. The <strong>Fourier Transform (FFT)</strong> tells you the exact recipe: "40% slow banana wave (0.25 Hz), 50% medium apple wave (1.0 Hz), 10% tiny noise (12 Hz)."
+    </div>
+    <ul>
+      <li><strong>FFT (Fast Fourier Transform):</strong> Finds how strong each frequency is inside a signal piece. Fast computer method for the Fourier Transform.</li>
+      <li><strong>PSD (Power Spectral Density):</strong> Squares the FFT height and divides by frequency width (<code>unit²/Hz</code>). Squaring gives energy, and dividing by width lets you compare short and long records fairly!</li>
+      <li><strong>Welch's Method (used everywhere in your paper!):</strong> One single FFT looks very spiky and messy ("grassy"). Welch's easy fix:
+        <ol>
+          <li>Cut your long 30-minute record into overlapping pieces (usually <strong>50% overlap</strong>).</li>
+          <li>Multiply each piece by a smooth bell curve (<strong>Hann window</strong>) so both ends fade down to zero.</li>
+          <li>Take the FFT/PSD of every piece.</li>
+          <li><strong>Average them all!</strong> Random noise cancels out; real building and soil peaks stay tall and clean!</li>
+        </ol>
+      </li>
+    </ul>
+
+    <div class="formula-box">
+      <div class="formula-title">Discrete Fourier Transform &amp; Welch PSD</div>
+      <div class="eq">
+        X[k] = ∑<sub>n=0</sub><sup>N−1</sup> x[n] · w[n] · e<sup>−i 2π k n / N</sup>
+        &nbsp;&nbsp;,&nbsp;&nbsp;
+        P<sub>xx</sub>(f) = <span class="frac"><span class="num">1</span><span class="den">K</span></span> ∑<sub>j=1</sub><sup>K</sup>
+        <span class="frac"><span class="num">|X<sub>j</sub>(f)|²</span><span class="den">f<sub>s</sub> · U</span></span>
+      </div>
+      <div class="sym-list">
+        <div><b>x[n]</b>: Raw ground samples</div>
+        <div><b>w[n]</b>: Window function (e.g. Hann bell shape)</div>
+        <div><b>K</b>: Number of overlapping segments averaged</div>
+        <div><b>U = ∑w[n]²</b>: Energy scaling factor so windowing doesn't shrink amplitude</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid-2">
+    <div class="card">
+      <h3>1.4 Spectral Leakage &amp; Hann Window</h3>
+      <p>The FFT acts like your piece repeats forever end-to-end in a loop. If the wave doesn't finish a full cycle, joining the end back to the start makes a <strong>sharp jump</strong>! That jump throws fake energy into nearby frequencies — this is called <strong>spectral leakage</strong>.</p>
+      <p>The <strong>Hann window</strong> gently brings both ends of your piece down to zero:</p>
+      <div class="formula-box">
+        <div class="eq" style="font-size:1.08rem">
+          w[n] = 0.5 · (1 − cos(<span class="frac"><span class="num">2πn</span><span class="den">N−1</span></span>))
+        </div>
+      </div>
+      <p style="font-size:0.9rem"><strong>Trade-off:</strong> No more fake jump leakage! But the real peak gets a little <em>wider</em> (its noise width grows by <strong>1.5×</strong>). On Day 3 you'll see how that 1.5 number sets the damping limit in your paper!</p>
+    </div>
+
+    <div class="card">
+      <h3>1.5 Konno–Ohmachi Smoothing (for HVSR)</h3>
+      <p>On a log frequency graph (0.1 → 1 → 10 Hz), a normal fixed-width average looks too spiky at 0.2 Hz and too blurry at 10 Hz! <strong>Konno–Ohmachi smoothing</strong> widens its window as frequency goes up, so peaks look equally smooth at every frequency.</p>
+      <div class="formula-box">
+        <div class="eq" style="font-size:1.08rem">
+          W(f, f<sub>c</sub>) = <span class="frac"><span class="num">sin(b · log₁₀(f/f<sub>c</sub>))</span><span class="den">b · log₁₀(f/f<sub>c</sub>)</span></span><sup>4</sup>
+        </div>
+        <div class="sym-list">
+          <div><b>f<sub>c</sub></b>: Center frequency being smoothed</div>
+          <div><b>b</b>: Bandwidth knob (bigger b = sharper, smaller b = smoother). <strong>Your paper uses b = 40</strong> (gold standard per SESAME 2004!).</div>
+        </div>
+      </div>
+      <div class="tip"><strong>Quick rule:</strong> Dividing two raw spiky graphs (H / V) can shoot up to 1000 wherever V ≈ 0! Konno–Ohmachi smoothing stops those fake spikes while keeping the real soil peak frequency.</div>
+    </div>
+  </section>
+
+  <!-- Quick Interactive Period Converter + KO visualizer -->
+  <section class="card">
+    <h3>Quick Interactive Helper: Frequency ↔ Period &amp; Konno–Ohmachi Window Shape</h3>
+    <div class="controls-bar" style="margin-top:0.2rem">
+      <div class="ctrl">
+        <label for="d1-conv-f">Frequency f (Hz) <output id="d1-conv-f-out">0.25 Hz</output></label>
+        <input type="range" id="d1-conv-f" min="0.1" max="10" step="0.01" value="0.25">
+      </div>
+      <div class="ctrl">
+        <label for="d1-ko-b">Konno–Ohmachi bandwidth b <output id="d1-ko-b-out">b = 40</output></label>
+        <input type="range" id="d1-ko-b" min="10" max="80" step="5" value="40">
+      </div>
+      <div class="readout"><div class="r-lbl">Period T = 1/f</div><div class="r-val" id="d1-conv-t">4.000 s</div></div>
+      <div class="readout"><div class="r-lbl">Approx. RC Building Height (T≈0.1N)</div><div class="r-val" id="d1-conv-n">~40 stories</div></div>
+    </div>
+    <div class="canvas-wrap" style="margin-top:0.75rem">
+      <canvas id="canvas-d1-ko" width="1060" height="190" aria-label="Konno-Ohmachi log-frequency smoothing window comparison"></canvas>
+    </div>
+  </section>
+
+  <div class="day-nav-footer">
+    <button type="button" class="btn" data-go-tab="0">← Map Overview</button>
+    <label class="toggle-chip"><input type="checkbox" class="day-done-cb" data-day="1"> Mark Day 1 Complete</label>
+    <button type="button" class="btn primary" data-go-tab="2">Next: Day 2 — Microtremors &amp; HVSR →</button>
+  </div>
+
+</div>
+</div>
+
+<!-- ==================== PANEL 2: DAY 2 ==================== -->
+<div role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden="until-found">
+<div class="panel-inner">
+
+  <section class="day-hero">
+    <div class="day-meta">
+      <span class="chip">Day 2 of 7</span>
+      <span class="chip amber">Geotechnical Site Effects</span>
+      <span class="chip blue">NSET–OGS Dataset Core</span>
+    </div>
+    <h2>Microtremors, HVSR &amp; Soil Site Resonance</h2>
+    <p class="lead">Earth is never truly still. Wind, traffic, river water, and distant ocean waves constantly tickle Kathmandu Valley — and those tiny invisible hums secretly reveal how deep and soft the soil beneath your feet is!</p>
+    <div class="target-box">
+      <span>✅</span>
+      <div><strong>End-of-day goal:</strong> Explain how a 30-minute quiet recording on one 3-component box reveals a soil site's natural period — and calculate T₀ from a layered borehole profile.</div>
+    </div>
+  </section>
+
+  <!-- Interactive Lab 2: Quarter-Wavelength + Animated SH wave -->
+  <section class="lab" aria-label="Interactive Layered Soil Column and Quarter-Wavelength Simulator">
+    <div class="lab-header">
+      <h3><span class="live-dot" aria-hidden="true"></span> Live Lab 2: Layered Soil Column &amp; Quarter-Wavelength Wave</h3>
+      <div class="btn-row" style="margin-top:0">
+        <button type="button" class="btn active" data-d2-preset="ratna120">RATNA_BH2 120m</button>
+        <button type="button" class="btn" data-d2-preset="ratna340">RATNA Basin 340m</button>
+        <button type="button" class="btn" data-d2-preset="dt326">DTPalace 326m</button>
+        <button type="button" class="btn" data-d2-preset="mh49">MotherHood 49m</button>
+        <button type="button" class="btn" data-d2-preset="bh2_82">BH2 82m</button>
+      </div>
+    </div>
+    <p style="font-size:0.88rem;color:var(--text-muted);margin:0 0 0.7rem">
+      Watch the soil sway in its <strong>fundamental quarter-wavelength mode</strong>: locked tight at bedrock (zero motion), swinging wide at the ground surface (maximum motion)! Edit layer thickness <strong>H</strong>, shear-wave speed <strong>Vₛ</strong>, or density <strong>ρ</strong> below to see <code>T₀</code>, <code>f₀</code>, <code>Vₛ,₃₀</code>, and bedrock impedance contrast update live.
+    </p>
+    <div class="grid-2" style="align-items:start">
+      <div class="canvas-wrap">
+        <canvas id="canvas-d2" width="520" height="360" aria-label="Animated layered soil column shaking with SH wave"></canvas>
+      </div>
+      <div>
+        <div class="layer-row layer-head"><span>Layer</span><span>H (m)</span><span>Vₛ (m/s)</span><span>ρ (kg/m³)</span><span></span></div>
+        <div id="d2-layers"></div>
+        <div class="btn-row" style="margin-top:0.5rem">
+          <button type="button" class="btn" id="d2-add-layer">+ Add Layer</button>
+          <button type="button" class="btn" id="d2-play">Pause</button>
+        </div>
+        <div class="readout-strip">
+          <div class="readout"><div class="r-lbl">Site Period T₀ = 4∑H/Vₛ</div><div class="r-val" id="d2-r-t0">—</div></div>
+          <div class="readout"><div class="r-lbl">Site Freq. f₀ = 1/T₀</div><div class="r-val" id="d2-r-f0">—</div></div>
+          <div class="readout"><div class="r-lbl">Vₛ,₃₀ (Top 30 m)</div><div class="r-val" id="d2-r-vs30">—</div></div>
+          <div class="readout"><div class="r-lbl">Total Depth</div><div class="r-val" id="d2-r-depth">—</div></div>
+        </div>
+        <div class="readout-strip">
+          <div class="readout" id="d2-nbc-card"><div class="r-lbl">NBC 105:2020 Soil Class</div><div class="r-val" id="d2-r-class">—</div></div>
+          <div class="readout"><div class="r-lbl">Impedance Ratio α (top vs next/rock)</div><div class="r-val" id="d2-r-imp">—</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid-2">
+    <div class="card">
+      <h3>2.1 What Are Microtremors?</h3>
+      <p>Microtremors (ambient vibrations) are tiny, constant ground vibrations — usually <strong>1,000 to 1,000,000× smaller</strong> than a real earthquake. You can't feel them, but sensitive sensors record them 24/7:</p>
+      <ul>
+        <li><strong>Low frequency (&lt; 1 Hz):</strong> Ocean waves hitting distant coasts, wind pressure, atmospheric storms. Great for probing <strong>deep basin soil (100–600 m)</strong>!</li>
+        <li><strong>High frequency (&gt; 1 Hz):</strong> Cars, trains, footsteps, construction, machinery. Great for probing <strong>shallow layers (5–50 m)</strong> and <strong>building vibration</strong>!</li>
+      </ul>
+      <p>A <strong>3-component sensor</strong> records 3 directions at once: <strong>NS</strong> (North–South), <strong>EW</strong> (East–West), and <strong>Z</strong> (Up–Down / Vertical).</p>
+    </div>
+
+    <div class="card">
+      <h3>2.2 Nakamura's HVSR Method (The Clever Trick!)</h3>
+      <p>In 1989, Japanese engineer Yutaka Nakamura found a clever idea: soft soil makes sideways waves (NS and EW) much bigger, while up–down waves (Z) grow much less. So when you <strong>divide sideways by up–down</strong>, the unknown source noise cancels out — leaving the soil's own peak!</p>
+      <div class="formula-box">
+        <div class="formula-title">Horizontal-to-Vertical Spectral Ratio (HVSR)</div>
+        <div class="eq">
+          HVSR(f) = <span class="frac"><span class="num">√( H<sub>NS</sub>(f) · H<sub>EW</sub>(f) )</span><span class="den">V<sub>Z</sub>(f)</span></span>
+        </div>
+        <div class="sym-list">
+          <div><b>H<sub>NS</sub>, H<sub>EW</sub></b>: Konno–Ohmachi smoothed horizontal Fourier spectra</div>
+          <div><b>V<sub>Z</sub></b>: Konno–Ohmachi smoothed vertical spectrum</div>
+          <div><b>Peak frequency f₀</b>: The site's natural frequency!</div>
+          <div><b>Note</b>: Peak <em>frequency</em> is very reliable; peak <em>height</em> is only a rough guess of soil boost (depends on wave type!).</div>
+        </div>
+      </div>
+      <p style="font-size:0.88rem"><strong>Directional HVSR (used in your paper):</strong> Rotate NS &amp; EW step-by-step by angle θ = 0°, 10°, 20°… 170°: <code>x_θ(t) = x_NS cos θ + x_EW sin θ</code>. If the building or soil shakes more in one direction, the peak grows highest at that angle — like a compass arrow!</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>2.3 Shear-Wave Velocity (Vₛ), Vₛ,₃₀, Impedance Contrast &amp; Quarter-Wavelength</h3>
+    <div class="analogy">
+      <strong>Soft Jelly vs. Hard Rock:</strong> Shear-wave speed <strong>Vₛ</strong> tells how fast a sideways wave moves through soil. Hard rock ≈ <strong>760–1,500+ m/s</strong>. Soft Kathmandu clay ≈ <strong>140–200 m/s</strong>. When a fast wave leaves hard rock and enters slow soft clay, energy gets <em>stuck</em> bouncing up and down — just like sea waves grow taller when they reach shallow beach water!
+    </div>
+    <div class="grid-2">
+      <div class="formula-box">
+        <div class="formula-title">Quarter-Wavelength Site Period (Layered Soil)</div>
+        <div class="eq">
+          T<sub>0</sub> ≈ 4 ∑<sub>i=1</sub><sup>n</sup> <span class="frac"><span class="num">H<sub>i</sub></span><span class="den">V<sub>s,i</sub></span></span>
+          &nbsp;&nbsp;,&nbsp;&nbsp;
+          f<sub>0</sub> ≈ <span class="frac"><span class="num">1</span><span class="den">T<sub>0</sub></span></span>
+        </div>
+        <div class="sym-list">
+          <div><b>Why "4"?</b> One standing wave fits a quarter-wavelength (λ/4 = H → λ = 4H) between fixed rock and free surface!</div>
+          <div><b>H<sub>i</sub> / V<sub>s,i</sub></b>: Travel time of shear wave through layer i.</div>
+        </div>
+      </div>
+      <div class="formula-box">
+        <div class="formula-title">Vₛ,₃₀ &amp; Impedance Contrast (α)</div>
+        <div class="eq" style="font-size:1.1rem">
+          V<sub>s,30</sub> = <span class="frac"><span class="num">30</span><span class="den">∑ (d<sub>i</sub> / V<sub>s,i</sub>)</span></span>
+          &nbsp;&nbsp;,&nbsp;&nbsp;
+          α = <span class="frac"><span class="num">ρ<sub>2</sub> · V<sub>s,2</sub></span><span class="den">ρ<sub>1</sub> · V<sub>s,1</sub></span></span>
+        </div>
+        <div class="sym-list">
+          <div><b>Vₛ,₃₀</b>: Time-averaged Vₛ over the top 30 m (used by NBC 105 &amp; EC8 to classify soil!).</div>
+          <div><b>α</b>: Impedance contrast. Bigger α = sharper trapping = taller HVSR peak! (Rule of thumb: α &gt; 2.5–3 creates strong peaks.)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="example-box">
+      <div class="ex-head">Worked Example 2 — Exact RATNA_BH2_120m Borehole from Your Paper</div>
+      <p style="margin:0 0 0.4rem">Logged borehole layers from <code>mod-curvaBH2.txt</code>: Layer 1 (23.8 m, Vₛ = 147.5 m/s), Layer 2 (87.2 m, Vₛ = 337.2 m/s), Layer 3 (9.0 m, Vₛ = 501.0 m/s).</p>
+      <div class="step">Step 1 — Quarter-wavelength T₀ (whole 120 m column):
+  travel time = (23.8 / 147.5) + (87.2 / 337.2) + (9.0 / 501.0)
+              = 0.1614 s + 0.2586 s + 0.0180 s = 0.4380 s
+  T₀ ≈ 4 × 0.4380 = 1.75 s   (Note: exact multi-layer SH transfer gives T_fund,0 = 1.343 s because
+                              impedance changes inside the column shift the mode!)
+
+Step 2 — Vₛ,₃₀ (only top 30 m: 23.8 m of Layer 1 + 6.2 m of Layer 2):
+  d/Vₛ sum = (23.8 / 147.5) + (6.2 / 337.2) = 0.16136 + 0.01839 = 0.17975 s
+  Vₛ,₃₀ = 30 / 0.17975 = 166.9 m/s  ← Exact number in your paper!
+
+Step 3 — Code class check:
+  Vₛ,₃₀ = 166.9 m/s &lt; 180 m/s  →  NBC 105:2020 "Very Soft Soil" (triggers site-specific study!)</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>2.4 Shallow Soil Peak vs. Deep Basin Peak (Real Kathmandu Numbers!)</h3>
+    <p>Notice a super cool thing in Kathmandu: <strong>one location can have TWO soil peaks!</strong> A deep peak from the entire 300–600 m ancient lake basin sitting on rock, AND a shallow peak from a soft top clay layer (0–50 m) sitting on stiffer gravel.</p>
+    <div class="table-wrap">
+      <table>
+        <caption>Selected free-field HVSR peaks from <code>site_hvsr_peaks.csv</code></caption>
+        <thead><tr><th scope="col">Station</th><th scope="col">Epoch / Sensor</th><th scope="col" class="num">f₀ (Hz)</th><th scope="col" class="num">T₀ = 1/f₀ (s)</th><th scope="col" class="num">H/V Amp</th><th scope="col">What It Sees</th></tr></thead>
+        <tbody>
+          <tr><td>NSET 2018</td><td>c0aas (1 Hz)</td><td class="num">0.1803</td><td class="num">5.55</td><td class="num">9.85</td><td>Very deep basin!</td></tr>
+          <tr><td>RATNA 2018</td><td>c0aas / c0844</td><td class="num">0.245–0.255</td><td class="num">3.92–4.08</td><td class="num">5.17–6.96</td><td>Classic central deep basin</td></tr>
+          <tr><td>DT_Basement / B2</td><td>Tromino TE3 (32-bit)</td><td class="num">0.250–0.261</td><td class="num">3.84–4.00</td><td class="num">5.76–5.85</td><td>Deep basin under Downtown</td></tr>
+          <tr><td>TC_Basement</td><td>GRILLA03 (32-bit)</td><td class="num">0.2607</td><td class="num">3.84</td><td class="num">5.73</td><td>Deep basin (misplaced file!)</td></tr>
+          <tr><td>Baluwatar 2018</td><td>c0aas / c0844</td><td class="num">0.277–0.320</td><td class="num">3.13–3.61</td><td class="num">6.06–6.41</td><td>Deep basin</td></tr>
+          <tr><td>Apeiron 2018 vs 2015</td><td>1 Hz vs 4.5 Hz</td><td class="num">0.313 vs 0.354</td><td class="num">3.19 vs 2.82</td><td class="num">6.31 vs 2.95</td><td>Sensor roll-off difference (Day 4!)</td></tr>
+          <tr><td>BH2 2015</td><td>Tromino (16-bit)</td><td class="num">0.655</td><td class="num">1.53</td><td class="num">4.85</td><td>Shallow alluvial contrast</td></tr>
+          <tr><td>DT_Point4_FF</td><td>Tromino (16-bit)</td><td class="num">0.7109</td><td class="num">1.41</td><td class="num">2.40</td><td>Shallow peak near Downtown 14F!</td></tr>
+          <tr><td>MotherHood MH_4</td><td>Tromino (16-bit)</td><td class="num">1.162 (0.261)</td><td class="num">0.86 (3.84)</td><td class="num">3.07 (3.50)</td><td>Local shallow + deep basin</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="key-point">
+      <strong>Big takeaway:</strong> Look at <code>DT_Point4_FF</code> (1.41 s) and <code>BH2 2015</code> (1.53 s). Mid-rise buildings like Downtown 14F (1.02 s) care about those <strong>shallow peaks</strong>, whereas 25–40 story towers care about the <strong>3.1–5.5 s deep basin</strong>!
+    </div>
+  </section>
+
+  <div class="day-nav-footer">
+    <button type="button" class="btn" data-go-tab="1">← Day 1: Signals &amp; FFT</button>
+    <label class="toggle-chip"><input type="checkbox" class="day-done-cb" data-day="2"> Mark Day 2 Complete</label>
+    <button type="button" class="btn primary" data-go-tab="3">Next: Day 3 — Structural Dynamics &amp; OMA →</button>
+  </div>
+
+</div>
+</div>
+
+<!-- ==================== PANEL 3: DAY 3 ==================== -->
+<div role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden="until-found">
+<div class="panel-inner">
+
+  <section class="day-hero purple">
+    <div class="day-meta">
+      <span class="chip purple">Day 3 of 7</span>
+      <span class="chip red">Very Important Core</span>
+      <span class="chip amber">OMA: FDD / EFDD / SSI-COV</span>
+    </div>
+    <h2>Structural Dynamics &amp; Operational Modal Analysis (OMA)</h2>
+    <p class="lead">You can't put a giant shaker on a 14-story building full of people in Kathmandu. OMA solves that: we just record ambient wind/traffic vibration ("output-only") and mathematically pull out the building's natural frequencies, damping, and mode shapes!</p>
+    <div class="target-box">
+      <span>✅</span>
+      <div><strong>End-of-day goal:</strong> Explain how the paper splits the two closely spaced Downtown 14F modes (<strong>0.98 Hz</strong> &amp; <strong>1.03–1.10 Hz</strong>) — and why simple HPB damping hits an ENBW brick wall!</div>
+    </div>
+  </section>
+
+  <!-- Interactive Lab 3A: Building Mode Shapes + Coupled Beating -->
+  <section class="lab" aria-label="Interactive Building Mode Shapes and Coupled Mode Beating Animation">
+    <div class="lab-header">
+      <h3><span class="live-dot" aria-hidden="true"></span> Live Lab 3A: Downtown 14F Mode Shapes &amp; Coupled Mode Beating!</h3>
+      <div class="btn-row" style="margin-top:0">
+        <button type="button" class="btn active" data-d3-mode="m1">Mode 1 (0.98 Hz)</button>
+        <button type="button" class="btn" data-d3-mode="m2">Mode 2 (3.38 Hz)</button>
+        <button type="button" class="btn" data-d3-mode="beat">Mode 1a + 1b Beating!</button>
+        <button type="button" class="btn" id="d3-play">Pause</button>
+      </div>
+    </div>
+    <p style="font-size:0.88rem;color:var(--text-muted);margin:0 0 0.7rem">
+      Click <strong>Mode 1a + 1b Beating</strong> to see what happens inside Downtown 14F when <code>f₁ₐ = 0.98 Hz</code> (NS) and <code>f₁ᵦ = 1.09 Hz</code> (EW) shake together! The motion grows big and small in a slow <strong>9.1-second beat</strong> (<code>T_beat = 1 / |1.09 − 0.98|</code>) — which tricks simple damping formulas!
+    </p>
+    <div class="canvas-wrap">
+      <canvas id="canvas-d3-bldg" width="1060" height="310" aria-label="Animated Downtown 14F building swaying in Mode 1, Mode 2, or coupled beating"></canvas>
+    </div>
+    <div class="readout-strip">
+      <div class="readout"><div class="r-lbl">Downtown 14F f₂ / f₁</div><div class="r-val">3.375 / 0.984 = 3.43</div></div>
+      <div class="readout"><div class="r-lbl">Ideal Shear Beam</div><div class="r-val">f₂ / f₁ = 3.00</div></div>
+      <div class="readout"><div class="r-lbl">Ideal Flexural Cantilever</div><div class="r-val">f₂ / f₁ = 6.27</div></div>
+      <div class="readout"><div class="r-lbl">Beat Period (1a vs 1b)</div><div class="r-val">1 / (1.09 − 0.98) = 9.1 s</div></div>
+    </div>
+  </section>
+
+  <!-- Interactive Lab 3B: HPB vs ENBW Floor -->
+  <section class="lab" aria-label="Interactive Half-Power Bandwidth vs ENBW Floor Lab">
+    <div class="lab-header">
+      <h3><span class="live-dot" aria-hidden="true"></span> Live Lab 3B: Why HPB Hits the Hann ENBW Damping Floor</h3>
+    </div>
+    <p style="font-size:0.88rem;color:var(--text-muted);margin:0 0 0.7rem">
+      Move <strong>True Damping ζ</strong> down to <code>0.9%</code> (like Downtown 14F Mode 1a in EFDD) and check what a <strong>60 s</strong> vs <strong>40 s</strong> Hann window reads! Even if the building had <em>zero</em> damping, the window itself makes the peak look wider — that fake minimum limit is called the <strong>ENBW floor</strong>!
+    </p>
+    <div class="canvas-wrap">
+      <canvas id="canvas-d3-hpb" width="1060" height="270" aria-label="Resonance peak showing true damping versus Hann ENBW broadened peak and half-power points"></canvas>
+    </div>
+    <div class="controls-bar">
+      <div class="ctrl">
+        <label for="d3-fn">Natural Frequency fₙ <output id="d3-fn-out">0.98 Hz</output></label>
+        <input type="range" id="d3-fn" min="0.5" max="4.5" step="0.02" value="0.98">
+      </div>
+      <div class="ctrl">
+        <label for="d3-zeta">True Damping ζ <output id="d3-zeta-out">0.90%</output></label>
+        <input type="range" id="d3-zeta" min="0.2" max="5.0" step="0.05" value="0.90">
+      </div>
+      <div class="ctrl">
+        <label for="d3-lw">Window Length L_w <output id="d3-lw-out">60 s</output></label>
+        <input type="range" id="d3-lw" min="20" max="120" step="5" value="60">
+      </div>
+    </div>
+    <div class="readout-strip">
+      <div class="readout"><div class="r-lbl">True Damping ζ</div><div class="r-val" id="d3-r-true">0.90%</div></div>
+      <div class="readout warn-r"><div class="r-lbl">Hann ENBW Floor = 1.5/(2·fₙ·L_w)</div><div class="r-val" id="d3-r-floor">1.28%</div></div>
+      <div class="readout" id="d3-app-card"><div class="r-lbl">Apparent HPB (≈ √(ζ² + floor²))</div><div class="r-val" id="d3-r-app">1.56%</div></div>
+      <div class="readout"><div class="r-lbl">Half-Power Bandwidth Δf_HP</div><div class="r-val" id="d3-r-bw">0.031 Hz</div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>3.1 SDOF, MDOF &amp; Key Formulas</h3>
+    <p>An <strong>SDOF</strong> (Single Degree of Freedom) building acts like a single mass <em>m</em> on a spring <em>k</em> with shock absorber <em>c</em>. A real multi-story building is <strong>MDOF</strong> — it has multiple natural "dances" (<strong>modes</strong>): Mode 1 (everyone sways together), Mode 2 (lower floors go right, upper floors go left — S-shape!), Mode 3 (even wigglier), etc.</p>
+    <div class="grid-2">
+      <div class="formula-box">
+        <div class="formula-title">Natural Frequency &amp; Half-Power Bandwidth</div>
+        <div class="eq">
+          f<sub>n</sub> = <span class="frac"><span class="num">1</span><span class="den">2π</span></span> √(<span class="frac"><span class="num">k</span><span class="den">m</span></span>)
+          &nbsp;,&nbsp;
+          ζ<sub>HPB</sub> = <span class="frac"><span class="num">f<sub>U</sub> − f<sub>L</sub></span><span class="den">2 f<sub>n</sub></span></span>
+        </div>
+        <div class="sym-list">
+          <div><b>k, m</b>: Stiffness &amp; mass (stiffer = higher f, heavier = lower f)</div>
+          <div><b>f<sub>U</sub>, f<sub>L</sub></b>: Frequencies where power drops to <strong>½ of peak</strong> (amplitude = 1/√2 = 0.707)</div>
+        </div>
+      </div>
+      <div class="formula-box">
+        <div class="formula-title">Hann ENBW Damping Floor (Your Paper's Eq.)</div>
+        <div class="eq">
+          ζ<sub>floor</sub>(f<sub>m</sub>, L<sub>w</sub>) = <span class="frac"><span class="num">1.5</span><span class="den">2 f<sub>m</sub> L<sub>w</sub></span></span>
+        </div>
+        <div class="sym-list">
+          <div><b>1.5</b>: Equivalent Noise Bandwidth factor of a Hann window (in bins)</div>
+          <div><b>L<sub>w</sub></b>: Sub-window length in seconds (40 s or 60 s in your paper)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="example-box">
+      <div class="ex-head">Worked Example 3 — Why Downtown 14F 60 s HPB Was Stuck at ~1.27%!</div>
+      <div class="step">Downtown 14F Mode 1a: f_m = 0.9844 Hz
+  With L_w = 40 s Hann window:  ζ_floor = 1.5 / (2 × 0.9844 × 40) = 0.01905 = 1.91%
+    → Actual 40 s HPB measured: 2.06–2.14%  (almost pure window blur!)
+  With L_w = 60 s Hann window:  ζ_floor = 1.5 / (2 × 0.9844 × 60) = 0.01270 = 1.27%
+    → Actual 60 s HPB measured: 1.24–1.50%  (sitting right ON the ENBW floor!)
+  Clean EFDD result:            ζ_EFDD  = 0.79–1.26%  (no window widening!)
+  Subspace SSI-COV result:      ζ_SSI   = 1.66–2.23%  (Mode 1a) vs 3.26–4.23% (Mode 1b)</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>3.2 The 3 OMA Methods — Explained Without Pain!</h3>
+    <div class="grid-3">
+      <div class="stat-card">
+        <h4 style="margin-top:0;color:var(--blue)">1. FDD (Frequency Domain Decomposition)</h4>
+        <p style="font-size:0.88rem">Put the NS and EW cross-spectra into a 2×2 matrix <code>G_yy(f)</code> at every frequency. Run <strong>SVD</strong> (<code>G = U·Σ·Uᴴ</code>) — it automatically rotates your sensor axes to find the strongest vibration direction!
+        <br>• <strong>σ₁(f)</strong> = biggest singular value (main peak)<br>• <strong>σ₂(f)</strong> = second singular value (hidden close mode!)<br>• If <strong>σ₁ / σ₂</strong> drops close to 1 (like 1.20–1.89 at Downtown 14F!), TWO modes are overlapping!</p>
+      </div>
+      <div class="stat-card">
+        <h4 style="margin-top:0;color:var(--accent)">2. EFDD (Enhanced FDD)</h4>
+        <p style="font-size:0.88rem">Take the peak shape around one mode using match score <strong>MAC ≥ 0.80</strong>. Run an <strong>Inverse FFT</strong> to bring it back to time — you get a clean shaking-down wave <code>R(τ)</code>! Fit a straight line to the log of its peaks (log decrement):<br>
+        <code>δ = ln(R_k / R_{k+1})</code> → <code>ζ = δ / √(4π² + δ²)</code>.<br>
+        <strong>No window widening!</strong></p>
+      </div>
+      <div class="stat-card">
+        <h4 style="margin-top:0;color:var(--purple)">3. SSI-COV (Stochastic Subspace ID)</h4>
+        <p style="font-size:0.88rem">Works straight in the <strong>time domain</strong> (no FFT at all!). Makes a big matrix of time-shifted correlations (<strong>block-Hankel matrix</strong>, 30 steps), runs SVD for sizes n = 4, 6, …, 24, and draws a <strong>stabilization chart</strong>.<br>
+        Fake noise points jump around. <strong>Real building modes line up in a straight vertical stack</strong> with <code>|Δf/f| &lt; 1%</code>, <code>|Δζ/ζ| &lt; 5%</code>, and <code>MAC &gt; 0.95</code>!</p>
+      </div>
+    </div>
+    <div class="formula-box">
+      <div class="formula-title">MAC — Modal Assurance Criterion (Are two mode shapes the same?)</div>
+      <div class="eq">
+        MAC(φ<sub>a</sub>, φ<sub>b</sub>) = <span class="frac"><span class="num">| φ<sub>a</sub><sup>H</sup> · φ<sub>b</sub> |²</span><span class="den">(φ<sub>a</sub><sup>H</sup> φ<sub>a</sub>) · (φ<sub>b</sub><sup>H</sup> φ<sub>b</sub>)</span></span>
+      </div>
+      <div class="sym-list">
+        <div><b>MAC = 1.0</b>: Exact twin mode shapes!</div>
+        <div><b>MAC = 0.0</b>: Totally different modes (90° apart)</div>
+        <div><b>Your paper thresholds</b>: EFDD bell uses <code>MAC ≥ 0.80</code>; SSI-COV stability uses <code>MAC &gt; 0.95</code></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive MAC calculator -->
+  <section class="card">
+    <h3>Interactive MAC Calculator + Real Building Results</h3>
+    <p style="font-size:0.88rem;color:var(--text-muted)">Try comparing Downtown 14F's NS mode shape <code>[0.362, 0.737, 0.967, 1.000]</code> against EW <code>[0.480, 0.891, 0.927, 1.000]</code>, or against a Mode 2 shape <code>[1.291, 1.095, 0.838, -1.000]</code>!</p>
+    <div class="grid-2">
+      <div>
+        <div class="ctrl" style="margin-bottom:0.5rem">
+          <label for="d3-mac-a">Vector φₐ (4F, 8F, 12F, 14F)</label>
+          <input type="text" id="d3-mac-a" value="0.362, 0.737, 0.967, 1.000" style="padding:0.4rem;border-radius:7px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-family:var(--font-mono)">
+        </div>
+        <div class="ctrl">
+          <label for="d3-mac-b">Vector φᵦ (4F, 8F, 12F, 14F)</label>
+          <input type="text" id="d3-mac-b" value="0.480, 0.891, 0.927, 1.000" style="padding:0.4rem;border-radius:7px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-family:var(--font-mono)">
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn" id="d3-mac-ex1">DT NS vs EW (Mode 1)</button>
+          <button type="button" class="btn" id="d3-mac-ex2">Mode 1 vs Signed Mode 2</button>
+        </div>
+      </div>
+      <div class="readout" style="display:flex;flex-direction:column;justify-content:center">
+        <div class="r-lbl">Computed MAC Value</div>
+        <div class="r-val" id="d3-mac-out" style="font-size:1.7rem">0.986</div>
+        <div id="d3-mac-note" style="font-size:0.84rem;color:var(--text-muted);margin-top:0.25rem">Very similar shapes (unsigned 1st modes!)</div>
+      </div>
+    </div>
+
+    <div class="table-wrap" style="margin-top:1rem">
+      <table>
+        <caption>Summary of the 3 Instrumented Kathmandu Buildings (from Tables 2 &amp; 3)</caption>
+        <thead><tr><th scope="col">Building</th><th scope="col">Mode</th><th scope="col" class="num">FDD f (Hz)</th><th scope="col" class="num">60s HPB ζ</th><th scope="col" class="num">EFDD ζ</th><th scope="col" class="num">SSI-COV ζ</th><th scope="col">Key Story</th></tr></thead>
+        <tbody>
+          <tr><td>Downtown 14F</td><td>1a (NS-dom, 22–33°)</td><td class="num">0.969–0.984</td><td class="num">1.24–1.50%</td><td class="num">0.79–1.26%</td><td class="num">1.66–2.23%</td><td>HPB stuck on 1.27% ENBW floor</td></tr>
+          <tr><td>Downtown 14F</td><td>1b (EW-dom, 48–61°)</td><td class="num">1.08–1.11 (shld)</td><td class="num">1.40–1.54%</td><td class="num">0.98–1.97%</td><td class="num">3.26–4.23%</td><td>Closely coupled shoulder!</td></tr>
+          <tr><td>TimeCollege 7F</td><td>1 EW (86–87°)</td><td class="num">1.453</td><td class="num">0.96–1.34%</td><td class="num">1.54–2.20%</td><td class="num">1.91–2.10%</td><td>Softer direction (SSR = 63.5×!)</td></tr>
+          <tr><td>TimeCollege 7F</td><td>1 NS (3–4°)</td><td class="num">1.875–1.922</td><td class="num">0.75–0.82%</td><td class="num">1.79–4.32%</td><td class="num">2.65–3.41%</td><td>Stiffer direction (clearly split)</td></tr>
+          <tr><td>Apeiron 2F</td><td>1 (EW-dom, 80°)</td><td class="num">4.172</td><td class="num">0.33%</td><td class="num">0.98% (3.48%@4k)</td><td class="num">7.09% (3 poles)</td><td>Wide peak mixed with soil</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="warn">
+      <strong>Important honesty in your paper:</strong> Why do mode shapes have <em>no +/− signs</em>? Because the floor-to-floor match score (coherence) was very low (<code>γ² ≤ 0.124</code>) or floors were recorded one after another (not at the same time), so we cannot be sure which floor moves left or right together!
+    </div>
+  </section>
+
+  <details class="paper-fig">
+    <summary>Real Manuscript Figure 2 — Downtown 14F OMA, Polarization Roses &amp; Mode Shapes</summary>
+    <div class="fig-body">
+      <figure style="margin:0">
+        <img src="Kathmandu_SHM_SSI_Q1/figures/Fig2_Downtown_14F_OMA_and_ModeShapes.png" alt="Downtown 14F stacked HVSR, floor-to-basement SSR, directional polarization roses, and unsigned mode shape amplitudes">
+        <figcaption>Figure 2 from your manuscript: Note the Mode 1a/1b shoulder around 0.98–1.10 Hz and the steady rise of Mode 1 height from 4F to 14F.</figcaption>
+      </figure>
+    </div>
+  </details>
+  <details class="paper-fig">
+    <summary>Real Manuscript Figure 3 — TimeCollege 7F, Apeiron 2F &amp; Damping Estimator Comparison</summary>
+    <div class="fig-body">
+      <figure style="margin:0">
+        <img src="Kathmandu_SHM_SSI_Q1/figures/Fig3_TimeCollege_Apeiron_and_Damping.png" alt="TimeCollege 7F modes, Apeiron 2015 vs 2018 comparison, and HPB vs ENBW vs EFDD vs SSI-COV damping chart">
+        <figcaption>Figure 3 from your manuscript: TimeCollege's clean 1.45 vs 1.88 Hz split and how 60 s HPB sits directly on the Hann ENBW floor at Downtown 14F.</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <div class="day-nav-footer">
+    <button type="button" class="btn" data-go-tab="2">← Day 2: HVSR &amp; Soil</button>
+    <label class="toggle-chip"><input type="checkbox" class="day-done-cb" data-day="3"> Mark Day 3 Complete</label>
+    <button type="button" class="btn primary" data-go-tab="4">Next: Day 4 — Sensors &amp; Coherence →</button>
+  </div>
+
+</div>
+</div>
+
+<!-- ==================== PANEL 4: DAY 4 ==================== -->
+<div role="tabpanel" id="panel-4" aria-labelledby="tab-4" hidden="until-found">
+<div class="panel-inner">
+
+  <section class="day-hero amber">
+    <div class="day-meta">
+      <span class="chip amber">Day 4 of 7</span>
+      <span class="chip red">Unique Paper Contribution!</span>
+      <span class="chip blue">Sensors + Statistics</span>
+    </div>
+    <h2>Sensors, Calibration &amp; Coherence</h2>
+    <p class="lead">Before blaming an earthquake or changing soil stiffness, ask: <em>"Could the two sensors just be reading the ground differently?"</em> This is one of the best and most special parts of your paper!</p>
+    <div class="target-box">
+      <span>✅</span>
+      <div><strong>End-of-day goal:</strong> Explain why the 1 Hz and 4.5 Hz DataCube sensors gave <strong>33.5–126.5× different sizes</strong> at 0.30–0.50 Hz — and why short overlaps fool you with fake high coherence!</div>
+    </div>
+  </section>
+
+  <!-- Interactive Lab 4A: 1 Hz vs 4.5 Hz Geophone Transfer Function -->
+  <section class="lab" aria-label="Interactive 1 Hz versus 4.5 Hz Geophone Frequency Response Simulator">
+    <div class="lab-header">
+      <h3><span class="live-dot" aria-hidden="true"></span> Live Lab 4A: 1 Hz vs. 4.5 Hz Geophone Roll-Off (Watch Them Shake!)</h3>
+      <button type="button" class="btn" id="d4-play">Pause</button>
+    </div>
+    <p style="font-size:0.88rem;color:var(--text-muted);margin:0 0 0.7rem">
+      Drag the ground shaking frequency from <strong>10 Hz</strong> (traffic) down to <strong>0.35 Hz</strong> (deep Kathmandu basin)! On the left, watch the two geophones respond to the <strong>exact same ground wave</strong>. At 0.35 Hz, the 4.5 Hz sensor practically stops moving — creating the massive <strong>~80× theoretical ratio</strong> (and <strong>33.5–126.5× observed</strong>)!
+    </p>
+    <div class="canvas-wrap">
+      <canvas id="canvas-d4-geo" width="1060" height="320" aria-label="Animated 1 Hz and 4.5 Hz geophone coils alongside their transfer function ratio curve"></canvas>
+    </div>
+    <div class="controls-bar">
+      <div class="ctrl">
+        <label for="d4-freq">Ground Wave Frequency f <output id="d4-freq-out">0.35 Hz</output></label>
+        <input type="range" id="d4-freq" min="0.15" max="15.0" step="0.05" value="0.35">
+      </div>
+      <div class="ctrl">
+        <label for="d4-h45">4.5 Hz Geophone Damping hₙ <output id="d4-h45-out">0.63</output></label>
+        <input type="range" id="d4-h45" min="0.50" max="0.80" step="0.01" value="0.63">
+      </div>
+      <div class="readout"><div class="r-lbl">|H₁Hz(f)| Relative Gain</div><div class="r-val" id="d4-r-h1">0.12</div></div>
+      <div class="readout"><div class="r-lbl">|H₄.₅Hz(f)| Relative Gain</div><div class="r-val" id="d4-r-h45">0.006</div></div>
+      <div class="readout amber"><div class="r-lbl">Theoretical 4·|H₁|/|H₄.₅|</div><div class="r-val" id="d4-r-ratio">80.4×</div></div>
+    </div>
+  </section>
+
+  <!-- Interactive Lab 4B: Coherence Bias Simulator -->
+  <section class="lab" aria-label="Interactive Coherence Significance Bound Calculator">
+    <div class="lab-header">
+      <h3><span class="live-dot" aria-hidden="true"></span> Live Lab 4B: The Small-Sample Coherence Trap!</h3>
+      <div class="btn-row" style="margin-top:0">
+        <button type="button" class="btn active" data-d4-coh="tc5">BH2 ↔ TC_5p (179 s, 8192)</button>
+        <button type="button" class="btn" data-d4-coh="tc5_2k">BH2 ↔ TC_5p (179 s, 2048)</button>
+        <button type="button" class="btn" data-d4-coh="ratna">RATNA Overlap (2755 s, 8192)</button>
+        <button type="button" class="btn" data-d4-coh="dt14">DT B2 ↔ 14F (616 s, 8192)</button>
+      </div>
+    </div>
+    <div class="controls-bar" style="margin-top:0.2rem">
+      <div class="ctrl">
+        <label for="d4-ovl">Overlap Duration (s) <output id="d4-ovl-out">179 s</output></label>
+        <input type="range" id="d4-ovl" min="100" max="3000" step="10" value="179">
+      </div>
+      <div class="ctrl">
+        <label for="d4-nper">nperseg (samples) <output id="d4-nper-out">8192</output></label>
+        <select id="d4-nper">
+          <option value="2048">2048 (16 s @ 128 Hz)</option>
+          <option value="4096">4096 (32 s @ 128 Hz)</option>
+          <option value="8192" selected>8192 (64 s @ 128 Hz)</option>
+        </select>
+      </div>
+      <div class="ctrl">
+        <label for="d4-fs">Sampling fₛ (Hz)</label>
+        <select id="d4-fs">
+          <option value="128" selected>128 Hz (Tromino)</option>
+          <option value="200">200 Hz (DataCube)</option>
+        </select>
+      </div>
+    </div>
+    <div class="readout-strip">
+      <div class="readout"><div class="r-lbl">Segments K (50% overlap)</div><div class="r-val" id="d4-c-k">4</div></div>
+      <div class="readout"><div class="r-lbl">Effective K_eff (Hann corr.)</div><div class="r-val" id="d4-c-keff">3.84</div></div>
+      <div class="readout warn-r"><div class="r-lbl">95% Null Bound γ²₉₅%</div><div class="r-val" id="d4-c-bound">0.652</div></div>
+      <div class="readout"><div class="r-lbl">Verdict</div><div class="r-val" id="d4-c-msg" style="font-size:0.86rem">Short overlap → high fake floor!</div></div>
+    </div>
+  </section>
+
+  <section class="grid-2">
+    <div class="card">
+      <h3>4.1 Geophone vs. Accelerometer (Plain English)</h3>
+      <ul>
+        <li><strong>Geophone (Tromino, DataCube):</strong> A tiny magnet hanging on a spring inside a wire coil. When the ground moves, the magnet stays still for a moment and makes electricity matching the ground <strong>speed (velocity)</strong>. Great for tiny noise — <em>but for waves slower than its own frequency fₙ, the magnet moves WITH the box and gives almost zero signal!</em></li>
+        <li><strong>Accelerometer (Gorkha Mitutoyo JEP-6A3-2):</strong> Built to record huge <strong>acceleration</strong> up to ±1–2g without hitting its limit! Heavily damped (<code>f₀ = 3.0 Hz, h = 26.0</code>) so it works well even for slow waves — and your paper removes its sensor effect (deconvolution) to get the true ground motion.</li>
+      </ul>
+      <div class="formula-box">
+        <div class="formula-title">2nd-Order Velocity Sensor Formula</div>
+        <div class="eq" style="font-size:1.1rem">
+          H<sub>vel</sub>(f) = <span class="frac"><span class="num">(f / f<sub>n</sub>)²</span><span class="den">(f / f<sub>n</sub>)² − 1 − i·2h<sub>n</sub>(f / f<sub>n</sub>)</span></span>
+        </div>
+        <div class="sym-list">
+          <div><b>f ≫ f<sub>n</sub> (flat passband)</b>: |H| ≈ 1.0 (honest!)</div>
+          <div><b>f ≪ f<sub>n</sub> (roll-off!)</b>: |H| ≈ (f / f<sub>n</sub>)² → drops like a rock!</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>4.2 Bit Depth &amp; Digital Count Scaling (16-bit vs 32-bit)</h3>
+      <div class="analogy">
+        <strong>Ruler Analogy:</strong> A <strong>16-bit</strong> digitizer divides voltage into <code>2¹⁶ = 65,536</code> tiny tick marks (counts). A <strong>32-bit</strong> digitizer uses a much finer ruler with <strong>65,536× more counts</strong> for the exact same physical mm/s motion! If you forget to divide by 65,536 before comparing 32-bit basement to 16-bit upper floors, your floor/basement ratio is off by sixty-five thousand times!
+      </div>
+      <ul>
+        <li><strong>Tromino Survey2015 check:</strong> <code>TEP-0201 / TRZ-0188</code> (16-bit) vs <code>TE3-0133</code> (32-bit: <code>DT_Basement</code>, <code>DT_basement2</code>, <code>TC_Basement</code>).</li>
+        <li><strong>Fit check (<code>GRILLA31.trc</code>):</strong> Least-squares fit gave <code>K = 3.089 × 10⁻⁵ mm/s/count</code>, <code>f₀ = 3.192 Hz</code>, <code>h = 1.067</code> with median coherence <strong>0.9992–0.9998</strong>!</li>
+        <li><strong>Proof of scaling:</strong> Vertical Z-SSR ratios at 0.98 Hz were <strong>0.785 (4F), 0.795 (8F), 0.901 (12F), 1.110 (14F)</strong> — right around 1.0, proving the 65,536× fix worked!</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>4.3 Worked Example — Why 1 Hz Beats 4.5 Hz at 0.35 Hz by ~80×!</h3>
+    <div class="example-box">
+      <div class="ex-head">Worked Example 4 — Exact Paper Numbers (RATNA &amp; NSET 2018 Overlap)</div>
+      <div class="step">At f = 0.35 Hz (deep Kathmandu basin wave!), with manufacturer 4× passband gain:
+  1 Hz geophone (fₙ = 1.0 Hz, hₙ = 0.707):
+    u = f / fₙ = 0.35 / 1.0 = 0.35
+    |H₁(0.35)| = u² / √[(1 − u²)² + (2·hₙ·u)²] = 0.1225 / √[0.8775² + 0.4949²] = 0.1225 / 1.0074 = 0.1216
+
+  4.5 Hz geophone (fₙ = 4.5 Hz, hₙ = 0.63):
+    u = f / fₙ = 0.35 / 4.5 = 0.0778
+    |H₄.₅(0.35)| = u² / √[(1 − u²)² + (2·hₙ·u)²] = 0.00605 / √[0.9940² + 0.0980²] = 0.00605 / 0.9988 = 0.00606
+
+  Theoretical ratio = 4 × (0.1216 / 0.00606) = 80.3×  ← Exact match to your paper (80.3–80.4×)!
+  Measured real-data ratios (0.30–0.50 Hz across 3 pairs): 33.5× to 126.5×!
+    → RATNA H at 0.35 Hz: 104.0×  (right next to theory!)
+    → RATNA Z coherence at 0.25 Hz: γ²_Z = 0.0161  &lt;  γ²₉₅% = 0.0237  (buried in self-noise!)</div>
+    </div>
+
+    <div class="formula-box">
+      <div class="formula-title">Magnitude-Squared Coherence &amp; 95% Null Bound</div>
+      <div class="eq" style="font-size:1.1rem">
+        γ²<sub>xy</sub>(f) = <span class="frac"><span class="num">|G<sub>xy</sub>(f)|²</span><span class="den">G<sub>xx</sub>(f) · G<sub>yy</sub>(f)</span></span>
+        &nbsp;&nbsp;,&nbsp;&nbsp;
+        γ²<sub>95%</sub> = 1 − 0.05<sup>1 / (K<sub>eff</sub> − 1)</sup>
+      </div>
+      <div class="sym-list">
+        <div><b>γ² = 1</b>: Sensor Y matches sensor X perfectly at frequency f</div>
+        <div><b>γ² = 0</b>: No link (just noise or sensor limit)</div>
+        <div><b>K<sub>eff</sub></b>: Real count of independent pieces ≈ <code>K / [1 + 2(1−1/K)·0.167²]</code></div>
+        <div><b>Trap!</b>: If K = 4 (only 179 s with 64 s pieces), pure random noise can give γ² ≈ 0.65!</div>
+      </div>
+    </div>
+  </section>
+
+  <details class="paper-fig">
+    <summary>Real Manuscript Figure 1 — Study Map, 1 Hz vs 4.5 Hz Roll-Off &amp; GRILLA31 Fit</summary>
+    <div class="fig-body">
+      <figure style="margin:0">
+        <img src="Kathmandu_SHM_SSI_Q1/figures/Fig1_Study_Context_and_Sensor_Calibration.png" alt="Map of Kathmandu Valley stations, 1 Hz vs 4.5 Hz empirical and theoretical transfer ratio curves, and GRILLA31 velocity fit">
+        <figcaption>Figure 1 from your manuscript: Notice how the real RATNA/NSET curves climb steeply below 2 Hz following the 2nd-order sensor physics.</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <div class="day-nav-footer">
+    <button type="button" class="btn" data-go-tab="3">← Day 3: OMA</button>
+    <label class="toggle-chip"><input type="checkbox" class="day-done-cb" data-day="4"> Mark Day 4 Complete</label>
+    <button type="button" class="btn primary" data-go-tab="5">Next: Day 5 — 1D EQL Site Response →</button>
+  </div>
+
+</div>
+</div>
+
+<!-- ==================== PANEL 5: DAY 5 ==================== -->
+<div role="tabpanel" id="panel-5" aria-labelledby="tab-5" hidden="until-found">
+<div class="panel-inner">
+
+  <section class="day-hero">
+    <div class="day-meta">
+      <span class="chip">Day 5 of 7</span>
+      <span class="chip red">Most Demanding Geotech Section</span>
+      <span class="chip amber">Vucetic–Dobry + Kelvin–Voigt</span>
+    </div>
+    <h2>Geotechnical Earthquake Engineering &amp; 1D EQL Site Response</h2>
+    <p class="lead">Tiny everyday noise barely moves the soil — so clay stays stiff. During a big M<sub>w</sub> 7.8 Gorkha earthquake, the soil bends a lot, turns <strong>4–6× softer</strong>, loses lots of energy as damping, and its shaking period <strong>almost DOUBLES!</strong></p>
+    <div class="target-box">
+      <span>✅</span>
+      <div><strong>End-of-day goal:</strong> Explain how the <code>RATNA_BH2_Basin_340m</code> soil column stretches from <strong>2.31 s</strong> (small waves) to <strong>4.43–4.82 s</strong> (Gorkha shaking) using step-by-step EQL math!</div>
+    </div>
+  </section>
+
+  <!-- Interactive Lab 5A: Vucetic-Dobry Curves + Live Shearing Soil Element -->
+  <section class="lab" aria-label="Interactive Vucetic-Dobry G/Gmax, Damping, and Soil Hysteresis Simulator">
+    <div class="lab-header">
+      <h3><span class="live-dot" aria-hidden="true"></span> Live Lab 5A: Soil Softening (G/Gmax), Damping &amp; Hysteresis Loop</h3>
+      <button type="button" class="btn" id="d5-play">Pause</button>
+    </div>
+    <p style="font-size:0.88rem;color:var(--text-muted);margin:0 0 0.7rem">
+      Slide <strong>Shear Strain γ</strong> from <code>0.0001%</code> (microtremor!) up to <code>0.5%</code> (Gorkha clay!) and switch <strong>Plasticity Index (PI)</strong> between <code>0</code> (Sand) and <code>30</code> (Kathmandu lacustrine clay). Watch the stiffness curve collapse, the damping climb, and the <strong>stress–strain hysteresis loop fatten up</strong>!
+    </p>
+    <div class="canvas-wrap">
+      <canvas id="canvas-d5-vd" width="1060" height="310" aria-label="Vucetic-Dobry G/Gmax and damping curves beside an animated shearing soil block and hysteresis loop"></canvas>
+    </div>
+    <div class="controls-bar">
+      <div class="ctrl">
+        <label for="d5-logg">Shear Strain γ (%) <output id="d5-g-out">0.47%</output></label>
+        <input type="range" id="d5-logg" min="-4" max="0.3" step="0.02" value="-0.33">
+      </div>
+      <div class="ctrl">
+        <label for="d5-pi">Plasticity Index (PI) <output id="d5-pi-out">PI = 30 (Clay)</output></label>
+        <select id="d5-pi">
+          <option value="0">PI = 0 (Sand — softens fast!)</option>
+          <option value="15">PI = 15 (Silty Clay)</option>
+          <option value="30" selected>PI = 30 (Kathmandu Clay)</option>
+          <option value="50">PI = 50 (Very Plastic Clay)</option>
+        </select>
+      </div>
+      <div class="readout"><div class="r-lbl">G / Gmax Remaining</div><div class="r-val" id="d5-r-gg">0.20</div></div>
+      <div class="readout amber"><div class="r-lbl">Material Damping ξ</div><div class="r-val" id="d5-r-xi">18.2%</div></div>
+      <div class="readout"><div class="r-lbl">Period Stretch 1/√(G/Gmax)</div><div class="r-val" id="d5-r-stretch">2.24×</div></div>
+    </div>
+  </section>
+
+  <!-- Interactive Lab 5B: EQL Iteration Stepper -->
+  <section class="lab" aria-label="Interactive 1D EQL Convergence Animator">
+    <div class="lab-header">
+      <h3><span class="live-dot" aria-hidden="true"></span> Live Lab 5B: Watch 1D EQL Iterate (RATNA_BH2_Basin_340m, KTP E)</h3>
+      <div class="btn-row" style="margin-top:0">
+        <button type="button" class="btn primary" id="d5-iter-next">Next Iteration →</button>
+        <button type="button" class="btn" id="d5-iter-reset">Reset to Elastic</button>
+      </div>
+    </div>
+    <p style="font-size:0.88rem;color:var(--text-muted);margin:0 0 0.6rem">
+      Because 1D wave math is linear, how do we model <em>nonlinear</em> soil? We play a smart guessing game! Start with stiff soil → compute peak strain γ_max → take <strong>effective strain γ_eff = 0.65 · γ_max</strong> → look up softer G and bigger ξ on Vucetic–Dobry → re-run until changes are &lt; <strong>0.5%</strong>!
+    </p>
+    <div class="canvas-wrap">
+      <canvas id="canvas-d5-iter" width="1060" height="210" aria-label="Step-by-step EQL convergence of fundamental site period T_fund and G/Gmax"></canvas>
+    </div>
+    <div class="readout-strip">
+      <div class="readout"><div class="r-lbl">Iteration</div><div class="r-val" id="d5-it-num">0 (Initial Elastic)</div></div>
+      <div class="readout"><div class="r-lbl">Site Period T_fund</div><div class="r-val" id="d5-it-t">2.31 s</div></div>
+      <div class="readout"><div class="r-lbl">Soft Clay G/Gmax</div><div class="r-val" id="d5-it-gg">1.000</div></div>
+      <div class="readout"><div class="r-lbl">Damping ξ (top clay)</div><div class="r-val" id="d5-it-xi">1.0%</div></div>
+      <div class="readout"><div class="r-lbl">Status</div><div class="r-val" id="d5-it-stat" style="font-size:0.86rem">Click Next Iteration →</div></div>
+    </div>
+  </section>
+
+  <section class="grid-2">
+    <div class="card">
+      <h3>5.1 Soil Stiffness &amp; Kelvin–Voigt Model</h3>
+      <div class="formula-box">
+        <div class="formula-title">Maximum Shear Modulus &amp; Complex Modulus</div>
+        <div class="eq">
+          G<sub>max</sub> = ρ · V<sub>s</sub>²
+          &nbsp;&nbsp;,&nbsp;&nbsp;
+          G<sup>*</sup> = G · (1 + i · 2ξ)
+        </div>
+        <div class="sym-list">
+          <div><b>G<sub>max</sub></b>: Low-strain soil shear stiffness (Pa)</div>
+          <div><b>ρ</b>: Soil bulk density (kg/m³), e.g., 1,750 for soft clay</div>
+          <div><b>V<sub>s</sub></b>: Shear wave velocity (m/s)</div>
+          <div><b>G<sup>*</sup></b>: Kelvin–Voigt spring + dashpot combined into one complex number!</div>
+        </div>
+      </div>
+      <p style="font-size:0.9rem"><strong>Effective Strain (<code>0.65 γ_max</code>):</strong> During an earthquake, the single biggest spike <code>γ_max</code> happens only for a moment. Most waves are smaller — so EQL / SHAKE91 uses <strong>65% of the peak strain</strong> as a fair average (simple rule: ~0.1×(M−1) for M≈7.5–7.8!).</p>
+    </div>
+
+    <div class="card">
+      <h3>5.2 Worked Example — Why 340 m Stretches from 2.31 → 4.43–4.82 s!</h3>
+      <div class="example-box">
+        <div class="ex-head">Worked Example 5 — Top Soft Clay Layer (RATNA_BH2)</div>
+        <div class="step">Top clay: H = 23.8 m, Vₛ₀ = 147.5 m/s, ρ = 1,750 kg/m³, PI = 30
+  1) G_max = ρ · Vₛ₀² = 1750 × (147.5)² = 38.07 MPa
+
+Under KTP E shaking (γ_max = 0.466%, γ_eff = 0.65 × 0.466% = 0.303%):
+  2) Vucetic–Dobry (PI = 30) gives:  G / G_max = 0.205,  ξ = 17.76%
+  3) Softened shear modulus:         G_eq = 0.205 × 38.07 = 7.81 MPa
+  4) Softened shear-wave speed:      Vₛ,eq = 147.5 × √0.205 = 66.8 m/s! (less than HALF!)
+  5) Whole 340 m column period:      2.308 s → 4.428 s (E) / 4.819 s (N)  [1.92–2.09× stretch!]</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>5.3 Fascinating Sensitivity Findings in Your Paper</h3>
+    <div class="table-wrap">
+      <table>
+        <caption>Key 1D EQL runs from <code>site_response_1d_summary.csv</code> (Mitutoyo-corrected KTP input)</caption>
+        <thead><tr><th scope="col">Soil Profile</th><th scope="col" class="num">Depth</th><th scope="col" class="num">T₀ (s)</th><th scope="col" class="num">T_eq (s)</th><th scope="col" class="num">Stretch</th><th scope="col" class="num">γ_max</th><th scope="col" class="num">Surf. PGA</th><th scope="col">Takeaway</th></tr></thead>
+        <tbody>
+          <tr><td>MotherHood 49 m</td><td class="num">49 m</td><td class="num">0.803</td><td class="num">1.14–1.33</td><td class="num">1.42–1.66×</td><td class="num">0.10–0.21%</td><td class="num">187–239</td><td>Shallow soil amplifies PGA</td></tr>
+          <tr><td>BH2 GRILLA07 82 m</td><td class="num">82 m</td><td class="num">1.425</td><td class="num">2.41–2.45</td><td class="num">1.69–1.72×</td><td class="num">0.25–0.26%</td><td class="num">113–155</td><td>Moderate softening</td></tr>
+          <tr><td>RATNA_BH2 120 m</td><td class="num">120 m</td><td class="num">1.343</td><td class="num">2.05–2.13</td><td class="num">1.53–1.58×</td><td class="num">0.32–0.49%</td><td class="num">137–186</td><td>Logged borehole depth</td></tr>
+          <tr><td><strong>RATNA Basin 340 m</strong></td><td class="num">340 m</td><td class="num">2.308</td><td class="num"><strong>4.43–4.82</strong></td><td class="num"><strong>1.92–2.09×</strong></td><td class="num">0.29–0.47%</td><td class="num">84–143</td><td>High damping cuts PGA</td></tr>
+          <tr><td>RATNA 340 m (PI = 0 sand)</td><td class="num">340 m</td><td class="num">2.308</td><td class="num">4.68–4.97</td><td class="num">2.03–2.15×</td><td class="num">1.39–1.79%</td><td class="num">103–121</td><td>Sand collapses (G/Gmax=0.05!)</td></tr>
+          <tr><td>DTPalace 326 m (ρ₂=2.0)</td><td class="num">326 m</td><td class="num">2.874</td><td class="num">5.46–6.07</td><td class="num">1.90–2.11×</td><td class="num">0.22–0.30%</td><td class="num">69–92</td><td>Realistic saturated density</td></tr>
+          <tr><td>DTPalace RAW (ρ₂=0.4!)</td><td class="num">1,116 m</td><td class="num">5.461</td><td class="num">9.638</td><td class="num">1.77×</td><td class="num">0.40–0.47%</td><td class="num" style="color:var(--red)">23.1–23.2!</td><td><strong>Wrong number in file!</strong> (lighter than water!)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tip"><strong>What is Mode-Jumping Guard?</strong> In layered columns, a shallow peak (~1.6 Hz) can be taller than the true deep fundamental (0.43 Hz). Your paper tracks T_fund inside a window centered on the quarter-wavelength frequency <code>f_qw</code> so it never accidentally mixes up Mode 2 with Mode 1!</div>
+  </section>
+
+  <div class="day-nav-footer">
+    <button type="button" class="btn" data-go-tab="4">← Day 4: Sensors &amp; Coherence</button>
+    <label class="toggle-chip"><input type="checkbox" class="day-done-cb" data-day="5"> Mark Day 5 Complete</label>
+    <button type="button" class="btn primary" data-go-tab="6">Next: Day 6 — Spectra, Codes &amp; Rₜ →</button>
+  </div>
+
+</div>
+</div>
+
+<!-- ==================== PANEL 6: DAY 6 ==================== -->
+<div role="tabpanel" id="panel-6" aria-labelledby="tab-6" hidden="until-found">
+<div class="panel-inner">
+
+  <section class="day-hero red">
+    <div class="day-meta">
+      <span class="chip red">Day 6 of 7</span>
+      <span class="chip amber">The Grand Climax!</span>
+      <span class="chip">Codes + SSI Resonance</span>
+    </div>
+    <h2>Response Spectra, Seismic Codes &amp; Soil–Structure Resonance (Rₜ)</h2>
+    <p class="lead">Everything from Days 1–5 meets here: Compare what buildings felt in the 2015 Gorkha earthquake with <strong>NBC 105:2020</strong>, <strong>Eurocode 8</strong>, and <strong>1D EQL</strong> — and see which buildings risk resonance!</p>
+    <div class="target-box">
+      <span>✅</span>
+      <div><strong>End-of-day goal:</strong> Explain clearly why <strong>1D EQL cannot reproduce THM's 541.6 cm/s² at 4.0 s</strong> — and what <code>Rₜ = 0.722</code> means for Downtown 14F!</div>
+    </div>
+  </section>
+
+  <!-- Interactive Lab 6A: Real Manuscript Response Spectrum Explorer -->
+  <section class="lab" aria-label="Interactive Gorkha Observed Response Spectrum vs Design Codes and 1D EQL">
+    <div class="lab-header">
+      <h3><span class="live-dot" aria-hidden="true"></span> Live Lab 6A: Real Paper PSA Curves (Hover to Inspect Exact Values!)</h3>
+    </div>
+    <p style="font-size:0.88rem;color:var(--text-muted);margin:0 0 0.6rem">
+      These are the <strong>exact 5%-damped curves</strong> from your paper's <code>site_response_detailed.json</code>! Move your mouse across the graph — especially at <strong>T = 3.0 s</strong> and <strong>T = 4.0 s</strong> — to see THM &amp; TVU go way above both building codes AND way above 1D EQL!
+    </p>
+    <div class="btn-row" id="d6-toggles" style="margin:0 0 0.65rem">
+      <label class="toggle-chip"><input type="checkbox" data-curve="THM" checked><span style="color:#dc2626">● THM (Thimi)</span></label>
+      <label class="toggle-chip"><input type="checkbox" data-curve="TVU" checked><span style="color:#d97706">● TVU (Tribhuvan U.)</span></label>
+      <label class="toggle-chip"><input type="checkbox" data-curve="PTN" checked><span style="color:#2563eb">● PTN (Patan)</span></label>
+      <label class="toggle-chip"><input type="checkbox" data-curve="KTP" checked><span style="color:#64748b">● KTP (Rock)</span></label>
+      <label class="toggle-chip"><input type="checkbox" data-curve="NBC_D" checked><span style="color:#0f766e">┄ NBC 105:2020 D</span></label>
+      <label class="toggle-chip"><input type="checkbox" data-curve="EC8_D" checked><span style="color:#7c3aed">┄ EC8 Soil D</span></label>
+      <label class="toggle-chip"><input type="checkbox" data-curve="EQL_340" checked><span style="color:#059669">● 1D EQL 340m</span></label>
+      <label class="toggle-chip"><input type="checkbox" data-curve="EQL_MH49"><span style="color:#ec4899">● 1D EQL MH 49m</span></label>
+    </div>
+    <div class="canvas-wrap">
+      <canvas id="canvas-d6-psa" width="1060" height="350" aria-label="Interactive 5 percent damped pseudo-spectral acceleration curves comparing Gorkha stations, NBC 105, EC8, and 1D EQL"></canvas>
+    </div>
+    <div class="readout-strip">
+      <div class="readout"><div class="r-lbl">Period T</div><div class="r-val" id="d6-p-t">4.00 s</div></div>
+      <div class="readout bad"><div class="r-lbl">THM Observed</div><div class="r-val" id="d6-p-thm">541.6 cm/s²</div></div>
+      <div class="readout"><div class="r-lbl">NBC 105:2020 D</div><div class="r-val" id="d6-p-nbc">164.1 (3.30×)</div></div>
+      <div class="readout"><div class="r-lbl">EC8 Type 1 Soil D</div><div class="r-val" id="d6-p-ec8">115.8 (4.68×)</div></div>
+      <div class="readout"><div class="r-lbl">1D EQL 340m</div><div class="r-val" id="d6-p-eql">—</div></div>
+    </div>
+  </section>
+
+  <!-- Interactive Lab 6B: 4-Building Resonance Array -->
+  <section class="lab" aria-label="Interactive Building Resonance Simulator">
+    <div class="lab-header">
+      <h3><span class="live-dot" aria-hidden="true"></span> Live Lab 6B: Soil–Structure Resonance Demo (Pick the Shaking Period!)</h3>
+      <button type="button" class="btn" id="d6-play">Pause</button>
+    </div>
+    <p style="font-size:0.88rem;color:var(--text-muted);margin:0 0 0.6rem">
+      Slide the <strong>Ground Shaking Period T_site</strong> and watch which building goes wild! Click the quick preset buttons to jump straight to Kathmandu's bedrock (0.26 s), shallow soil (1.41 s), or deep Gorkha basin waves (3.8 s)!
+    </p>
+    <div class="btn-row" style="margin:0 0 0.65rem">
+      <button type="button" class="btn" data-d6-tsite="0.26">KTP Rock (0.26 s)</button>
+      <button type="button" class="btn" data-d6-tsite="0.70">TVU E Peak (0.70 s)</button>
+      <button type="button" class="btn active" data-d6-tsite="1.41">DT Shallow (1.41 s)</button>
+      <button type="button" class="btn" data-d6-tsite="3.84">Deep Basin (3.84 s)</button>
+    </div>
+    <div class="canvas-wrap">
+      <canvas id="canvas-d6-res" width="1060" height="290" aria-label="Animated row of four buildings responding to adjustable ground shaking period"></canvas>
+    </div>
+    <div class="controls-bar">
+      <div class="ctrl">
+        <label for="d6-tsite">Ground Shaking Period T_site <output id="d6-tsite-out">1.41 s</output></label>
+        <input type="range" id="d6-tsite" min="0.20" max="4.50" step="0.02" value="1.41">
+      </div>
+      <div class="ctrl">
+        <label for="d6-lengthen">SSI / Cracking Lengthening (T̃/T) <output id="d6-len-out">1.00× (Ambient)</output></label>
+        <input type="range" id="d6-lengthen" min="1.00" max="1.45" step="0.01" value="1.00">
+      </div>
+      <div class="readout" id="d6-dt-card"><div class="r-lbl">Downtown 14F Rₜ = T_bldg / T_site</div><div class="r-val" id="d6-r-dt">0.722 (Moderate)</div></div>
+    </div>
+  </section>
+
+  <section class="grid-2">
+    <div class="card">
+      <h3>6.1 Response Spectrum vs. Fourier Spectrum</h3>
+      <ul>
+        <li><strong>Fourier Spectrum (Day 1):</strong> Tells you what frequencies live inside the <em>ground wave itself</em>.</li>
+        <li><strong>Response Spectrum (PSA, Day 6):</strong> Tells you the <strong>maximum peak acceleration</strong> felt by imaginary buildings of every period T = 0.0 s to 4.0 s (all with 5% damping, computed via exact piecewise-linear <strong>Nigam–Jennings</strong> integration)!</li>
+      </ul>
+      <div class="analogy">
+        <strong>One-sentence summary:</strong> A response spectrum asks 200 buildings ("0.02 s, 0.04 s, … 4.0 s"), shakes all of them with the Gorkha earthquake, and plots each building's worst-moment acceleration!
+      </div>
+      <p style="font-size:0.9rem"><strong>Why 5%?</strong> Standard elastic reinforced concrete design damping convention in NBC 105:2020 and Eurocode 8.</p>
+    </div>
+
+    <div class="card">
+      <h3>6.2 The Single Most Important Equation: Rₜ</h3>
+      <div class="formula-box">
+        <div class="formula-title">Period-Compatibility Resonance Ratio</div>
+        <div class="eq">
+          R<sub>T</sub> = <span class="frac"><span class="num">T<sub>building</sub></span><span class="den">T<sub>site</sub></span></span>
+        </div>
+        <div class="sym-list">
+          <div><b>0.75 ≤ Rₜ ≤ 1.33</b>: <span class="pill red">Critical Resonance</span></div>
+          <div><b>0.60–0.75 or 1.33–1.50</b>: <span class="pill amber">Moderate Proximity</span></div>
+          <div><b>Outside [0.60, 1.50]</b>: <span class="pill green">Decoupled (safe from double resonance!)</span></div>
+        </div>
+      </div>
+      <p style="font-size:0.9rem"><strong>Why SSI matters (Foundation Flexibility):</strong> Real soil isn't rigid concrete! When a building pushes on soft clay + concrete cracks during strong shaking, the building becomes slightly softer → its period <strong>lengthens</strong> (<code>T̃ &gt; T</code>). For Downtown 14F (<code>Rₜ = 0.722</code> ambient), just a 10–30% period stretch pushes it straight toward <code>Rₜ ≈ 0.80–0.94</code> — <strong>right into Critical Resonance</strong> with the 1.41 s shallow peak!</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>6.3 Why Couldn't 1D EQL Match THM's Huge 3–4 s Peak?</h3>
+    <div class="grid-2">
+      <div class="warn" style="margin:0">
+        <strong>What 1D EQL assumes:</strong> Flat, infinite pancake layers where shear waves only travel <em>straight up and down</em>! It misses valley walls completely.
+      </div>
+      <div class="key-point" style="margin:0">
+        <strong>What actually happened in Gorkha:</strong> Kathmandu is a <strong>closed bowl (2D/3D basin)</strong>! Waves hit the valley edges, turned into <strong>slow surface waves (Love &amp; Rayleigh)</strong>, and bounced sideways back and forth for 60+ seconds at 3–5 s! That pushed THM to <strong>541.6 cm/s²</strong> (4.68× EC8 Soil D) and TVU to <strong>495.7 cm/s²</strong>!
+      </div>
+    </div>
+
+    <div class="table-wrap" style="margin-top:1rem">
+      <table>
+        <caption>Complete Resonance Compatibility Matrix (from Table 7)</caption>
+        <thead><tr><th scope="col">Building</th><th scope="col" class="num">T_bldg (s)</th><th scope="col">Site Peak</th><th scope="col" class="num">T_site (s)</th><th scope="col" class="num">Rₜ</th><th scope="col">Regime</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Downtown 14F Mode 1</strong></td><td class="num">1.016</td><td>DT_Point4_FF (shallow)</td><td class="num">1.407</td><td class="num"><strong>0.722</strong></td><td><span class="pill amber">Moderate Proximity</span></td></tr>
+          <tr><td>Downtown 14F Mode 1</td><td class="num">1.016</td><td>DT_Basement / B2 (deep)</td><td class="num">3.997 / 3.836</td><td class="num">0.254 / 0.265</td><td><span class="pill green">Decoupled</span></td></tr>
+          <tr><td>Downtown 14F Mode 1</td><td class="num">1.016</td><td>DTPalace 326m EQL</td><td class="num">5.765</td><td class="num">0.176</td><td><span class="pill green">Decoupled</span></td></tr>
+          <tr><td>TimeCollege 7F EW</td><td class="num">0.688</td><td>BH2_GRILLA07 / TC_Bsm / EQL</td><td class="num">1.527 / 3.836 / 4.624</td><td class="num">0.451 / 0.179 / 0.149</td><td><span class="pill green">Decoupled</span></td></tr>
+          <tr><td>TimeCollege 7F NS</td><td class="num">0.533</td><td>BH2_GRILLA07 / TC_Bsm</td><td class="num">1.527 / 3.836</td><td class="num">0.349 / 0.139</td><td><span class="pill green">Decoupled</span></td></tr>
+          <tr><td>Apeiron 2F</td><td class="num">0.240</td><td>AP15_Bsm / Out15 / 18</td><td class="num">1.194 / 2.822 / 3.191</td><td class="num">0.201 / 0.085 / 0.075</td><td><span class="pill green">Decoupled</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <details class="paper-fig">
+    <summary>Real Manuscript Figure 4 — 1D EQL vs Gorkha PSA &amp; Code Limits</summary>
+    <div class="fig-body">
+      <figure style="margin:0">
+        <img src="Kathmandu_SHM_SSI_Q1/figures/Fig4_1D_EQL_SiteResponse_vs_Gorkha_and_Codes.png" alt="Comparison of Gorkha observed spectra, NBC 105:2020, EC8 Soil D, and 1D EQL predictions plus shear strain profiles">
+        <figcaption>Figure 4 from your manuscript: Notice the dramatic gap between 1D EQL / codes and the observed 3–4 s THM/TVU basin wave peaks.</figcaption>
+      </figure>
+    </div>
+  </details>
+  <details class="paper-fig">
+    <summary>Real Manuscript Figure 5 — Soil–Structure Resonance Matrix (Rₜ)</summary>
+    <div class="fig-body">
+      <figure style="margin:0">
+        <img src="Kathmandu_SHM_SSI_Q1/figures/Fig5_Soil_Structure_Resonance_Matrix.png" alt="Soil-structure resonance matrix plotting building periods against site periods and R_T bands">
+        <figcaption>Figure 5 from your manuscript: Two different risks — short/mid buildings near shallow clay peaks, tall buildings near deep 2D/3D basin waves.</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <div class="day-nav-footer">
+    <button type="button" class="btn" data-go-tab="5">← Day 5: 1D EQL</button>
+    <label class="toggle-chip"><input type="checkbox" class="day-done-cb" data-day="6"> Mark Day 6 Complete</label>
+    <button type="button" class="btn primary" data-go-tab="7">Next: Day 7 — Python, Defense &amp; Quiz →</button>
+  </div>
+
+</div>
+</div>
+
+<!-- ==================== PANEL 7: DAY 7 ==================== -->
+<div role="tabpanel" id="panel-7" aria-labelledby="tab-7" hidden="until-found">
+<div class="panel-inner">
+
+  <section class="day-hero green">
+    <div class="day-meta">
+      <span class="chip green">Day 7 of 7</span>
+      <span class="chip blue">Integration &amp; Defense</span>
+      <span class="chip amber">Scripts + Q1 Fixes + Quiz</span>
+    </div>
+    <h2>Python Pipeline, Scientific Defense &amp; Self-Check</h2>
+    <p class="lead">You don't need to be a Python ninja. Just click through each box below to see how your raw NSET–OGS files turn into every figure and table — then test your intuition with 10 friendly questions!</p>
+    <div class="target-box">
+      <span>✅</span>
+      <div><strong>End-of-day goal:</strong> Confidently walk anyone through the complete workflow from raw <code>.trc</code> / MiniSEED files to the engineering conclusions — including honestly explaining what your paper did NOT do.</div>
+    </div>
+  </section>
+
+  <!-- Interactive Pipeline Explorer -->
+  <section class="card">
+    <h3>7.1 Click-Through Research Pipeline (Scripts 01–05)</h3>
+    <p style="font-size:0.88rem;color:var(--text-muted);margin:0">Click any stage to see what goes in, which Python/SciPy math runs inside, and what comes out:</p>
+    <div class="pipeline" id="d7-pipeline">
+      <button type="button" class="pipe-node selected" data-pipe="raw">
+        <div class="pn-step">Input</div>
+        <div class="pn-title">Raw Archives</div>
+        <div class="pn-sub">163 entries</div>
+      </button>
+      <button type="button" class="pipe-node" data-pipe="s01">
+        <div class="pn-step">Script 01</div>
+        <div class="pn-title">Decode &amp; Audit</div>
+        <div class="pn-sub">QC + Calibration</div>
+      </button>
+      <button type="button" class="pipe-node" data-pipe="s02">
+        <div class="pn-step">Script 02</div>
+        <div class="pn-title">SHM &amp; OMA</div>
+        <div class="pn-sub">HVSR, FDD, EFDD, SSI</div>
+      </button>
+      <button type="button" class="pipe-node" data-pipe="s03">
+        <div class="pn-step">Script 03</div>
+        <div class="pn-title">1D EQL &amp; Rₜ</div>
+        <div class="pn-sub">Gorkha + Codes</div>
+      </button>
+      <button type="button" class="pipe-node" data-pipe="s04">
+        <div class="pn-step">Script 04–05</div>
+        <div class="pn-title">Figures &amp; Paper</div>
+        <div class="pn-sub">Fig 1–5 + Package</div>
+      </button>
+    </div>
+    <div class="pipe-detail" id="d7-pipe-detail"></div>
+  </section>
+
+  <section class="card">
+    <h3>7.2 The 5 Python Snippets You Should Recognize on Sight</h3>
+    <pre class="code"><code># 1. Welch PSD &amp; Cross-PSD (Day 1 &amp; Day 3)
+from scipy import signal
+f, Pxx = signal.welch(x, fs=128, window='hann', nperseg=8192, noverlap=4096)
+
+# 2. Magnitude-Squared Coherence (Day 4)
+f, gamma2 = signal.coherence(x, y, fs=128, window='hann', nperseg=8192)
+
+# 3. SVD for FDD — finds dominant mode direction &amp; σ₁/σ₂ beating (Day 3)
+U, S, Vh = np.linalg.svd(G_yy_at_freq_k)  # S[0]=σ₁, S[1]=σ₂, U[:,0]=mode vector
+
+# 4. Peak picking for frequencies (Days 2–3)
+peaks, props = signal.find_peaks(spectrum, height=..., distance=...)
+
+# 5. Table reading &amp; plotting (Day 7)
+import pandas as pd, matplotlib.pyplot as plt
+df = pd.read_csv("tables/soil_structure_resonance_matrix.csv")
+plt.plot(T, psa_thm, label="THM observed")</code></pre>
+  </section>
+
+  <section class="grid-2">
+    <div class="card">
+      <h3>7.3 What the Paper DID vs. DID NOT Do</h3>
+      <p style="font-size:0.88rem;color:var(--text-muted)">Professors &amp; reviewers LOVE honesty. Keep this clear in every talk:</p>
+      <div class="table-wrap">
+        <table>
+          <caption>Scope boundary cheatsheet</caption>
+          <thead><tr><th scope="col">✅ DID</th><th scope="col">❌ DID NOT</th></tr></thead>
+          <tbody>
+            <tr><td>Step-by-step signal check of 163 files</td><td>No ETABS / structural FEM building model</td></tr>
+            <tr><td>Real 1 Hz vs 4.5 Hz drop-off check</td><td>No full nonlinear structural damage simulation</td></tr>
+            <tr><td>FDD, EFDD, SSI-COV &amp; ENBW damping</td><td>No 2D/3D basin finite-element simulation</td></tr>
+            <tr><td>1D EQL sensitivity matrix (18 runs)</td><td>No experimental foundation impedance test</td></tr>
+            <tr><td>Rₜ resonance screening + code comparison</td><td>No proof that Gorkha caused resonance damage</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>7.4 Six Fixes Before Q1 Submission (SDEE)</h3>
+      <ol style="font-size:0.9rem">
+        <li><strong>Re-check sensor math:</strong> Double-check units, 4× gain, noise floor, and error range on your own.</li>
+        <li><strong>Explain Downtown OMA clearly:</strong> State why low cross-floor coherence (≤ 0.124) means no +/− mode-shape signs, and double-check Mode 1a/1b.</li>
+        <li><strong>Compare 1D EQL with known software:</strong> Run the same soil profile in DEEPSOIL or Strata to prove your Python code has no bug!</li>
+        <li><strong>Explain the code comparison fairly:</strong> One past earthquake (Gorkha) is not the same as a code design graph — state the hazard level, N/E average method, and soil class clearly!</li>
+        <li><strong>Keep Rₜ claims careful:</strong> It is a <em>warning check</em>, not proof of real building damage.</li>
+        <li><strong>Check every number &amp; name:</strong> Put real author names/emails and write an honest AI-use note.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>7.5 Bonus Opportunity: Potential Second Paper!</h3>
+    <div class="tip" style="margin:0">
+      <strong>Zenodo Archive (<code>10.5281/zenodo.8211915</code>, 1.1 GB <code>MDAN.zip</code> + <code>MDANreport.pdf</code>):</strong> It doesn't just have Kathmandu — it also contains 2018 microtremor + array measurements for <strong>Bharatpur</strong> and <strong>Damauli</strong>! That opens the door to a strong second geotechnical paper: <em>"Multi-city comparison of seismic site characteristics in Nepal (Kathmandu vs. Bharatpur vs. Damauli)"</em> — just inspect the ZIP inventory and report first before assuming coverage!
+    </div>
+  </section>
+
+  <!-- Interactive 10-Question Self-Check -->
+  <section class="card">
+    <h3>7.6 Friendly Self-Check Quiz (10 Questions — Instant Explanations!)</h3>
+    <p style="font-size:0.88rem;color:var(--text-muted)">No grades, no stress — just tap an answer to confirm the big ideas actually clicked! <strong id="quiz-score">Score: 0 / 10</strong></p>
+    <div id="quiz-container"></div>
+  </section>
+
+  <div class="day-nav-footer">
+    <button type="button" class="btn" data-go-tab="6">← Day 6: Spectra &amp; Rₜ</button>
+    <label class="toggle-chip"><input type="checkbox" class="day-done-cb" data-day="7"> Mark Day 7 Complete</label>
+    <button type="button" class="btn primary" data-go-tab="0">Back to Overview Map ↑</button>
+  </div>
+
+</div>
+</div>
+
+</main>
+
+<script>window.__PSA_DATA__ = {"T":[0.0,0.04,0.08,0.12,0.16,0.2,0.24,0.28,0.32,0.36,0.4,0.44,0.48,0.52,0.56,0.6,0.64,0.68,0.72,0.76,0.8,0.84,0.88,0.92,0.96,1.0,1.04,1.08,1.12,1.16,1.2,1.24,1.28,1.32,1.36,1.4,1.44,1.48,1.52,1.56,1.6,1.64,1.68,1.72,1.76,1.8,1.84,1.88,1.92,1.96,2.0,2.04,2.08,2.12,2.16,2.2,2.24,2.28,2.32,2.36,2.4,2.44,2.48,2.52,2.56,2.6,2.64,2.68,2.72,2.76,2.8,2.84,2.88,2.92,2.96,3.0,3.04,3.08,3.12,3.16,3.2,3.24,3.28,3.32,3.36,3.4,3.44,3.48,3.52,3.56,3.6,3.64,3.68,3.72,3.76,3.8,3.84,3.88,3.92,3.96,4.0],"THM":[136.6,147.9,149.6,138.0,165.9,150.6,161.0,199.0,205.5,221.2,248.1,251.5,268.8,231.2,252.5,281.0,250.3,252.7,228.5,232.4,222.2,258.7,286.6,292.3,284.4,301.2,307.6,321.4,354.0,372.4,361.2,339.3,321.5,311.6,295.8,294.8,310.2,303.8,285.4,273.7,271.0,270.8,270.9,266.6,265.0,261.9,264.3,266.3,266.9,266.1,264.0,260.2,255.1,249.0,241.9,236.6,230.9,224.5,217.7,210.6,203.6,196.8,190.3,187.9,191.6,192.7,192.8,194.0,196.6,200.7,206.1,212.1,218.2,224.3,230.4,237.0,244.2,252.2,261.3,270.7,280.0,290.6,306.7,322.8,337.8,351.4,363.8,375.0,387.9,403.8,418.9,433.3,447.1,460.9,475.3,489.9,506.0,520.0,531.0,538.3,541.6],"TVU":[216.3,221.5,225.4,220.7,227.4,268.7,304.7,357.9,363.4,374.2,431.5,363.1,351.0,368.0,420.2,487.2,458.2,551.0,614.9,583.8,522.8,456.1,401.3,377.8,391.0,407.5,420.9,439.1,510.4,533.0,540.0,542.9,564.3,609.3,621.7,576.2,571.6,559.0,522.0,477.5,447.3,412.3,381.0,363.4,356.1,360.8,375.6,395.3,415.0,431.7,443.8,451.0,463.1,475.2,482.8,486.9,488.5,488.1,486.3,483.7,482.1,480.0,477.8,475.7,473.8,476.2,479.3,481.7,483.5,484.4,484.3,484.9,489.1,492.4,494.6,495.7,495.7,494.3,491.5,487.5,486.9,484.8,481.3,476.4,470.1,462.6,453.9,444.1,433.3,421.6,411.0,402.3,393.2,383.8,374.2,366.0,359.2,352.2,345.0,337.6,330.0],"PTN":[144.2,167.3,164.2,202.5,273.0,270.2,278.0,316.7,313.6,348.3,320.3,361.8,313.8,334.4,362.0,305.5,302.8,285.8,264.1,236.5,240.6,275.3,300.8,298.5,293.3,294.6,280.0,288.7,292.4,287.7,277.4,277.0,300.9,326.0,340.6,345.0,341.0,329.9,315.0,299.5,285.1,271.6,257.8,243.8,241.1,237.6,232.7,225.7,220.5,216.6,210.9,208.1,209.9,210.8,211.1,211.0,210.5,209.9,209.1,208.4,207.6,206.9,206.1,205.4,204.7,203.9,203.2,202.4,201.6,200.8,200.0,204.2,209.0,213.7,218.2,222.5,226.7,230.6,234.3,239.8,245.9,251.6,257.0,261.9,266.4,270.3,273.9,277.0,280.0,282.6,285.0,286.9,288.5,289.6,290.1,290.1,289.7,289.0,287.9,286.4,284.5],"KTP":[193.9,230.8,220.8,319.9,425.7,596.4,717.5,651.2,469.1,367.0,342.6,300.4,284.9,249.7,219.2,226.6,246.6,247.3,209.6,188.2,192.8,198.6,170.6,139.3,133.0,130.0,135.0,136.4,132.6,126.6,122.2,116.5,111.2,109.6,110.7,112.4,110.3,113.4,114.0,110.9,105.5,99.5,94.7,95.0,96.8,98.7,100.4,101.6,102.4,102.7,102.6,102.2,101.5,100.7,99.8,98.9,98.0,97.1,96.2,95.4,94.5,93.6,92.7,91.8,91.2,90.8,90.4,90.2,90.0,89.8,89.6,89.3,89.0,88.6,88.1,87.6,87.1,86.5,85.9,85.2,84.5,84.6,84.8,84.9,85.0,84.9,84.9,84.7,84.5,84.3,84.0,83.7,83.3,83.0,82.6,82.4,82.2,82.0,81.9,81.8,81.5],"NBC_D":[343.2,377.6,411.9,446.2,480.5,514.9,549.2,583.5,617.8,652.1,686.5,720.8,755.1,772.3,772.3,772.3,772.3,772.3,772.3,772.3,772.3,772.3,772.3,772.3,772.3,772.3,772.3,772.3,772.3,772.3,772.3,772.3,772.3,772.3,772.3,772.3,772.3,772.3,772.3,772.3,772.3,772.3,772.3,772.3,772.3,772.3,772.3,772.3,772.3,772.3,772.3,736.5,703.2,672.2,643.2,616.1,590.7,566.8,544.4,523.4,503.5,484.8,467.1,450.4,434.6,419.6,405.4,392.0,379.2,367.0,355.4,344.4,333.9,323.8,314.2,305.1,296.3,288.0,279.9,272.3,264.9,257.8,251.1,244.6,238.3,232.3,226.5,220.9,215.6,210.4,205.4,200.6,196.0,191.5,187.2,183.0,179.0,175.1,171.3,167.6,164.1],"EC8_D":[463.4,602.4,741.4,880.4,1019.4,1158.4,1158.4,1158.4,1158.4,1158.4,1158.4,1158.4,1158.4,1158.4,1158.4,1158.4,1158.4,1158.4,1158.4,1158.4,1158.4,1103.2,1053.1,1007.3,965.3,926.7,891.1,858.1,827.4,798.9,772.3,747.4,724.0,702.1,681.4,662.0,643.6,626.2,609.7,594.1,579.2,565.1,551.6,538.8,526.5,514.9,503.7,492.9,482.7,472.8,463.4,445.4,428.4,412.4,397.3,382.9,369.4,356.5,344.4,332.8,321.8,311.3,301.4,291.9,282.8,274.2,265.9,258.1,250.5,243.3,236.4,229.8,223.5,217.4,211.5,205.9,200.6,195.4,190.4,185.6,181.0,176.6,172.3,168.2,164.2,160.3,156.6,153.1,149.6,146.2,143.0,139.9,136.9,133.9,131.1,128.4,125.7,123.1,120.6,118.2,115.8],"NBC_C":[343.2,530.5,717.7,858.1,858.1,858.1,858.1,858.1,858.1,858.1,858.1,858.1,858.1,858.1,858.1,858.1,858.1,858.1,858.1,858.1,858.1,858.1,858.1,858.1,858.1,858.1,841.2,819.6,795.0,768.7,741.5,714.2,687.0,660.3,634.4,609.3,585.2,562.1,539.9,518.8,498.6,479.4,461.1,443.6,427.1,411.3,396.3,382.1,368.5,355.5,343.2,331.5,320.3,309.7,299.5,289.8,280.6,271.7,263.3,255.2,247.5,240.1,233.0,226.2,219.7,213.5,207.5,201.7,196.2,190.9,185.8,180.9,176.2,171.7,167.3,163.1,159.1,155.2,151.4,147.8,144.3,140.9,137.6,134.5,131.4,128.5,125.6,122.9,120.2,117.6,115.1,112.7,110.3,108.0,105.8,103.7,101.6,99.6,97.6,95.7,93.8],"EQL_340":[109.8,109.9,110.4,111.2,112.6,116.3,123.4,130.6,137.2,136.3,129.1,129.8,132.7,133.5,141.7,154.7,167.1,177.8,176.2,175.9,214.0,231.5,209.5,184.8,180.0,193.6,214.9,227.9,231.1,226.2,216.7,207.4,202.3,206.4,211.0,220.2,222.7,220.3,217.3,211.1,203.1,194.2,184.4,173.6,170.4,167.5,163.4,158.2,151.7,149.8,151.2,152.0,152.4,152.6,152.5,152.4,152.2,152.0,151.9,151.7,151.6,151.4,151.2,151.0,150.8,150.5,150.2,149.9,149.6,149.3,148.9,148.5,148.2,150.0,151.7,153.4,154.9,156.3,157.5,158.6,159.5,160.3,162.3,164.6,166.7,168.7,170.4,173.2,176.2,178.8,181.1,183.2,185.6,187.7,189.6,191.2,192.6,193.8,194.8,195.6,196.5],"EQL_120":[159.7,160.4,163.6,162.5,182.7,213.6,277.5,305.1,308.6,271.2,228.4,239.7,230.7,219.0,206.2,220.5,239.3,238.4,222.0,218.5,242.2,258.9,237.8,221.9,220.7,229.9,247.5,254.0,247.1,236.2,225.3,217.3,219.2,219.1,224.3,237.5,244.7,244.9,240.5,232.4,221.4,208.5,196.9,187.1,185.1,187.2,189.6,191.1,191.6,191.1,189.8,187.9,185.6,183.2,180.7,178.2,175.8,173.5,171.2,169.1,167.0,164.9,162.9,160.9,158.8,156.9,154.9,153.0,151.2,149.4,147.6,146.0,144.3,143.3,142.3,141.3,140.3,139.2,138.0,136.8,135.5,134.2,132.9,131.5,130.1,128.7,127.8,128.3,128.6,128.6,128.4,127.9,127.3,126.4,125.3,124.0,122.4,120.6,118.6,116.6,115.4],"EQL_DT326":[79.8,79.8,80.1,80.5,81.2,82.8,85.8,88.5,89.1,90.1,88.2,90.9,89.4,89.2,88.7,95.4,99.8,101.6,105.6,105.8,103.5,101.6,100.5,100.3,100.2,100.7,101.2,101.2,100.8,99.9,98.1,95.3,92.1,91.8,93.4,95.4,97.1,98.2,98.7,98.9,98.9,100.0,101.9,104.2,106.7,109.2,111.4,113.2,114.6,115.6,116.3,116.7,117.0,117.1,117.3,117.4,117.5,117.7,117.8,118.0,118.2,118.4,118.6,118.8,119.0,119.2,119.3,119.5,119.6,119.7,119.9,120.2,121.7,123.2,124.6,125.9,127.2,128.3,129.3,130.2,131.0,131.8,132.4,132.9,133.4,133.8,134.1,134.3,134.5,134.7,134.8,134.9,134.9,135.7,136.7,137.6,138.9,140.3,141.6,142.8,143.8],"EQL_MH49":[211.5,213.1,229.4,230.4,300.0,430.7,625.6,672.2,537.5,471.9,511.8,409.9,339.4,298.8,272.3,275.4,298.7,296.8,259.8,242.8,259.6,274.4,234.5,202.5,196.1,199.0,214.4,221.0,215.3,205.7,197.0,190.7,184.5,176.7,179.9,186.0,186.1,184.9,178.6,168.9,160.1,151.4,140.9,133.5,130.6,127.0,123.1,118.4,120.0,121.0,121.3,121.1,120.6,119.8,118.9,118.0,117.1,116.2,115.4,114.6,113.8,112.9,112.1,111.2,110.3,109.4,108.5,107.6,106.6,105.7,104.7,103.8,103.1,102.4,101.8,101.2,100.7,100.1,99.5,98.8,98.1,97.3,96.4,95.5,94.7,94.6,94.5,94.2,93.9,93.5,93.0,92.5,92.0,91.6,91.1,90.6,90.0,89.5,89.1,89.5,89.8]};</script>
+<script>
+(() => {
+  'use strict';
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const qs = (s, r = document) => r.querySelector(s);
+  const qsa = (s, r = document) => [...r.querySelectorAll(s)];
+
+  // ---- Dynamic Palette Helper (follows light/dark!) ----
+  function pal() {
+    const cs = getComputedStyle(document.documentElement);
+    const isDark = document.querySelector('meta[name="color-scheme"]')?.content === 'dark' ||
+      (document.querySelector('meta[name="color-scheme"]')?.content !== 'light' &&
+       window.matchMedia('(prefers-color-scheme: dark)').matches);
+    return {
+      isDark,
+      bg: isDark ? '#0b1018' : '#fcfcfa',
+      grid: isDark ? '#1e2a3c' : '#e5e7eb',
+      axis: isDark ? '#64748b' : '#475569',
+      text: isDark ? '#e2e8f0' : '#1e293b',
+      muted: isDark ? '#94a3b8' : '#64748b',
+      teal: cs.getPropertyValue('--accent').trim() || (isDark ? '#2dd4bf' : '#0f766e'),
+      amber: cs.getPropertyValue('--accent-2').trim() || (isDark ? '#fbbf24' : '#b45309'),
+      blue: cs.getPropertyValue('--blue').trim() || (isDark ? '#60a5fa' : '#1d4ed8'),
+      red: cs.getPropertyValue('--red').trim() || (isDark ? '#f87171' : '#b91c1c'),
+      green: cs.getPropertyValue('--green').trim() || (isDark ? '#4ade80' : '#15803d'),
+      purple: cs.getPropertyValue('--purple').trim() || (isDark ? '#a78bfa' : '#6d28d9'),
+    };
+  }
+
+  // ---- Theme Toggle (modern-web-guidance tri-state logic in 2-state UI) ----
+  const metaCS = qs('meta[name="color-scheme"]');
+  const themeBtn = qs('#theme-toggle');
+  const themeLabel = qs('#theme-label');
+  const themeIcon = qs('#theme-icon');
+  const sysDarkMQ = window.matchMedia('(prefers-color-scheme: dark)');
+
+  function currentRenderedDark() {
+    const c = metaCS.content;
+    if (c === 'dark') return true;
+    if (c === 'light') return false;
+    return sysDarkMQ.matches;
+  }
+  function updateThemeUI() {
+    const d = currentRenderedDark();
+    themeIcon.textContent = d ? '☀' : '☾';
+    themeLabel.textContent = d ? 'Light' : 'Dark';
+    themeBtn.setAttribute('aria-label', d ? 'Switch to light theme' : 'Switch to dark theme');
+    redrawAllStatic();
+  }
+  themeBtn.addEventListener('click', () => {
+    const target = currentRenderedDark() ? 'light' : 'dark';
+    const sysPref = sysDarkMQ.matches ? 'dark' : 'light';
+    try {
+      if (target === sysPref) localStorage.removeItem('ktm-color-scheme');
+      else localStorage.setItem('ktm-color-scheme', target);
+    } catch {}
+    metaCS.content = target === sysPref ? 'light dark' : target;
+    updateThemeUI();
+  });
+  sysDarkMQ.addEventListener('change', updateThemeUI);
+  window.addEventListener('storage', (e) => {
+    if (e.key === 'ktm-color-scheme') {
+      metaCS.content = e.newValue ?? 'light dark';
+      updateThemeUI();
+    }
+  });
+
+  // ---- Accessible Tabs (focusgroup fallback + hidden="until-found" + beforematch) ----
+  const tabs = qsa('#tablist [role="tab"]');
+  const panels = qsa('[role="tabpanel"]');
+  let activeTabIdx = 0;
+
+  function selectTab(idx, focusTab = false) {
+    idx = Math.max(0, Math.min(tabs.length - 1, idx));
+    activeTabIdx = idx;
+    tabs.forEach((t, i) => {
+      const sel = i === idx;
+      t.setAttribute('aria-selected', sel ? 'true' : 'false');
+      t.toggleAttribute('focusgroupstart', sel);
+      if (sel) {
+        t.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        if (focusTab) t.focus();
+      }
+    });
+    panels.forEach((p, i) => {
+      const sel = i === idx;
+      if (sel) {
+        p.hidden = false;
+        p.setAttribute('tabindex', '0');
+      } else {
+        p.hidden = 'until-found';
+        p.removeAttribute('tabindex');
+      }
+    });
+    redrawAllStatic();
+  }
+
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => selectTab(i, false));
+    t.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); selectTab((i + 1) % tabs.length, true); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); selectTab((i - 1 + tabs.length) % tabs.length, true); }
+      else if (e.key === 'Home') { e.preventDefault(); selectTab(0, true); }
+      else if (e.key === 'End') { e.preventDefault(); selectTab(tabs.length - 1, true); }
+    });
+  });
+
+  panels.forEach((p, i) => {
+    p.addEventListener('beforematch', () => selectTab(i, false));
+  });
+
+  qsa('[data-go-tab]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      selectTab(Number(btn.dataset.goTab), false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  // ---- Progress Checklist (localStorage synced across Map & Day footers) ----
+  let doneDays = new Set();
+  try {
+    const raw = JSON.parse(localStorage.getItem('ktm-done-days') || '[]');
+    doneDays = new Set(raw);
+  } catch {}
+
+  function syncChecklist() {
+    qsa('input[data-day]').forEach(cb => {
+      cb.checked = doneDays.has(cb.dataset.day);
+    });
+    for (let d = 1; d <= 7; d++) {
+      const tab = qs(`#tab-${d}`);
+      if (tab) tab.classList.toggle('tab-done', doneDays.has(String(d)));
+    }
+    const n = doneDays.size;
+    qs('#prog-text').textContent = `${n}/7 days`;
+    qs('#prog-bar').style.width = `${(n / 7) * 100}%`;
+  }
+  qsa('input[data-day]').forEach(cb => {
+    cb.addEventListener('change', () => {
+      if (cb.checked) doneDays.add(cb.dataset.day);
+      else doneDays.delete(cb.dataset.day);
+      try { localStorage.setItem('ktm-done-days', JSON.stringify([...doneDays])); } catch {}
+      syncChecklist();
+    });
+  });
+  syncChecklist();
+
+  // ---- Play/Pause states ----
+  const state = {
+    d1Play: !reducedMotion, d1Win: 'rect', d1T: 0,
+    d2Play: !reducedMotion, d2T: 0,
+    d3Play: !reducedMotion, d3Mode: 'm1', d3T: 0,
+    d4Play: !reducedMotion, d4T: 0,
+    d5Play: !reducedMotion, d5T: 0, d5Iter: 0,
+    d6Play: !reducedMotion, d6T: 0, d6HoverIdx: 100,
+  };
+
+  function bindPlay(id, key) {
+    const b = qs(id);
+    if (!b) return;
+    b.textContent = state[key] ? 'Pause' : 'Play';
+    b.addEventListener('click', () => {
+      state[key] = !state[key];
+      b.textContent = state[key] ? 'Pause' : 'Play';
+    });
+  }
+  bindPlay('#d1-play', 'd1Play');
+  bindPlay('#d2-play', 'd2Play');
+  bindPlay('#d3-play', 'd3Play');
+  bindPlay('#d4-play', 'd4Play');
+  bindPlay('#d5-play', 'd5Play');
+  bindPlay('#d6-play', 'd6Play');
+
+  // ==================== DAY 1: FFT / WINDOWING / ALIASING + KO ====================
+  const d1Canvas = qs('#canvas-d1');
+  const d1Ctx = d1Canvas.getContext('2d');
+  const d1KO = qs('#canvas-d1-ko');
+  const d1KOCtx = d1KO.getContext('2d');
+
+  qsa('[data-d1-win]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.d1Win = btn.dataset.d1Win;
+      qsa('[data-d1-win]').forEach(b => b.classList.toggle('active', b === btn));
+      drawD1();
+    });
+  });
+
+  function drawD1() {
+    if (activeTabIdx !== 1) return;
+    const p = pal();
+    const f1 = +qs('#d1-f1').value;
+    const f2 = +qs('#d1-f2').value;
+    const fs = +qs('#d1-fs').value;
+    const dur = +qs('#d1-dur').value;
+
+    qs('#d1-f1-out').textContent = f1.toFixed(2) + ' Hz';
+    qs('#d1-f2-out').textContent = f2.toFixed(2) + ' Hz';
+    qs('#d1-fs-out').textContent = fs + ' Hz';
+    qs('#d1-dur-out').textContent = dur.toFixed(1) + ' s';
+    qs('#d1-r-t1').textContent = (1 / f1).toFixed(2) + ' s';
+    qs('#d1-r-t2').textContent = (1 / f2).toFixed(2) + ' s';
+    const nyq = fs / 2;
+    const alias = f1 > nyq || f2 > nyq;
+    qs('#d1-r-nyq').textContent = `${nyq.toFixed(1)} Hz (${alias ? 'ALIASING!' : 'OK'})`;
+    qs('#d1-nyq-card').classList.toggle('bad', alias);
+    qs('#d1-nyq-card').classList.toggle('good', !alias);
+    qs('#d1-r-df').textContent = (1 / dur).toFixed(3) + ' Hz';
+    qs('#d1-r-enbw').textContent = (150 / (2 * f1 * dur)).toFixed(2) + '%';
+
+    const W = d1Canvas.width, H = d1Canvas.height;
+    d1Ctx.fillStyle = p.bg;
+    d1Ctx.fillRect(0, 0, W, H);
+
+    // Split left (time domain) and right (FFT)
+    const lx = 48, ly = 36, lw = 485, lh = 285;
+    const rx = 590, ry = 36, rw = 440, rh = 285;
+
+    // Titles
+    d1Ctx.fillStyle = p.text;
+    d1Ctx.font = '700 13px system-ui';
+    d1Ctx.fillText(`TIME DOMAIN (${state.d1Win === 'hann' ? 'Hann Windowed' : 'Raw Rectangular'}) — ${dur.toFixed(1)} s chunk`, lx, 22);
+    d1Ctx.fillText('FREQUENCY DOMAIN (FFT Magnitude Spectrum)', rx, 22);
+
+    // Grid left
+    d1Ctx.strokeStyle = p.grid;
+    d1Ctx.lineWidth = 1;
+    for (let i = 0; i <= 4; i++) {
+      const y = ly + (lh * i) / 4;
+      d1Ctx.beginPath(); d1Ctx.moveTo(lx, y); d1Ctx.lineTo(lx + lw, y); d1Ctx.stroke();
+    }
+    // Zero line
+    const midY = ly + lh / 2;
+    d1Ctx.strokeStyle = p.axis;
+    d1Ctx.beginPath(); d1Ctx.moveTo(lx, midY); d1Ctx.lineTo(lx + lw, midY); d1Ctx.stroke();
+
+    // True continuous curve (faint)
+    const ph = state.d1T * 1.4;
+    const Ncont = 420;
+    d1Ctx.strokeStyle = p.muted + '66';
+    d1Ctx.lineWidth = 1.3;
+    d1Ctx.beginPath();
+    for (let i = 0; i <= Ncont; i++) {
+      const t = (i / Ncont) * dur;
+      const y = 0.6 * Math.sin(2 * Math.PI * f1 * t + ph) + 0.4 * Math.sin(2 * Math.PI * f2 * t + ph * 0.5);
+      const px = lx + (i / Ncont) * lw;
+      const py = midY - y * (lh * 0.42);
+      if (i === 0) d1Ctx.moveTo(px, py); else d1Ctx.lineTo(px, py);
+    }
+    d1Ctx.stroke();
+
+    // Sampled points
+    const N = Math.max(8, Math.floor(fs * dur));
+    const samples = [];
+    for (let n = 0; n < N; n++) {
+      const t = n / fs;
+      const raw = 0.6 * Math.sin(2 * Math.PI * f1 * t + ph) + 0.4 * Math.sin(2 * Math.PI * f2 * t + ph * 0.5);
+      const w = state.d1Win === 'hann' ? 0.5 * (1 - Math.cos((2 * Math.PI * n) / (N - 1))) : 1;
+      samples.push({ t, raw, win: raw * w, w });
+    }
+
+    // Window envelope
+    if (state.d1Win === 'hann') {
+      d1Ctx.strokeStyle = p.amber + '99';
+      d1Ctx.setLineDash([5, 4]);
+      d1Ctx.lineWidth = 1.4;
+      d1Ctx.beginPath();
+      samples.forEach((s, i) => {
+        const px = lx + (s.t / dur) * lw;
+        const py = midY - s.w * (lh * 0.42);
+        if (i === 0) d1Ctx.moveTo(px, py); else d1Ctx.lineTo(px, py);
+      });
+      d1Ctx.stroke();
+      d1Ctx.setLineDash([]);
+    }
+
+    // Windowed signal line
+    d1Ctx.strokeStyle = p.teal;
+    d1Ctx.lineWidth = 2.2;
+    d1Ctx.beginPath();
+    samples.forEach((s, i) => {
+      const px = lx + (s.t / dur) * lw;
+      const py = midY - s.win * (lh * 0.42);
+      if (i === 0) d1Ctx.moveTo(px, py); else d1Ctx.lineTo(px, py);
+    });
+    d1Ctx.stroke();
+
+    // Sample dots (if not too dense)
+    if (N <= 160) {
+      d1Ctx.fillStyle = p.blue;
+      samples.forEach(s => {
+        const px = lx + (s.t / dur) * lw;
+        const py = midY - s.win * (lh * 0.42);
+        d1Ctx.beginPath(); d1Ctx.arc(px, py, 2.3, 0, Math.PI * 2); d1Ctx.fill();
+      });
+    }
+
+    // Left axis labels
+    d1Ctx.fillStyle = p.muted;
+    d1Ctx.font = '11px ui-monospace, monospace';
+    d1Ctx.fillText('0 s', lx, ly + lh + 18);
+    d1Ctx.fillText(`${(dur / 2).toFixed(1)} s`, lx + lw / 2 - 14, ly + lh + 18);
+    d1Ctx.fillText(`${dur.toFixed(1)} s`, lx + lw - 32, ly + lh + 18);
+    d1Ctx.fillText('+1', lx - 24, ly + 18);
+    d1Ctx.fillText(' 0', lx - 24, midY + 4);
+    d1Ctx.fillText('-1', lx - 24, ly + lh - 12);
+
+    // Zero-padded DFT on right (up to 6 Hz display)
+    const maxF = 6.0;
+    const nDisp = 180;
+    const mag = new Float32Array(nDisp);
+    const wSum = samples.reduce((a, b) => a + b.w, 0) || 1;
+    let maxM = 0.01;
+    for (let k = 0; k < nDisp; k++) {
+      const f = (k / (nDisp - 1)) * maxF;
+      let re = 0, im = 0;
+      for (let n = 0; n < N; n++) {
+        const ang = 2 * Math.PI * f * samples[n].t;
+        re += samples[n].win * Math.cos(ang);
+        im -= samples[n].win * Math.sin(ang);
+      }
+      const m = (2 * Math.hypot(re, im)) / wSum;
+      mag[k] = m;
+      if (m > maxM) maxM = m;
+    }
+
+    // Right grid
+    d1Ctx.strokeStyle = p.grid;
+    d1Ctx.lineWidth = 1;
+    for (let i = 0; i <= 4; i++) {
+      const y = ry + (rh * i) / 4;
+      d1Ctx.beginPath(); d1Ctx.moveTo(rx, y); d1Ctx.lineTo(rx + rw, y); d1Ctx.stroke();
+    }
+    for (let f = 0; f <= 6; f++) {
+      const x = rx + (f / maxF) * rw;
+      d1Ctx.beginPath(); d1Ctx.moveTo(x, ry); d1Ctx.lineTo(x, ry + rh); d1Ctx.stroke();
+      d1Ctx.fillStyle = p.muted;
+      d1Ctx.font = '11px ui-monospace, monospace';
+      d1Ctx.fillText(`${f} Hz`, x - 12, ry + rh + 18);
+    }
+
+    // Nyquist marker if inside range
+    if (nyq <= maxF) {
+      const nx = rx + (nyq / maxF) * rw;
+      d1Ctx.strokeStyle = p.red;
+      d1Ctx.setLineDash([5, 4]);
+      d1Ctx.lineWidth = 1.6;
+      d1Ctx.beginPath(); d1Ctx.moveTo(nx, ry); d1Ctx.lineTo(nx, ry + rh); d1Ctx.stroke();
+      d1Ctx.setLineDash([]);
+      d1Ctx.fillStyle = p.red;
+      d1Ctx.font = '700 11px system-ui';
+      d1Ctx.fillText(`Nyquist ${nyq} Hz`, Math.min(nx + 4, rx + rw - 82), ry + 14);
+    }
+
+    // True peak guides
+    [[f1, 'f₁', p.blue], [f2, 'f₂', p.amber]].forEach(([fv, lbl, col]) => {
+      if (fv <= maxF) {
+        const fx = rx + (fv / maxF) * rw;
+        d1Ctx.strokeStyle = col + '77';
+        d1Ctx.setLineDash([2, 3]);
+        d1Ctx.beginPath(); d1Ctx.moveTo(fx, ry); d1Ctx.lineTo(fx, ry + rh); d1Ctx.stroke();
+        d1Ctx.setLineDash([]);
+        d1Ctx.fillStyle = col;
+        d1Ctx.font = '700 11px system-ui';
+        d1Ctx.fillText(lbl, fx - 5, ry + rh - 8);
+      }
+    });
+
+    // Spectrum fill + line
+    const scaleY = Math.max(0.75, maxM * 1.15);
+    d1Ctx.fillStyle = (state.d1Win === 'hann' ? p.teal : p.red) + '28';
+    d1Ctx.strokeStyle = state.d1Win === 'hann' ? p.teal : p.red;
+    d1Ctx.lineWidth = 2.3;
+    d1Ctx.beginPath();
+    d1Ctx.moveTo(rx, ry + rh);
+    for (let k = 0; k < nDisp; k++) {
+      const px = rx + (k / (nDisp - 1)) * rw;
+      const py = ry + rh - Math.min(1, mag[k] / scaleY) * (rh - 14);
+      d1Ctx.lineTo(px, py);
+    }
+    d1Ctx.lineTo(rx + rw, ry + rh);
+    d1Ctx.closePath();
+    d1Ctx.fill();
+    d1Ctx.stroke();
+
+    // Status note
+    d1Ctx.fillStyle = p.muted;
+    d1Ctx.font = '11px system-ui';
+    d1Ctx.fillText(
+      state.d1Win === 'rect'
+        ? 'Look at the extra bumps near f₁ and f₂ → spectral leakage!'
+        : 'Hann window removes extra bumps (cleaner graph), peak gets slightly wider.',
+      rx, ry + rh + 36
+    );
+  }
+
+  function drawD1KO() {
+    if (activeTabIdx !== 1) return;
+    const p = pal();
+    const f = +qs('#d1-conv-f').value;
+    const b = +qs('#d1-ko-b').value;
+    qs('#d1-conv-f-out').textContent = f.toFixed(2) + ' Hz';
+    qs('#d1-ko-b-out').textContent = 'b = ' + b;
+    const T = 1 / f;
+    qs('#d1-conv-t').textContent = T.toFixed(3) + ' s';
+    qs('#d1-conv-n').textContent = `~${Math.max(1, Math.round(T * 10))} stories`;
+
+    const W = d1KO.width, H = d1KO.height;
+    d1KOCtx.fillStyle = p.bg;
+    d1KOCtx.fillRect(0, 0, W, H);
+    const padL = 52, padR = 25, padT = 26, padB = 34;
+    const pw = W - padL - padR, ph = H - padT - padB;
+    const fmin = 0.1, fmax = 10.0;
+
+    // Grid
+    d1KOCtx.strokeStyle = p.grid;
+    d1KOCtx.fillStyle = p.muted;
+    d1KOCtx.font = '11px ui-monospace, monospace';
+    [0.1, 0.2, 0.5, 1, 2, 5, 10].forEach(fv => {
+      const x = padL + ((Math.log10(fv) - Math.log10(fmin)) / 2) * pw;
+      d1KOCtx.beginPath(); d1KOCtx.moveTo(x, padT); d1KOCtx.lineTo(x, padT + ph); d1KOCtx.stroke();
+      d1KOCtx.fillText(`${fv} Hz`, x - 14, padT + ph + 18);
+    });
+    d1KOCtx.fillStyle = p.text;
+    d1KOCtx.font = '700 12px system-ui';
+    d1KOCtx.fillText(`Konno–Ohmachi Smoothing Bell (b = ${b}) — notice it looks the SAME width on a log-frequency axis at 0.25 Hz and 4.0 Hz!`, padL, 17);
+
+    // Draw 3 bells at 0.25, 1.0, 4.0 Hz
+    [[0.25, p.amber, '0.25 Hz (Basin)'], [1.0, p.teal, '1.0 Hz (DT 14F)'], [4.0, p.blue, '4.0 Hz (Apeiron)']].forEach(([fc, col, lbl]) => {
+      d1KOCtx.strokeStyle = col;
+      d1KOCtx.fillStyle = col + '25';
+      d1KOCtx.lineWidth = 2.2;
+      d1KOCtx.beginPath();
+      for (let i = 0; i <= 240; i++) {
+        const lg = Math.log10(fmin) + (i / 240) * 2;
+        const fx = Math.pow(10, lg);
+        const u = b * Math.log10(fx / fc);
+        const w = Math.abs(u) < 1e-6 ? 1 : Math.pow(Math.sin(u) / u, 4);
+        const x = padL + (i / 240) * pw;
+        const y = padT + ph - w * (ph - 10);
+        if (i === 0) d1KOCtx.moveTo(x, y); else d1KOCtx.lineTo(x, y);
+      }
+      d1KOCtx.stroke();
+      d1KOCtx.lineTo(padL + pw, padT + ph);
+      d1KOCtx.lineTo(padL, padT + ph);
+      d1KOCtx.closePath();
+      d1KOCtx.fill();
+      const lx = padL + ((Math.log10(fc) - Math.log10(fmin)) / 2) * pw;
+      d1KOCtx.fillStyle = col;
+      d1KOCtx.font = '700 11px system-ui';
+      d1KOCtx.fillText(lbl, lx - 38, padT + 14);
+    });
+  }
+  ['#d1-f1', '#d1-f2', '#d1-fs', '#d1-dur'].forEach(id => qs(id).addEventListener('input', drawD1));
+  ['#d1-conv-f', '#d1-ko-b'].forEach(id => qs(id).addEventListener('input', drawD1KO));
+
+  // ==================== DAY 2: QUARTER-WAVELENGTH & SOIL COLUMN ====================
+  const d2Presets = {
+    ratna120: { rockVs: 760, rockRho: 2300, layers: [{ h: 23.8, vs: 147.5, rho: 1750 }, { h: 87.2, vs: 337.2, rho: 1900 }, { h: 9.0, vs: 501, rho: 2050 }] },
+    ratna340: { rockVs: 1500, rockRho: 2500, layers: [{ h: 23.8, vs: 147.5, rho: 1750 }, { h: 87.2, vs: 337.2, rho: 1900 }, { h: 129, vs: 501, rho: 2050 }, { h: 100, vs: 720, rho: 2150 }] },
+    dt326: { rockVs: 950, rockRho: 2200, layers: [{ h: 156, vs: 280, rho: 1800 }, { h: 170, vs: 500, rho: 2000 }] },
+    mh49: { rockVs: 400, rockRho: 2100, layers: [{ h: 8, vs: 140, rho: 1800 }, { h: 41, vs: 240, rho: 1900 }] },
+    bh2_82: { rockVs: 465, rockRho: 2200, layers: [{ h: 2.5, vs: 155, rho: 1600 }, { h: 79.5, vs: 230, rho: 1900 }] },
+  };
+  let d2Data = JSON.parse(JSON.stringify(d2Presets.ratna120));
+  const d2Canvas = qs('#canvas-d2');
+  const d2Ctx = d2Canvas.getContext('2d');
+
+  function renderD2Inputs() {
+    const host = qs('#d2-layers');
+    host.innerHTML = '';
+    d2Data.layers.forEach((L, idx) => {
+      const row = document.createElement('div');
+      row.className = 'layer-row';
+      row.innerHTML = `
+        <span style="font-size:0.8rem;font-weight:700">L${idx + 1}</span>
+        <input type="number" step="0.5" min="1" max="1000" value="${L.h}" aria-label="Layer ${idx + 1} thickness">
+        <input type="number" step="5" min="50" max="2000" value="${L.vs}" aria-label="Layer ${idx + 1} shear wave velocity">
+        <input type="number" step="50" min="300" max="2800" value="${L.rho}" aria-label="Layer ${idx + 1} density">
+        <button type="button" class="btn" style="padding:0;min-block-size:32px" aria-label="Remove layer ${idx + 1}">×</button>`;
+      const ins = qsa('input', row);
+      ins[0].addEventListener('input', () => { L.h = Math.max(0.5, +ins[0].value || 1); updateD2Stats(); });
+      ins[1].addEventListener('input', () => { L.vs = Math.max(30, +ins[1].value || 100); updateD2Stats(); });
+      ins[2].addEventListener('input', () => { L.rho = Math.max(300, +ins[2].value || 1800); updateD2Stats(); });
+      qs('button', row).addEventListener('click', () => {
+        if (d2Data.layers.length > 1) { d2Data.layers.splice(idx, 1); renderD2Inputs(); updateD2Stats(); }
+      });
+      host.appendChild(row);
+    });
+    updateD2Stats();
+  }
+
+  function computeD2Stats() {
+    let totalH = 0, sumTT = 0, d30 = 0, tt30 = 0;
+    d2Data.layers.forEach(L => {
+      totalH += L.h;
+      sumTT += L.h / L.vs;
+      if (d30 < 30) {
+        const take = Math.min(L.h, 30 - d30);
+        tt30 += take / L.vs;
+        d30 += take;
+      }
+    });
+    if (d30 < 30) tt30 += (30 - d30) / d2Data.rockVs;
+    const T0 = 4 * sumTT;
+    const vs30 = 30 / tt30;
+    const l0 = d2Data.layers[0];
+    const nextVs = d2Data.layers[1]?.vs ?? d2Data.rockVs;
+    const nextRho = d2Data.layers[1]?.rho ?? d2Data.rockRho;
+    const imp = (nextRho * nextVs) / (l0.rho * l0.vs);
+    return { totalH, T0, f0: 1 / T0, vs30, imp };
+  }
+
+  function updateD2Stats() {
+    const s = computeD2Stats();
+    qs('#d2-r-t0').textContent = s.T0.toFixed(2) + ' s';
+    qs('#d2-r-f0').textContent = s.f0.toFixed(3) + ' Hz';
+    qs('#d2-r-vs30').textContent = s.vs30.toFixed(1) + ' m/s';
+    qs('#d2-r-depth').textContent = s.totalH.toFixed(1) + ' m';
+    qs('#d2-r-imp').textContent = s.imp.toFixed(2) + '×';
+    let cls = 'Soil C';
+    if (s.vs30 < 180) cls = 'Very Soft (<180)';
+    else if (s.vs30 <= 360) cls = 'Soil D (180–360)';
+    else if (s.vs30 > 760) cls = 'Rock (>760)';
+    qs('#d2-r-class').textContent = cls;
+    qs('#d2-nbc-card').classList.toggle('bad', s.vs30 < 180);
+    qs('#d2-nbc-card').classList.toggle('warn-r', s.vs30 >= 180 && s.vs30 <= 360);
+    drawD2();
+  }
+
+  function drawD2() {
+    if (activeTabIdx !== 2) return;
+    const p = pal();
+    const s = computeD2Stats();
+    const W = d2Canvas.width, H = d2Canvas.height;
+    d2Ctx.fillStyle = p.bg;
+    d2Ctx.fillRect(0, 0, W, H);
+
+    const colX = 110, colW = 240, topY = 44, colH = 260, rockH = 38;
+    const colors = p.isDark
+      ? ['#5c472e', '#4b3b2c', '#3b3733', '#2e333c', '#262d38']
+      : ['#e8c89e', '#d6b286', '#c1a588', '#a9a29c', '#94a3b8'];
+
+    const swayFreq = Math.min(2.2, Math.max(0.35, s.f0 * 1.1));
+    const amp = 34 * Math.sin(state.d2T * 2 * Math.PI * swayFreq);
+
+    // Draw each deformed soil layer
+    let curZ = 0;
+    d2Data.layers.forEach((L, i) => {
+      const yTop = topY + (curZ / s.totalH) * colH;
+      const yBot = topY + ((curZ + L.h) / s.totalH) * colH;
+      const zTopNorm = 1 - curZ / s.totalH;
+      const zBotNorm = 1 - (curZ + L.h) / s.totalH;
+      const dxTop = amp * Math.sin((Math.PI / 2) * zTopNorm);
+      const dxBot = amp * Math.sin((Math.PI / 2) * zBotNorm);
+
+      d2Ctx.fillStyle = colors[i % colors.length];
+      d2Ctx.strokeStyle = p.axis;
+      d2Ctx.lineWidth = 1.2;
+      d2Ctx.beginPath();
+      d2Ctx.moveTo(colX + dxTop, yTop);
+      d2Ctx.lineTo(colX + colW + dxTop, yTop);
+      d2Ctx.lineTo(colX + colW + dxBot, yBot);
+      d2Ctx.lineTo(colX + dxBot, yBot);
+      d2Ctx.closePath();
+      d2Ctx.fill();
+      d2Ctx.stroke();
+
+      if (yBot - yTop > 18) {
+        d2Ctx.fillStyle = p.isDark ? '#f1f5f9' : '#1e293b';
+        d2Ctx.font = '700 11px ui-monospace, monospace';
+        d2Ctx.fillText(`L${i + 1}: ${L.h}m | Vs=${L.vs}`, colX + 10 + (dxTop + dxBot) / 2, (yTop + yBot) / 2 + 4);
+      }
+      curZ += L.h;
+    });
+
+    // Bedrock
+    d2Ctx.fillStyle = p.isDark ? '#1e293b' : '#475569';
+    d2Ctx.fillRect(colX - 30, topY + colH, colW + 60, rockH);
+    d2Ctx.fillStyle = '#f8fafc';
+    d2Ctx.font = '700 12px system-ui';
+    d2Ctx.fillText(`BEDROCK (Vs = ${d2Data.rockVs} m/s) — Zero motion node`, colX - 10, topY + colH + 23);
+
+    // Quarter-wavelength dashed curve on right
+    const wx = colX + colW + 78;
+    d2Ctx.strokeStyle = p.muted + '66';
+    d2Ctx.setLineDash([4, 4]);
+    d2Ctx.beginPath(); d2Ctx.moveTo(wx, topY); d2Ctx.lineTo(wx, topY + colH); d2Ctx.stroke();
+    d2Ctx.setLineDash([]);
+    d2Ctx.strokeStyle = p.teal;
+    d2Ctx.lineWidth = 3;
+    d2Ctx.beginPath();
+    for (let j = 0; j <= 40; j++) {
+      const f = j / 40; // 0 top -> 1 bottom
+      const x = wx + amp * Math.sin((Math.PI / 2) * (1 - f));
+      const y = topY + f * colH;
+      if (j === 0) d2Ctx.moveTo(x, y); else d2Ctx.lineTo(x, y);
+    }
+    d2Ctx.stroke();
+
+    d2Ctx.fillStyle = p.text;
+    d2Ctx.font = '700 13px system-ui';
+    d2Ctx.fillText(`Quarter-Wavelength Mode (λ = 4H)`, colX, 24);
+    d2Ctx.fillStyle = p.teal;
+    d2Ctx.font = '700 11px system-ui';
+    d2Ctx.fillText('Max sway', wx - 22, topY - 10);
+    d2Ctx.fillStyle = p.muted;
+    d2Ctx.fillText('0 m', 34, topY + 6);
+    d2Ctx.fillText(`${s.totalH.toFixed(0)} m`, 22, topY + colH + 4);
+  }
+
+  qsa('[data-d2-preset]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      qsa('[data-d2-preset]').forEach(b => b.classList.toggle('active', b === btn));
+      d2Data = JSON.parse(JSON.stringify(d2Presets[btn.dataset.d2Preset]));
+      renderD2Inputs();
+    });
+  });
+  qs('#d2-add-layer').addEventListener('click', () => {
+    d2Data.layers.push({ h: 50, vs: 450, rho: 2050 });
+    renderD2Inputs();
+  });
+  renderD2Inputs();
+
+  // ==================== DAY 3: BUILDING MODES / BEATING + HPB vs ENBW ====================
+  const d3B = qs('#canvas-d3-bldg');
+  const d3BCtx = d3B.getContext('2d');
+  const d3H = qs('#canvas-d3-hpb');
+  const d3HCtx = d3H.getContext('2d');
+
+  qsa('[data-d3-mode]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.d3Mode = btn.dataset.d3Mode;
+      qsa('[data-d3-mode]').forEach(b => b.classList.toggle('active', b === btn));
+      drawD3Bldg();
+    });
+  });
+
+  function drawD3Bldg() {
+    if (activeTabIdx !== 3) return;
+    const p = pal();
+    const W = d3B.width, H = d3B.height;
+    d3BCtx.fillStyle = p.bg;
+    d3BCtx.fillRect(0, 0, W, H);
+
+    const bx = 200, by = 272, bw = 110, bh = 220;
+    const floors = 14;
+    const t = state.d3T;
+
+    // Ground
+    d3BCtx.fillStyle = p.grid;
+    d3BCtx.fillRect(30, by, 390, 12);
+
+    let roofDisp = 0;
+    const modePts = [];
+    for (let k = 0; k <= floors; k++) {
+      const z = k / floors;
+      let u = 0;
+      if (state.d3Mode === 'm1') {
+        u = Math.sin((Math.PI / 2) * z) * Math.sin(2 * Math.PI * 0.98 * t) * 42;
+      } else if (state.d3Mode === 'm2') {
+        u = Math.sin((3 * Math.PI / 2) * z) * Math.sin(2 * Math.PI * 1.9 * t) * 34;
+      } else {
+        const w1 = Math.sin(2 * Math.PI * 0.98 * t);
+        const w2 = Math.sin(2 * Math.PI * 1.09 * t);
+        u = Math.sin((Math.PI / 2) * z) * (w1 + w2) * 26;
+      }
+      modePts.push({ x: u, y: by - z * bh });
+      if (k === floors) roofDisp = u;
+    }
+
+    // Draw floors
+    for (let k = 0; k < floors; k++) {
+      const p0 = modePts[k], p1 = modePts[k + 1];
+      d3BCtx.fillStyle = p.teal + '28';
+      d3BCtx.strokeStyle = p.teal;
+      d3BCtx.lineWidth = 1.6;
+      d3BCtx.beginPath();
+      d3BCtx.moveTo(bx + p0.x, p0.y);
+      d3BCtx.lineTo(bx + bw + p0.x, p0.y);
+      d3BCtx.lineTo(bx + bw + p1.x, p1.y);
+      d3BCtx.lineTo(bx + p1.x, p1.y);
+      d3BCtx.closePath();
+      d3BCtx.fill();
+      d3BCtx.stroke();
+    }
+    // Labels on building
+    d3BCtx.fillStyle = p.text;
+    d3BCtx.font = '700 13px system-ui';
+    const title = state.d3Mode === 'm1' ? 'Mode 1 (0.98 Hz — In-phase sway)'
+      : state.d3Mode === 'm2' ? 'Mode 2 (3.38 Hz — S-shape bulge)'
+      : 'Coupled 1a (0.98 Hz) + 1b (1.09 Hz) BEATING!';
+    d3BCtx.fillText(title, 65, 28);
+    d3BCtx.font = '11px ui-monospace, monospace';
+    d3BCtx.fillStyle = p.muted;
+    d3BCtx.fillText('14F', bx - 34, by - bh + 5);
+    d3BCtx.fillText('B2', bx - 30, by - 2);
+
+    // Right side: roof displacement time trace
+    const tx = 480, ty = 52, tw = 540, th = 210, mid = ty + th / 2;
+    d3BCtx.strokeStyle = p.grid;
+    d3BCtx.beginPath(); d3BCtx.moveTo(tx, mid); d3BCtx.lineTo(tx + tw, mid); d3BCtx.stroke();
+    d3BCtx.fillStyle = p.text;
+    d3BCtx.font = '700 13px system-ui';
+    d3BCtx.fillText('14F Roof Motion vs. Time (Last 18 seconds)', tx, 28);
+
+    const winT = 18;
+    d3BCtx.strokeStyle = state.d3Mode === 'beat' ? p.amber : p.blue;
+    d3BCtx.lineWidth = 2.2;
+    d3BCtx.beginPath();
+    for (let i = 0; i <= 260; i++) {
+      const tau = t - winT + (i / 260) * winT;
+      let y = 0;
+      if (state.d3Mode === 'm1') y = Math.sin(2 * Math.PI * 0.98 * tau) * 0.72;
+      else if (state.d3Mode === 'm2') y = Math.sin(2 * Math.PI * 1.9 * tau) * 0.65;
+      else y = 0.48 * (Math.sin(2 * Math.PI * 0.98 * tau) + Math.sin(2 * Math.PI * 1.09 * tau));
+      const px = tx + (i / 260) * tw;
+      const py = mid - y * (th * 0.44);
+      if (i === 0) d3BCtx.moveTo(px, py); else d3BCtx.lineTo(px, py);
+    }
+    d3BCtx.stroke();
+
+    // Envelope for beating
+    if (state.d3Mode === 'beat') {
+      d3BCtx.strokeStyle = p.red + 'cc';
+      d3BCtx.setLineDash([5, 4]);
+      d3BCtx.lineWidth = 1.6;
+      [1, -1].forEach(sgn => {
+        d3BCtx.beginPath();
+        for (let i = 0; i <= 200; i++) {
+          const tau = t - winT + (i / 200) * winT;
+          const env = sgn * 0.96 * Math.abs(Math.cos(Math.PI * 0.11 * tau));
+          const px = tx + (i / 200) * tw;
+          const py = mid - env * (th * 0.44);
+          if (i === 0) d3BCtx.moveTo(px, py); else d3BCtx.lineTo(px, py);
+        }
+        d3BCtx.stroke();
+      });
+      d3BCtx.setLineDash([]);
+      d3BCtx.fillStyle = p.red;
+      d3BCtx.font = '700 11px system-ui';
+      d3BCtx.fillText('Slow 9.1 s beat envelope (don\'t mistake fade-out for high damping!)', tx + 8, ty + th + 20);
+    } else {
+      // Live dot
+      d3BCtx.fillStyle = p.blue;
+      d3BCtx.beginPath();
+      d3BCtx.arc(tx + tw, mid - (roofDisp / 42) * (th * 0.32), 5, 0, Math.PI * 2);
+      d3BCtx.fill();
+    }
+  }
+
+  function drawD3HPB() {
+    if (activeTabIdx !== 3) return;
+    const p = pal();
+    const fn = +qs('#d3-fn').value;
+    const zeta = +qs('#d3-zeta').value / 100;
+    const lw = +qs('#d3-lw').value;
+    const floor = 1.5 / (2 * fn * lw);
+    const app = Math.hypot(zeta, floor);
+    const bw = 2 * app * fn;
+
+    qs('#d3-fn-out').textContent = fn.toFixed(2) + ' Hz';
+    qs('#d3-zeta-out').textContent = (zeta * 100).toFixed(2) + '%';
+    qs('#d3-lw-out').textContent = lw + ' s';
+    qs('#d3-r-true').textContent = (zeta * 100).toFixed(2) + '%';
+    qs('#d3-r-floor').textContent = (floor * 100).toFixed(2) + '%';
+    qs('#d3-r-app').textContent = (app * 100).toFixed(2) + '%';
+    qs('#d3-r-bw').textContent = bw.toFixed(3) + ' Hz';
+    qs('#d3-app-card').classList.toggle('bad', floor > zeta);
+
+    const W = d3H.width, H = d3H.height;
+    d3HCtx.fillStyle = p.bg;
+    d3HCtx.fillRect(0, 0, W, H);
+    const padL = 55, padR = 30, padT = 32, padB = 38;
+    const pw = W - padL - padR, ph = H - padT - padB;
+    const span = Math.max(0.15, fn * 0.14);
+    const fMin = fn - span, fMax = fn + span;
+
+    // Half-power line
+    const hpY = padT + ph * 0.52;
+    d3HCtx.strokeStyle = p.muted + '88';
+    d3HCtx.setLineDash([4, 4]);
+    d3HCtx.beginPath(); d3HCtx.moveTo(padL, hpY); d3HCtx.lineTo(padL + pw, hpY); d3HCtx.stroke();
+    d3HCtx.setLineDash([]);
+    d3HCtx.fillStyle = p.muted;
+    d3HCtx.font = '11px system-ui';
+    d3HCtx.fillText('Half-power (½ peak PSD)', padL + 8, hpY - 6);
+
+    // True peak (blue) and Window-blurred peak (red/amber)
+    [[zeta, p.blue, 'True SDOF Peak (EFDD/SSI-COV)'], [app, p.red, 'Blurred Peak (Periodogram HPB)']].forEach(([z, col, lbl], idx) => {
+      d3HCtx.strokeStyle = col;
+      d3HCtx.fillStyle = col + '18';
+      d3HCtx.lineWidth = idx === 0 ? 2.4 : 2.6;
+      d3HCtx.beginPath();
+      for (let i = 0; i <= 240; i++) {
+        const f = fMin + (i / 240) * (fMax - fMin);
+        const u = f / fn;
+        const psd = Math.pow(2 * z, 2) / (Math.pow(1 - u * u, 2) + Math.pow(2 * z * u, 2));
+        const x = padL + (i / 240) * pw;
+        const y = padT + ph - Math.min(1, psd) * (ph - 12);
+        if (i === 0) d3HCtx.moveTo(x, y); else d3HCtx.lineTo(x, y);
+      }
+      d3HCtx.stroke();
+      d3HCtx.lineTo(padL + pw, padT + ph);
+      d3HCtx.lineTo(padL, padT + ph);
+      d3HCtx.closePath();
+      d3HCtx.fill();
+      d3HCtx.fillStyle = col;
+      d3HCtx.font = '700 12px system-ui';
+      d3HCtx.fillText(lbl, padL + 200 + idx * 280, 19);
+    });
+
+    // Axis ticks
+    d3HCtx.fillStyle = p.muted;
+    d3HCtx.font = '11px ui-monospace, monospace';
+    for (let i = 0; i <= 4; i++) {
+      const f = fMin + (i / 4) * (fMax - fMin);
+      const x = padL + (i / 4) * pw;
+      d3HCtx.fillText(f.toFixed(2) + ' Hz', x - 20, padT + ph + 20);
+    }
+  }
+  ['#d3-fn', '#d3-zeta', '#d3-lw'].forEach(id => qs(id).addEventListener('input', drawD3HPB));
+
+  // MAC calculator
+  function calcMAC() {
+    const parse = s => s.split(',').map(v => parseFloat(v.trim())).filter(Number.isFinite);
+    const a = parse(qs('#d3-mac-a').value);
+    const b = parse(qs('#d3-mac-b').value);
+    if (!a.length || a.length !== b.length) {
+      qs('#d3-mac-out').textContent = 'Need equal length';
+      return;
+    }
+    let dot = 0, na = 0, nb = 0;
+    for (let i = 0; i < a.length; i++) { dot += a[i] * b[i]; na += a[i] * a[i]; nb += b[i] * b[i]; }
+    const mac = (dot * dot) / (na * nb || 1);
+    qs('#d3-mac-out').textContent = mac.toFixed(3);
+    qs('#d3-mac-note').textContent = mac > 0.95 ? 'Nearly identical modes! (passes SSI-COV > 0.95)'
+      : mac > 0.80 ? 'Similar enough for EFDD bell (≥ 0.80)'
+      : 'Distinct / very different modes!';
+  }
+  qs('#d3-mac-a').addEventListener('input', calcMAC);
+  qs('#d3-mac-b').addEventListener('input', calcMAC);
+  qs('#d3-mac-ex1').addEventListener('click', () => {
+    qs('#d3-mac-a').value = '0.362, 0.737, 0.967, 1.000';
+    qs('#d3-mac-b').value = '0.480, 0.891, 0.927, 1.000';
+    calcMAC();
+  });
+  qs('#d3-mac-ex2').addEventListener('click', () => {
+    qs('#d3-mac-a').value = '0.362, 0.737, 0.967, 1.000';
+    qs('#d3-mac-b').value = '1.291, 1.095, 0.838, -1.000';
+    calcMAC();
+  });
+  calcMAC();
+
+  // ==================== DAY 4: GEOPHONE ROLL-OFF + COHERENCE ====================
+  const d4G = qs('#canvas-d4-geo');
+  const d4GCtx = d4G.getContext('2d');
+
+  function HvelMag(f, fn, hn) {
+    const u = f / fn;
+    return (u * u) / Math.hypot(u * u - 1, 2 * hn * u);
+  }
+
+  function drawD4Geo() {
+    if (activeTabIdx !== 4) return;
+    const p = pal();
+    const f = +qs('#d4-freq').value;
+    const h45 = +qs('#d4-h45').value;
+    const h1 = HvelMag(f, 1.0, 0.707);
+    const hv45 = HvelMag(f, 4.5, h45);
+    const ratio = (4 * h1) / hv45;
+
+    qs('#d4-freq-out').textContent = f.toFixed(2) + ' Hz';
+    qs('#d4-h45-out').textContent = h45.toFixed(2);
+    qs('#d4-r-h1').textContent = h1.toFixed(3);
+    qs('#d4-r-h45').textContent = hv45.toFixed(4);
+    qs('#d4-r-ratio').textContent = ratio.toFixed(1) + '×';
+
+    const W = d4G.width, H = d4G.height;
+    d4GCtx.fillStyle = p.bg;
+    d4GCtx.fillRect(0, 0, W, H);
+
+    // Left: Two physical coil-mass boxes shaking at freq f
+    const groundAmp = 18;
+    const wVis = Math.min(3.0, Math.max(0.4, f * 0.7));
+    const gx = groundAmp * Math.sin(2 * Math.PI * wVis * state.d4T);
+    const rel1 = groundAmp * h1 * 1.15 * Math.sin(2 * Math.PI * wVis * state.d4T + 0.5);
+    const rel45 = groundAmp * hv45 * 1.15 * Math.sin(2 * Math.PI * wVis * state.d4T + 0.2);
+
+    d4GCtx.fillStyle = p.text;
+    d4GCtx.font = '700 13px system-ui';
+    d4GCtx.fillText(`SAME Ground Wave at ${f.toFixed(2)} Hz`, 95, 26);
+
+    [[110, '1 Hz Geophone (c0aas)', rel1, p.teal], [225, '4.5 Hz Geophone (c0844)', rel45, p.red]].forEach(([cy, name, rel, col]) => {
+      // Casing
+      d4GCtx.strokeStyle = p.axis;
+      d4GCtx.fillStyle = p.grid + '88';
+      d4GCtx.lineWidth = 2;
+      d4GCtx.fillRect(75 + gx, cy - 30, 220, 56);
+      d4GCtx.strokeRect(75 + gx, cy - 30, 220, 56);
+      // Magnet coil mass
+      d4GCtx.fillStyle = col;
+      d4GCtx.beginPath();
+      d4GCtx.roundRect(150 + gx + rel, cy - 16, 70, 28, 6);
+      d4GCtx.fill();
+      d4GCtx.fillStyle = p.bg;
+      d4GCtx.font = '700 10px ui-monospace, monospace';
+      d4GCtx.fillText('MAGNET', 165 + gx + rel, cy + 2);
+      // Output label
+      d4GCtx.fillStyle = p.text;
+      d4GCtx.font = '700 12px system-ui';
+      d4GCtx.fillText(name, 75, cy - 38);
+      d4GCtx.fillStyle = col;
+      d4GCtx.font = '11px ui-monospace, monospace';
+      d4GCtx.fillText(`signal ≈ ${(rel / groundAmp * 100).toFixed(1)}%`, 310, cy + 4);
+    });
+
+    // Right: Log-Log theoretical ratio curve 4*|H1|/|H4.5|
+    const rx = 470, ry = 42, rw = 550, rh = 235;
+    const fmin = 0.2, fmax = 20.0, rmin = 2, rmax = 200;
+    const toX = fv => rx + ((Math.log10(fv) - Math.log10(fmin)) / (Math.log10(fmax) - Math.log10(fmin))) * rw;
+    const toY = rv => ry + rh - ((Math.log10(rv) - Math.log10(rmin)) / (Math.log10(rmax) - Math.log10(rmin))) * rh;
+
+    d4GCtx.strokeStyle = p.grid;
+    d4GCtx.fillStyle = p.muted;
+    d4GCtx.font = '11px ui-monospace, monospace';
+    [0.2, 0.35, 1, 4.5, 10, 20].forEach(fv => {
+      const x = toX(fv);
+      d4GCtx.beginPath(); d4GCtx.moveTo(x, ry); d4GCtx.lineTo(x, ry + rh); d4GCtx.stroke();
+      d4GCtx.fillText(fv + 'Hz', x - 14, ry + rh + 18);
+    });
+    [4, 10, 40, 80, 150].forEach(rv => {
+      const y = toY(rv);
+      d4GCtx.beginPath(); d4GCtx.moveTo(rx, y); d4GCtx.lineTo(rx + rw, y); d4GCtx.stroke();
+      d4GCtx.fillText(rv + '×', rx - 34, y + 4);
+    });
+
+    // Shaded deep-basin band 0.30-0.50 Hz
+    d4GCtx.fillStyle = p.amber + '24';
+    d4GCtx.fillRect(toX(0.30), ry, toX(0.50) - toX(0.30), rh);
+    d4GCtx.fillStyle = p.amber;
+    d4GCtx.font = '700 10px system-ui';
+    d4GCtx.fillText('Basin', toX(0.30) + 2, ry + 14);
+    d4GCtx.fillText('0.3–0.5 Hz', toX(0.30) + 2, ry + 26);
+
+    // Curve
+    d4GCtx.strokeStyle = p.blue;
+    d4GCtx.lineWidth = 2.8;
+    d4GCtx.beginPath();
+    for (let i = 0; i <= 180; i++) {
+      const fv = fmin * Math.pow(fmax / fmin, i / 180);
+      const rv = Math.min(rmax, Math.max(rmin, (4 * HvelMag(fv, 1.0, 0.707)) / HvelMag(fv, 4.5, h45)));
+      if (i === 0) d4GCtx.moveTo(toX(fv), toY(rv)); else d4GCtx.lineTo(toX(fv), toY(rv));
+    }
+    d4GCtx.stroke();
+
+    // Active dot
+    const dotR = Math.min(rmax, Math.max(rmin, ratio));
+    d4GCtx.fillStyle = p.red;
+    d4GCtx.beginPath(); d4GCtx.arc(toX(f), toY(dotR), 6, 0, Math.PI * 2); d4GCtx.fill();
+    d4GCtx.fillStyle = p.text;
+    d4GCtx.font = '700 13px system-ui';
+    d4GCtx.fillText('Theoretical Gain Ratio: 4 · |H₁Hz| / |H₄.₅Hz|', rx, 26);
+  }
+  ['#d4-freq', '#d4-h45'].forEach(id => qs(id).addEventListener('input', drawD4Geo));
+
+  function updateD4Coh() {
+    const ovl = +qs('#d4-ovl').value;
+    const nper = +qs('#d4-nper').value;
+    const fs = +qs('#d4-fs').value;
+    qs('#d4-ovl-out').textContent = ovl + ' s';
+    qs('#d4-nper-out').textContent = nper;
+    const segLen = nper / fs;
+    const step = segLen / 2;
+    const K = Math.max(2, Math.floor((ovl - segLen) / step) + 1);
+    const c2 = 0.167;
+    const Keff = K / (1 + 2 * (1 - 1 / K) * c2 * c2);
+    const bound = 1 - Math.pow(0.05, 1 / Math.max(0.2, Keff - 1));
+    qs('#d4-c-k').textContent = K;
+    qs('#d4-c-keff').textContent = Keff.toFixed(2);
+    qs('#d4-c-bound').textContent = bound.toFixed(4);
+    qs('#d4-c-msg').textContent = bound > 0.3 ? 'TRAP! Random noise looks high!' : bound > 0.08 ? 'Marginal — check both nperseg' : 'Trustworthy statistical floor!';
+  }
+  ['#d4-ovl', '#d4-nper', '#d4-fs'].forEach(id => qs(id).addEventListener('input', updateD4Coh));
+  qsa('[data-d4-coh]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      qsa('[data-d4-coh]').forEach(b => b.classList.toggle('active', b === btn));
+      const m = {
+        tc5: [179, 8192, 128], tc5_2k: [179, 2048, 128],
+        ratna: [2755, 8192, 200], dt14: [616, 8192, 128],
+      }[btn.dataset.d4Coh];
+      qs('#d4-ovl').value = m[0]; qs('#d4-nper').value = m[1]; qs('#d4-fs').value = m[2];
+      updateD4Coh();
+    });
+  });
+  updateD4Coh();
+
+  // ==================== DAY 5: VUCETIC-DOBRY + EQL STEPPER ====================
+  const d5VD = qs('#canvas-d5-vd');
+  const d5VDCtx = d5VD.getContext('2d');
+  const d5It = qs('#canvas-d5-iter');
+  const d5ItCtx = d5It.getContext('2d');
+
+  // Smooth Vucetic-Dobry (1991) parametric approximation
+  function vdCurves(gammaPct, pi) {
+    const gr = pi === 0 ? 0.025 : pi === 15 ? 0.055 : pi === 30 ? 0.115 : 0.22;
+    const gRatio = 1 / (1 + Math.pow(gammaPct / gr, 0.85));
+    const dMin = pi === 0 ? 0.8 : pi === 15 ? 1.1 : pi === 30 ? 1.4 : 1.8;
+    const dMax = pi === 0 ? 27.5 : pi === 15 ? 24.5 : pi === 30 ? 22.0 : 18.5;
+    const xi = dMin + (dMax - dMin) * (1 - gRatio) * 0.96;
+    return { gg: gRatio, xi };
+  }
+
+  function drawD5VD() {
+    if (activeTabIdx !== 5) return;
+    const p = pal();
+    const gPct = Math.pow(10, +qs('#d5-logg').value);
+    const pi = +qs('#d5-pi').value;
+    const { gg, xi } = vdCurves(gPct, pi);
+
+    qs('#d5-g-out').textContent = gPct < 0.01 ? gPct.toFixed(4) + '%' : gPct.toFixed(2) + '%';
+    qs('#d5-pi-out').textContent = `PI = ${pi}`;
+    qs('#d5-r-gg').textContent = gg.toFixed(3);
+    qs('#d5-r-xi').textContent = xi.toFixed(1) + '%';
+    qs('#d5-r-stretch').textContent = (1 / Math.sqrt(Math.max(0.03, gg))).toFixed(2) + '×';
+
+    const W = d5VD.width, H = d5VD.height;
+    d5VDCtx.fillStyle = p.bg;
+    d5VDCtx.fillRect(0, 0, W, H);
+
+    // Left: G/Gmax and Damping vs log10(strain)
+    const lx = 50, ly = 36, lw = 480, lh = 225;
+    const toX = g => lx + ((Math.log10(g) + 4) / 4.3) * lw;
+    const toYg = v => ly + lh - v * lh;
+    const toYd = v => ly + lh - (v / 30) * lh;
+
+    d5VDCtx.strokeStyle = p.grid;
+    d5VDCtx.fillStyle = p.muted;
+    d5VDCtx.font = '10px ui-monospace, monospace';
+    [0.0001, 0.001, 0.01, 0.1, 1.0].forEach(g => {
+      const x = toX(g);
+      d5VDCtx.beginPath(); d5VDCtx.moveTo(x, ly); d5VDCtx.lineTo(x, ly + lh); d5VDCtx.stroke();
+      d5VDCtx.fillText(g + '%', x - 14, ly + lh + 17);
+    });
+    for (let v = 0; v <= 1; v += 0.25) {
+      const y = toYg(v);
+      d5VDCtx.beginPath(); d5VDCtx.moveTo(lx, y); d5VDCtx.lineTo(lx + lw, y); d5VDCtx.stroke();
+      d5VDCtx.fillText(v.toFixed(2), lx - 36, y + 4);
+    }
+
+    // Draw curves for selected PI
+    d5VDCtx.strokeStyle = p.teal;
+    d5VDCtx.lineWidth = 2.8;
+    d5VDCtx.beginPath();
+    for (let i = 0; i <= 120; i++) {
+      const lg = -4 + (i / 120) * 4.3;
+      const c = vdCurves(Math.pow(10, lg), pi);
+      if (i === 0) d5VDCtx.moveTo(lx + (i / 120) * lw, toYg(c.gg));
+      else d5VDCtx.lineTo(lx + (i / 120) * lw, toYg(c.gg));
+    }
+    d5VDCtx.stroke();
+
+    d5VDCtx.strokeStyle = p.amber;
+    d5VDCtx.lineWidth = 2.4;
+    d5VDCtx.setLineDash([6, 4]);
+    d5VDCtx.beginPath();
+    for (let i = 0; i <= 120; i++) {
+      const lg = -4 + (i / 120) * 4.3;
+      const c = vdCurves(Math.pow(10, lg), pi);
+      if (i === 0) d5VDCtx.moveTo(lx + (i / 120) * lw, toYd(c.xi));
+      else d5VDCtx.lineTo(lx + (i / 120) * lw, toYd(c.xi));
+    }
+    d5VDCtx.stroke();
+    d5VDCtx.setLineDash([]);
+
+    // Active vertical cursor
+    const cx = toX(gPct);
+    d5VDCtx.strokeStyle = p.red + '99';
+    d5VDCtx.lineWidth = 1.4;
+    d5VDCtx.beginPath(); d5VDCtx.moveTo(cx, ly); d5VDCtx.lineTo(cx, ly + lh); d5VDCtx.stroke();
+    d5VDCtx.fillStyle = p.teal;
+    d5VDCtx.beginPath(); d5VDCtx.arc(cx, toYg(gg), 5.5, 0, Math.PI * 2); d5VDCtx.fill();
+    d5VDCtx.fillStyle = p.amber;
+    d5VDCtx.beginPath(); d5VDCtx.arc(cx, toYd(xi), 5.5, 0, Math.PI * 2); d5VDCtx.fill();
+
+    d5VDCtx.fillStyle = p.text;
+    d5VDCtx.font = '700 12px system-ui';
+    d5VDCtx.fillText(`Vucetic–Dobry (PI = ${pi}):  G/Gmax (solid)  &  Damping ξ (dashed)`, lx, 22);
+
+    // Middle: Animated shearing soil element
+    const sx = 620, sy = 105, sw = 120, sh = 120;
+    const shearAmp = Math.min(48, Math.max(2, (Math.log10(gPct) + 4.2) * 10));
+    const dx = shearAmp * Math.sin(state.d5T * 3.0);
+    d5VDCtx.fillStyle = p.isDark ? '#5c472e' : '#e4c295';
+    d5VDCtx.strokeStyle = p.axis;
+    d5VDCtx.lineWidth = 2;
+    d5VDCtx.beginPath();
+    d5VDCtx.moveTo(sx + dx, sy);
+    d5VDCtx.lineTo(sx + sw + dx, sy);
+    d5VDCtx.lineTo(sx + sw, sy + sh);
+    d5VDCtx.lineTo(sx, sy + sh);
+    d5VDCtx.closePath();
+    d5VDCtx.fill();
+    d5VDCtx.stroke();
+    d5VDCtx.fillStyle = p.text;
+    d5VDCtx.font = '700 12px system-ui';
+    d5VDCtx.fillText('Soil Element Shearing', sx - 8, 22);
+
+    // Right: Hysteresis loop (fat loop = big damping!)
+    const hx = 895, hy = 165, hR = 95;
+    d5VDCtx.strokeStyle = p.grid;
+    d5VDCtx.beginPath(); d5VDCtx.moveTo(hx - hR, hy); d5VDCtx.lineTo(hx + hR, hy); d5VDCtx.stroke();
+    d5VDCtx.beginPath(); d5VDCtx.moveTo(hx, hy - hR); d5VDCtx.lineTo(hx, hy + hR); d5VDCtx.stroke();
+    const phi = Math.atan(2 * xi / 100);
+    const slope = gg;
+    d5VDCtx.fillStyle = p.amber + '30';
+    d5VDCtx.strokeStyle = p.amber;
+    d5VDCtx.lineWidth = 2.3;
+    d5VDCtx.beginPath();
+    for (let i = 0; i <= 80; i++) {
+      const th = (i / 80) * Math.PI * 2;
+      const gVal = Math.sin(th);
+      const tVal = slope * gVal + Math.sin(phi) * Math.cos(th) * 0.72;
+      const px = hx + gVal * 78;
+      const py = hy - tVal * 78;
+      if (i === 0) d5VDCtx.moveTo(px, py); else d5VDCtx.lineTo(px, py);
+    }
+    d5VDCtx.closePath();
+    d5VDCtx.fill();
+    d5VDCtx.stroke();
+
+    // Moving dot on loop
+    const curTh = state.d5T * 3.0;
+    const dg = Math.sin(curTh), dt = slope * dg + Math.sin(phi) * Math.cos(curTh) * 0.72;
+    d5VDCtx.fillStyle = p.red;
+    d5VDCtx.beginPath(); d5VDCtx.arc(hx + dg * 78, hy - dt * 78, 5, 0, Math.PI * 2); d5VDCtx.fill();
+    d5VDCtx.fillStyle = p.text;
+    d5VDCtx.font = '700 12px system-ui';
+    d5VDCtx.fillText('Hysteresis Loop (Area = Damping)', hx - 102, 22);
+    d5VDCtx.fillStyle = p.muted;
+    d5VDCtx.font = '10px system-ui';
+    d5VDCtx.fillText('Flat + fat loop = soft clay eating energy!', hx - 96, hy + hR + 22);
+  }
+  ['#d5-logg', '#d5-pi'].forEach(id => qs(id).addEventListener('input', drawD5VD));
+
+  // Realistic convergence path matching RATNA_BH2_Basin_340m KTP E (T0=2.31 -> Teq=4.43s, G/Gmax=0.205, xi=17.8%)
+  const eqlSteps = [
+    { it: 0, T: 2.31, gg: 1.000, xi: 1.0, note: 'Elastic small-strain start' },
+    { it: 1, T: 3.18, gg: 0.480, xi: 10.6, note: 'First strain pass: clay softens!' },
+    { it: 2, T: 3.84, gg: 0.305, xi: 14.9, note: 'Deeper softening, period stretches' },
+    { it: 3, T: 4.19, gg: 0.242, xi: 16.7, note: 'Approaching strain compatibility' },
+    { it: 4, T: 4.34, gg: 0.217, xi: 17.4, note: 'Error dropping below 3%' },
+    { it: 5, T: 4.40, gg: 0.209, xi: 17.6, note: 'Almost converged (<1% change)' },
+    { it: 6, T: 4.43, gg: 0.205, xi: 17.8, note: 'CONVERGED (<0.5% tol)! ✓' },
+  ];
+
+  function drawD5Iter() {
+    if (activeTabIdx !== 5) return;
+    const p = pal();
+    const s = eqlSteps[state.d5Iter];
+    qs('#d5-it-num').textContent = s.it === 0 ? '0 (Initial Elastic)' : `Iteration ${s.it}`;
+    qs('#d5-it-t').textContent = s.T.toFixed(2) + ' s';
+    qs('#d5-it-gg').textContent = s.gg.toFixed(3);
+    qs('#d5-it-xi').textContent = s.xi.toFixed(1) + '%';
+    qs('#d5-it-stat').textContent = s.note;
+
+    const W = d5It.width, H = d5It.height;
+    d5ItCtx.fillStyle = p.bg;
+    d5ItCtx.fillRect(0, 0, W, H);
+    const padL = 62, padR = 40, padT = 30, padB = 34;
+    const pw = W - padL - padR, ph = H - padT - padB;
+
+    d5ItCtx.strokeStyle = p.grid;
+    d5ItCtx.fillStyle = p.muted;
+    d5ItCtx.font = '11px ui-monospace, monospace';
+    [2.0, 3.0, 4.0, 5.0].forEach(tv => {
+      const y = padT + ph - ((tv - 2.0) / 3.0) * ph;
+      d5ItCtx.beginPath(); d5ItCtx.moveTo(padL, y); d5ItCtx.lineTo(padL + pw, y); d5ItCtx.stroke();
+      d5ItCtx.fillText(tv.toFixed(1) + ' s', 16, y + 4);
+    });
+    eqlSteps.forEach((st, i) => {
+      const x = padL + (i / (eqlSteps.length - 1)) * pw;
+      d5ItCtx.fillText(`It ${st.it}`, x - 12, padT + ph + 18);
+    });
+
+    // Plot curve up to current step
+    d5ItCtx.strokeStyle = p.teal;
+    d5ItCtx.lineWidth = 3;
+    d5ItCtx.beginPath();
+    for (let i = 0; i <= state.d5Iter; i++) {
+      const x = padL + (i / (eqlSteps.length - 1)) * pw;
+      const y = padT + ph - ((eqlSteps[i].T - 2.0) / 3.0) * ph;
+      if (i === 0) d5ItCtx.moveTo(x, y); else d5ItCtx.lineTo(x, y);
+    }
+    d5ItCtx.stroke();
+
+    for (let i = 0; i <= state.d5Iter; i++) {
+      const x = padL + (i / (eqlSteps.length - 1)) * pw;
+      const y = padT + ph - ((eqlSteps[i].T - 2.0) / 3.0) * ph;
+      d5ItCtx.fillStyle = i === state.d5Iter ? p.red : p.teal;
+      d5ItCtx.beginPath(); d5ItCtx.arc(x, y, i === state.d5Iter ? 7 : 5, 0, Math.PI * 2); d5ItCtx.fill();
+      d5ItCtx.fillStyle = p.text;
+      d5ItCtx.font = '700 11px ui-monospace, monospace';
+      d5ItCtx.fillText(eqlSteps[i].T.toFixed(2) + 's', x - 16, y - 11);
+    }
+  }
+  qs('#d5-iter-next').addEventListener('click', () => {
+    state.d5Iter = (state.d5Iter + 1) % eqlSteps.length;
+    drawD5Iter();
+  });
+  qs('#d5-iter-reset').addEventListener('click', () => {
+    state.d5Iter = 0;
+    drawD5Iter();
+  });
+
+  // ==================== DAY 6: REAL PSA CURVES + RESONANCE ARRAY ====================
+  const d6P = qs('#canvas-d6-psa');
+  const d6PCtx = d6P.getContext('2d');
+  const d6R = qs('#canvas-d6-res');
+  const d6RCtx = d6R.getContext('2d');
+
+  const curveMeta = {
+    THM: { col: '#dc2626', dash: [], lbl: 'THM' },
+    TVU: { col: '#d97706', dash: [], lbl: 'TVU' },
+    PTN: { col: '#2563eb', dash: [], lbl: 'PTN' },
+    KTP: { col: '#64748b', dash: [], lbl: 'KTP' },
+    NBC_D: { col: '#0f766e', dash: [7, 4], lbl: 'NBC-D' },
+    EC8_D: { col: '#7c3aed', dash: [3, 3], lbl: 'EC8-D' },
+    EQL_340: { col: '#059669', dash: [], lbl: 'EQL 340m' },
+    EQL_MH49: { col: '#ec4899', dash: [], lbl: 'EQL MH49' },
+  };
+
+  function drawD6PSA() {
+    if (activeTabIdx !== 6) return;
+    const data = window.__PSA_DATA__;
+    if (!data) return;
+    const p = pal();
+    const W = d6P.width, H = d6P.height;
+    d6PCtx.fillStyle = p.bg;
+    d6PCtx.fillRect(0, 0, W, H);
+    const padL = 62, padR = 26, padT = 26, padB = 42;
+    const pw = W - padL - padR, ph = H - padT - padB;
+    const maxY = 1250;
+    const toX = t => padL + (t / 4.0) * pw;
+    const toY = v => padT + ph - (Math.min(maxY, v) / maxY) * ph;
+
+    // Grid
+    d6PCtx.strokeStyle = p.grid;
+    d6PCtx.fillStyle = p.muted;
+    d6PCtx.font = '11px ui-monospace, monospace';
+    for (let v = 0; v <= 1200; v += 200) {
+      const y = toY(v);
+      d6PCtx.beginPath(); d6PCtx.moveTo(padL, y); d6PCtx.lineTo(padL + pw, y); d6PCtx.stroke();
+      d6PCtx.fillText(String(v), 16, y + 4);
+    }
+    for (let t = 0; t <= 4.0; t += 0.5) {
+      const x = toX(t);
+      d6PCtx.beginPath(); d6PCtx.moveTo(x, padT); d6PCtx.lineTo(x, padT + ph); d6PCtx.stroke();
+      d6PCtx.fillText(t.toFixed(1) + ' s', x - 14, padT + ph + 18);
+    }
+    d6PCtx.fillStyle = p.muted;
+    d6PCtx.font = '11px system-ui';
+    d6PCtx.fillText('PSA (cm/s²)', 8, 16);
+    d6PCtx.fillText('Structural Period T (seconds)', padL + pw / 2 - 75, padT + ph + 36);
+
+    // Highlight 3-4s 2D/3D basin zone
+    d6PCtx.fillStyle = p.red + '14';
+    d6PCtx.fillRect(toX(2.8), padT, toX(4.0) - toX(2.8), ph);
+    d6PCtx.fillStyle = p.red;
+    d6PCtx.font = '700 11px system-ui';
+    d6PCtx.fillText('2D/3D Basin Wave Zone (3–4 s)', toX(2.85), padT + 16);
+
+    // Plot active curves
+    qsa('#d6-toggles input[data-curve]').forEach(cb => {
+      if (!cb.checked) return;
+      const key = cb.dataset.curve;
+      const m = curveMeta[key];
+      const arr = data[key];
+      d6PCtx.strokeStyle = m.col;
+      d6PCtx.lineWidth = key === 'THM' || key === 'TVU' ? 2.8 : 2.1;
+      d6PCtx.setLineDash(m.dash);
+      d6PCtx.beginPath();
+      data.T.forEach((t, i) => {
+        const x = toX(t), y = toY(arr[i]);
+        if (i === 0) d6PCtx.moveTo(x, y); else d6PCtx.lineTo(x, y);
+      });
+      d6PCtx.stroke();
+      d6PCtx.setLineDash([]);
+    });
+
+    // Hover crosshair
+    const hi = Math.max(0, Math.min(data.T.length - 1, state.d6HoverIdx));
+    const tH = data.T[hi];
+    const hx = toX(tH);
+    d6PCtx.strokeStyle = p.axis;
+    d6PCtx.lineWidth = 1.2;
+    d6PCtx.setLineDash([3, 3]);
+    d6PCtx.beginPath(); d6PCtx.moveTo(hx, padT); d6PCtx.lineTo(hx, padT + ph); d6PCtx.stroke();
+    d6PCtx.setLineDash([]);
+
+    qsa('#d6-toggles input[data-curve]').forEach(cb => {
+      if (!cb.checked) return;
+      const key = cb.dataset.curve;
+      d6PCtx.fillStyle = curveMeta[key].col;
+      d6PCtx.beginPath(); d6PCtx.arc(hx, toY(data[key][hi]), 4, 0, Math.PI * 2); d6PCtx.fill();
+    });
+
+    const thm = data.THM[hi], nbc = data.NBC_D[hi], ec8 = data.EC8_D[hi], eql = data.EQL_340[hi];
+    qs('#d6-p-t').textContent = tH.toFixed(2) + ' s';
+    qs('#d6-p-thm').textContent = thm.toFixed(1) + ' cm/s²';
+    qs('#d6-p-nbc').textContent = `${nbc.toFixed(1)} (${(thm / nbc).toFixed(2)}×)`;
+    qs('#d6-p-ec8').textContent = `${ec8.toFixed(1)} (${(thm / ec8).toFixed(2)}×)`;
+    qs('#d6-p-eql').textContent = eql.toFixed(1) + ' cm/s²';
+  }
+
+  qsa('#d6-toggles input').forEach(cb => cb.addEventListener('change', drawD6PSA));
+  d6P.addEventListener('mousemove', e => {
+    const rect = d6P.getBoundingClientRect();
+    const x = (e.clientX - rect.left) * (d6P.width / rect.width);
+    const t = Math.max(0, Math.min(4, ((x - 62) / (d6P.width - 88)) * 4));
+    state.d6HoverIdx = Math.round((t / 4) * (window.__PSA_DATA__.T.length - 1));
+    drawD6PSA();
+  });
+
+  // 4-Building Resonance Array
+  function drawD6Res() {
+    if (activeTabIdx !== 6) return;
+    const p = pal();
+    const tSite = +qs('#d6-tsite').value;
+    const len = +qs('#d6-lengthen').value;
+    qs('#d6-tsite-out').textContent = tSite.toFixed(2) + ' s';
+    qs('#d6-len-out').textContent = len.toFixed(2) + '×';
+
+    const dtT = 1.016 * len;
+    const dtRT = dtT / tSite;
+    const dtRegime = (dtRT >= 0.75 && dtRT <= 1.33) ? 'CRITICAL!' :
+      ((dtRT >= 0.60 && dtRT < 0.75) || (dtRT > 1.33 && dtRT <= 1.50)) ? 'Moderate' : 'Decoupled';
+    qs('#d6-r-dt').textContent = `${dtRT.toFixed(3)} (${dtRegime})`;
+    qs('#d6-dt-card').classList.toggle('bad', dtRegime === 'CRITICAL!');
+    qs('#d6-dt-card').classList.toggle('warn-r', dtRegime === 'Moderate');
+    qs('#d6-dt-card').classList.toggle('good', dtRegime === 'Decoupled');
+
+    const W = d6R.width, H = d6R.height;
+    d6RCtx.fillStyle = p.bg;
+    d6RCtx.fillRect(0, 0, W, H);
+    const gY = 236;
+    const wVis = Math.min(2.6, Math.max(0.35, 1.0 / tSite));
+    const gx = 10 * Math.sin(2 * Math.PI * wVis * state.d6T);
+
+    // Shaking ground bar
+    d6RCtx.fillStyle = p.isDark ? '#334155' : '#94a3b8';
+    d6RCtx.fillRect(30 + gx, gY, W - 60, 18);
+
+    const bldgs = [
+      { name: 'Apeiron 2F', T0: 0.240, h: 48, w: 68, x: 135 },
+      { name: 'TimeCollege 7F', T0: 0.688, h: 105, w: 72, x: 370 },
+      { name: 'Downtown 14F', T0: 1.016, h: 158, w: 76, x: 615 },
+      { name: 'Tall 35F (Ref.)', T0: 3.50, h: 200, w: 80, x: 870 },
+    ];
+
+    bldgs.forEach(b => {
+      const Tb = b.T0 * len;
+      const rt = Tb / tSite;
+      // SDOF dynamic amplification factor (zeta = 0.05)
+      const r = tSite / Tb; // omega_b / omega_g
+      const beta = 1 / r; // omega_g / omega_b = Tb / Tsite
+      const daf = 1 / Math.hypot(1 - beta * beta, 2 * 0.08 * beta);
+      const sway = Math.min(58, daf * 8.5) * Math.sin(2 * Math.PI * wVis * state.d6T - 0.5);
+      const isCrit = rt >= 0.75 && rt <= 1.33;
+      const isMod = !isCrit && ((rt >= 0.60 && rt < 0.75) || (rt > 1.33 && rt <= 1.50));
+      const col = isCrit ? p.red : isMod ? p.amber : p.teal;
+
+      d6RCtx.fillStyle = col + '33';
+      d6RCtx.strokeStyle = col;
+      d6RCtx.lineWidth = 2.4;
+      d6RCtx.beginPath();
+      d6RCtx.moveTo(b.x + gx, gY);
+      d6RCtx.lineTo(b.x + b.w + gx, gY);
+      d6RCtx.lineTo(b.x + b.w + gx + sway, gY - b.h);
+      d6RCtx.lineTo(b.x + gx + sway, gY - b.h);
+      d6RCtx.closePath();
+      d6RCtx.fill();
+      d6RCtx.stroke();
+
+      // Label
+      d6RCtx.fillStyle = p.text;
+      d6RCtx.font = '700 12px system-ui';
+      d6RCtx.fillText(b.name, b.x - 10, gY + 34);
+      d6RCtx.fillStyle = col;
+      d6RCtx.font = '700 11px ui-monospace, monospace';
+      d6RCtx.fillText(`Rₜ=${rt.toFixed(2)}`, b.x + 2, gY - b.h - 18);
+      if (isCrit) d6RCtx.fillText('RESONANCE!', b.x - 2, gY - b.h - 5);
+    });
+  }
+  ['#d6-tsite', '#d6-lengthen'].forEach(id => qs(id).addEventListener('input', drawD6Res));
+  qsa('[data-d6-tsite]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      qsa('[data-d6-tsite]').forEach(b => b.classList.toggle('active', b === btn));
+      qs('#d6-tsite').value = btn.dataset.d6Tsite;
+      drawD6Res();
+    });
+  });
+
+  // ==================== DAY 7: PIPELINE EXPLORER + QUIZ ====================
+  const pipeInfo = {
+    raw: {
+      title: 'Input Archives (163 Entries)',
+      body: 'Survey2015 Tromino (70 entries: 28 .trc + 21 .txt + 21 .bin), Survey2018 DataCube (88 entries: 74 MiniSEED + 4 raw + 9 ASCII + 1 corrupt), Report2015 Gorkha strong motion (4 stations × 100 Hz + Excel PSA), plus borehole logs (`mod-curvaBH2.txt`, `SubsoilModel.dat`).',
+    },
+    s01: {
+      title: '01_decode_and_audit_signals.py',
+      body: 'Checks every file header, frame continuity, UTC timestamps, duplicates (`BH1/test`, truncated `GRILLA46`), misplaced `GRILLA03` (`TC_Basement`), 16-bit vs 32-bit Tromino scaling (65,536×), fits `GRILLA31` (`K = 3.089e-5`), and compares co-located 1 Hz vs 4.5 Hz DataCube overlaps (33.5–126.5×). Outputs `signal_audit_inventory.csv` & `audit_summary_details.json`.',
+    },
+    s02: {
+      title: '02_shm_oma_analysis.py',
+      body: 'Computes Konno–Ohmachi (b = 40) directional HVSR, floor-to-basement SSR, 2×2 FDD via SVD, EFDD free-decay damping (MAC ≥ 0.80 bell + IFFT), SSI-COV block-Hankel stabilization (orders 4–24), 40 s/60 s HPB vs Hann ENBW floor, and coherence 95% bounds (`nperseg = 8192` vs `2048`). Outputs `oma_building_modal_summary.csv`, `oma_ssi_efdd_damping.csv`, `coherence_bias_audit.csv`.',
+    },
+    s03: {
+      title: '03_site_response_and_ssi.py',
+      body: 'Removes the Mitutoyo sensor effect from KTP, PTN, THM, TVU. Computes 5%-damped PSA (Nigam–Jennings), NBC 105:2020 & Eurocode 8 Soil D graphs. Runs 1D EQL with Vucetic–Dobry curves (PI = 30 & PI = 0), 3×3 Depth × Vs,rock tests, and makes the Rₜ resonance table.',
+    },
+    s04: {
+      title: '04_generate_figures.py & 05_compile_q1_package.py',
+      body: 'Reads the processed JSON/CSV tables (never fabricates numbers!) to render publication-ready Figures 1–5 and assemble the Word/LaTeX/PDF manuscript package and Supplementary Information.',
+    },
+  };
+  function showPipe(key) {
+    const info = pipeInfo[key];
+    qs('#d7-pipe-detail').innerHTML = `<h4 style="margin:0 0 0.35rem;color:var(--accent)">${info.title}</h4><p style="margin:0;font-size:0.92rem">${info.body}</p>`;
+  }
+  qsa('[data-pipe]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      qsa('[data-pipe]').forEach(b => b.classList.toggle('selected', b === btn));
+      showPipe(btn.dataset.pipe);
+    });
+  });
+  showPipe('raw');
+
+  const quizData = [
+    { q: '1. A soil peak sits at f = 0.25 Hz. What is its vibration period T?', opts: ['0.25 s', '2.5 s', '4.0 s', '25 s'], ans: 2, exp: 'T = 1 / f = 1 / 0.25 = 4.0 seconds per cycle!' },
+    { q: '2. Why does the Hann window help when running an FFT?', opts: ['It doubles the sampling rate', 'It fades both ends to zero, reducing fake leakage bumps', 'It removes deep soil layers', 'It converts velocity to acceleration'], ans: 1, exp: 'Fading both ends to zero removes sharp jump cliffs when the loop repeats — cutting fake extra bumps!' },
+    { q: '3. In HVSR (Nakamura method), what happens to the deep soil peak when a 4.5 Hz sensor is used instead of a 1 Hz sensor?', opts: ['It becomes 10× stronger', 'It becomes much smaller because of low-frequency drop-off', 'It shifts above 10 Hz', 'No difference at all'], ans: 1, exp: 'Below 4.5 Hz, |H(f)| drops like (f/fₙ)² — giving the 33.5–126.5× gap your paper found!' },
+    { q: '4. What is the Hann ENBW damping floor formula?', opts: ['1 / (2π f)', '1.5 / (2 fₘ L_w)', '4 ∑ Hᵢ / Vₛ,ᵢ', 'ρ · Vₛ²'], ans: 1, exp: 'At Downtown 14F (0.98 Hz, 60 s window), 1.5/(2 × 0.984 × 60) = 1.27% — keeping simple HPB stuck there!' },
+    { q: '5. Why did your paper leave off +/- signs on Downtown 14F mode shapes?', opts: ['The building has no floor slabs', 'Cross-floor coherence was too low (γ² ≤ 0.124) or not recorded at the same time', 'SVD cannot find amplitudes', 'It only has 1 floor'], ans: 1, exp: 'Without strong same-time coherence, we cannot be sure which floors move in the same or opposite way.' },
+    { q: '6. During a big earthquake, what happens to soft clay stiffness G and site period T₀?', opts: ['G increases, T₀ shrinks', 'G drops sharply, T₀ lengthens (nearly doubles!)', 'Both stay constant', 'G turns negative'], ans: 1, exp: 'Large shear strains soften clay (G/Gmax → 0.15–0.23), so T_fund stretches (2.31 → 4.43–4.82 s at 340 m).' },
+    { q: '7. Why did BH2 ↔ TC_5p (179 s overlap) give fake-looking coherence γ² ≈ 0.65 at nperseg = 8192?', opts: ['Too few averaged segments (K = 4) inflates the null bound', 'Tromino broke', 'High traffic noise', 'Aliasing above 64 Hz'], ans: 0, exp: 'With only K = 4 segments, even pure random noise has a 95% bound of 0.652! At nperseg = 2048 (K = 21) it collapsed to 0.15.' },
+    { q: '8. What does the wrong DTPalace density ρ₂ = 0.4 g/cm³ do to surface PGA?', opts: ['Triples it', 'Has zero effect', 'Drops it unrealistically low to ~23 cm/s²', 'Turns clay into bedrock'], ans: 2, exp: '0.4 g/cm³ is lighter than water! It traps shaking down deep and makes surface motion way too small (23 vs 69–92 cm/s²).' },
+    { q: '9. Why did THM (541.6 cm/s² at 4.0 s) go above NBC 105:2020 Soil D by 3.30× and EC8 Soil D by 4.68×?', opts: ['1D vertical waves alone did it', 'Slow 2D/3D Kathmandu basin surface waves stuck in the valley', 'Wrong units in Excel', 'Apeiron 2F shook next door'], ans: 1, exp: 'The closed valley bowl keeps long-period Love/Rayleigh waves bouncing around — which 1D EQL and code graphs miss.' },
+    { q: '10. Downtown 14F has T₁ = 1.016 s and DT_Point4_FF has T_site = 1.407 s. What is Rₜ?', opts: ['0.25 (Decoupled)', '0.722 (Moderate Proximity)', '1.40 (Critical)', '3.84 (Site-only)'], ans: 1, exp: 'Rₜ = 1.016 / 1.407 = 0.722 — Moderate Proximity (and SSI/cracking could push it toward 0.75–1.33!).' },
+  ];
+
+  const quizHost = qs('#quiz-container');
+  const answeredCorrect = new Set();
+  quizData.forEach((item, qi) => {
+    const box = document.createElement('div');
+    box.className = 'quiz-q';
+    const optsHtml = item.opts.map((o, oi) => `<button type="button" class="quiz-opt" data-qi="${qi}" data-oi="${oi}">${o}</button>`).join('');
+    box.innerHTML = `<p class="q-text">${item.q}</p><div class="quiz-opts">${optsHtml}</div><div class="quiz-exp" id="qexp-${qi}">${item.exp}</div>`;
+    quizHost.appendChild(box);
+  });
+  quizHost.addEventListener('click', e => {
+    const btn = e.target.closest('.quiz-opt');
+    if (!btn) return;
+    const qi = +btn.dataset.qi, oi = +btn.dataset.oi;
+    const item = quizData[qi];
+    const parent = btn.closest('.quiz-q');
+    qsa('.quiz-opt', parent).forEach(b => b.classList.remove('correct', 'wrong'));
+    if (oi === item.ans) {
+      btn.classList.add('correct');
+      answeredCorrect.add(qi);
+    } else {
+      btn.classList.add('wrong');
+      qsa('.quiz-opt', parent)[item.ans].classList.add('correct');
+    }
+    qs(`#qexp-${qi}`).classList.add('show');
+    qs('#quiz-score').textContent = `Score: ${answeredCorrect.size} / ${quizData.length}`;
+  });
+
+  // ---- Master Redraw & Animation Loop ----
+  function redrawAllStatic() {
+    drawD1(); drawD1KO();
+    drawD2();
+    drawD3Bldg(); drawD3HPB();
+    drawD4Geo();
+    drawD5VD(); drawD5Iter();
+    drawD6PSA(); drawD6Res();
+  }
+
+  let lastTs = performance.now();
+  function tick(ts) {
+    const dt = Math.min(0.05, (ts - lastTs) / 1000);
+    lastTs = ts;
+    if (activeTabIdx === 1 && state.d1Play) { state.d1T += dt; drawD1(); }
+    else if (activeTabIdx === 2 && state.d2Play) { state.d2T += dt; drawD2(); }
+    else if (activeTabIdx === 3 && state.d3Play) { state.d3T += dt; drawD3Bldg(); }
+    else if (activeTabIdx === 4 && state.d4Play) { state.d4T += dt; drawD4Geo(); }
+    else if (activeTabIdx === 5 && state.d5Play) { state.d5T += dt; drawD5VD(); }
+    else if (activeTabIdx === 6 && state.d6Play) { state.d6T += dt; drawD6Res(); }
+    requestAnimationFrame(tick);
+  }
+
+  updateThemeUI();
+  requestAnimationFrame(tick);
+})();
+
+</script>
+</body>
+</html>
