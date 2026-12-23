@@ -1,0 +1,67 @@
+# Supplementary Information
+
+**Manuscript:** *Operational Modal Analysis, Sensor Bandwidth Characterization, 1D Equivalent-Linear Site Response, and Soil–Structure Resonance Compatibility of Instrumented Kathmandu Valley Buildings*  
+**Target Journal:** *Soil Dynamics and Earthquake Engineering*  
+
+---
+
+## Supplementary Note S1: Multi-Sensor Calibration & Parameter Verification Details
+
+1. **Tromino (TEP-0201 / TRZ-0188 16-bit vs. TE3-0133 32-bit) Gain Calibration:** Least-squares fitting of raw counts (`GRILLA31.trc`, 16-bit TEP-0201) against factory-calibrated `Tracemm_s` ASCII exports (`NS.dat`, `EW.dat`, `Z.dat`) yields mean sensitivity $K = 3.089 \times 10^{-5}$ mm/s/count (NS: $3.073 \times 10^{-5}$, EW: $3.080 \times 10^{-5}$, Z: $3.112 \times 10^{-5}$), corner frequency $f_0 = 3.192$ Hz, and damping $h = 1.067$, with median Welch coherence $\gamma^2(1\text{–}30\ \mathrm{Hz}) = 0.9992$ (NS), 0.9993 (EW), and 0.9998 (Z).
+2. **TE3/TEP 65,536x Bit-Scaling Confirmation:** Vertical Floor-to-Basement2 (`DT_floor4..14` / `DT_basement2`) SSR at the fundamental structural mode ($f_1 \approx 0.98$ Hz) yields 0.785 (4F), 0.795 (8F), 0.901 (12F), and 1.110 (14F). Only the three TE3-0133 files (`DT_Basement`, `DT_basement2`, `TC_Basement`) are 32-bit velocity (+ 16-bit accelerometer); TRZ-0188 and TEP-0201 are 16-bit.
+3. **TimeCollege Baseline Timestamp Audit:** Field UTC acquisition on 4 December 2015 places `GRILLA03` (`TC_Basement`, misplaced in `MotherHood/`, 05:39:49–06:39:49 UTC) ~25 min before `TC_1p` (07:04:36–07:22:36 UTC), `TC_3p` (07:26:45–07:44:45 UTC), `TC_5p` (07:46:12–08:02:12 UTC), and `TC_7p` (08:03:28–08:19:28 UTC). The 9 December 14:38–14:43 folder timestamps denote later Grilla software export times. Only `BH2_2015` (`GRILLA07`, 07:59:13–08:39:13 UTC) overlaps TimeCollege (`TC_5p`: 179.0 s; `TC_7p`: 960.0 s).
+4. **Mitutoyo JEP-6A3-2 Accelerometer Deconvolution (Report2015):** All four 100.0 s Gorkha records (KTP, PTN, THM, TVU; 10,000 samples at 100 Hz) are deconvolved using the overdamped moving-coil transfer function ($f_0 = 3.0$ Hz, $h = 26.0$) regularized with a cosine high-pass taper over 0.03–0.06 Hz prior to exact Nigam–Jennings 5%-damped PSA evaluation ($T = 0.0\text{–}4.0$ s). Uncorrected PSA matches `spettriNepal_copy.xlsx` within $\mathrm{MAE} = 0.75\text{–}2.19$ cm/s².
+
+---
+
+## Table S1: Welch Finite-Sample Coherence Audit ($K_{\mathrm{eff}}$ and 95% Null Thresholds)
+
+| Sensor Pair | Status | Overlap [s] | `nperseg` ($L_{\mathrm{seg}}$ [s]) | $K$ ($K_{\mathrm{eff}}$) | $\gamma^2_{95\%}(K_{\mathrm{eff}})$ | $\gamma^2_{\mathrm{NS}}$ (Exceeds 95%?) | $\gamma^2_{\mathrm{EW}}$ (Exceeds 95%?) | Interpretation |
+|---|---|---|---|---|---|---|---|---|
+| BH2_2015 <-> TC_1p | NON_SIMULTANEOUS | 0.0 | 8192 / 2048 | 0 | — | — | — | Sequential (2,197 s gap) |
+| BH2_2015 <-> TC_3p | NON_SIMULTANEOUS | 0.0 | 8192 / 2048 | 0 | — | — | — | Sequential (868 s gap) |
+| BH2_2015 <-> TC_5p | SIMULTANEOUS | 179.0 | 8192 (64.0) | 4 (3.84) | 0.6518 | 0.6465 (False) | 0.5498 (False) | Small-$K$ upward bias ($K = 4$) |
+| BH2_2015 <-> TC_5p | SIMULTANEOUS | 179.0 | 2048 (16.0) | 21 (19.94) | 0.1463 | 0.1488 (True, marginal) | 0.0009 (False) | Resolves at higher $K_{\mathrm{eff}}$ |
+| BH2_2015 <-> TC_7p | SIMULTANEOUS | 960.0 | 8192 (64.0) | 29 (27.52) | 0.1068 | 0.0735 (False) | 0.0275 (False) | Incoherent ambient input |
+| BH2_2015 <-> TC_7p | SIMULTANEOUS | 960.0 | 2048 (16.0) | 119 (112.79) | 0.0264 | 0.0020 (False) | 0.0091 (False) | Incoherent ambient input |
+| DT_Point4_FF <-> DT_4F | SIMULTANEOUS | 1080.0 | 8192 / 2048 | 32 (30.4) / 134 (127.0) | 0.0970 / 0.0235 | 0.0046 / 0.0137 (False) | 0.0109 / 0.0056 (False) | Free-field incoherent |
+| DT_basement2 <-> DT_8F | SIMULTANEOUS | 690.0 | 8192 / 2048 | 20 (19.0) / 85 (80.6) | 0.1533 / 0.0369 | 0.0099 / 0.0162 (False) | 0.0005 / 0.0107 (False) | Phase indeterminate |
+| DT_basement2 <-> DT_14F | SIMULTANEOUS | 616.0 | 8192 / 2048 | 18 (17.1) / 76 (72.1) | 0.1698 / 0.0413 | 0.0494 / 0.0276 (False) | 0.0909 / 0.0107 (False) | Phase indeterminate |
+
+*Note:* Values above are reproduced verbatim from `coherence_bias_audit.csv`. Fixed-bin evaluation frequencies in `coherence_bias_audit.csv` differ slightly (by 1–2 FFT bins) from peak-SSR evaluation frequencies reported in Table 2 (`downtown_mode_shapes.csv`).
+
+---
+
+## Table S2: Full Per-Station Unbiased EFDD & SSI-COV Damping Results (`oma_ssi_efdd_damping.csv`)
+
+| Station | Mode Label | 60 s HPB NS / EW [%] | ENBW Floor [%] | EFDD $f$ [Hz] | EFDD $\zeta$ [%] ($\tau_{\max}$, $R^2$) | $\sigma_1/\sigma_2$ | SSI-COV $f$ [Hz] | SSI-COV $\zeta$ Med [%] (IQR; Poles) |
+|---|---|---|---|---|---|---|---|---|
+| DT_floor4 | Mode_1a_NS_dom (30.2°) | 1.495 / 1.541 | 1.273 | 0.9773 | 1.015 (20.9 s, 0.985) | 4.51 | 0.9712 | 2.226 (2.20–2.25; 4) |
+| DT_floor4 | Mode_1b_EW_dom (47.5°) | 1.495 / 1.541 | 1.273 | 1.1004 | 0.982 (19.5 s, 0.984) | 25.32 | 1.0456 | 4.225 (2.54–4.26; 5) |
+| DT_floor8 | Mode_1a_NS_dom (32.7°) | 1.348 / 1.498 | 1.286 | 0.9785 | 1.255 (18.9 s, 0.971) | 16.52 | 0.9724 | 1.657 (1.64–1.67; 5) |
+| DT_floor8 | Mode_1b_EW_dom (54.5°) | 1.348 / 1.498 | 1.286 | 1.0934 | 1.510 (17.8 s, 0.991) | 26.81 | 1.0499 | 3.258 (2.76–3.60; 6) |
+| DT_floor12 | Mode_1a_NS_dom (28.9°) | 1.443 / 1.397 | 1.263 | 0.9888 | 0.785 (23.3 s, 0.994) | 7.23 | 0.9784 | 2.163 (2.16–2.27; 7) |
+| DT_floor12 | Mode_1b_EW_dom (56.2°) | 1.443 / 1.397 | 1.263 | 1.0987 | 1.443 (17.8 s, 0.978) | 16.88 | 1.0434 | 3.773 (3.48–3.85; 7) |
+| DT_floor14 | Mode_1a_NS_dom (22.4°) | 1.242 / 1.401 | 1.267 | 0.9861 | 0.837 (23.3 s, 0.988) | 7.55 | 0.9747 | 1.934 (1.90–1.98; 9) |
+| DT_floor14 | Mode_1b_EW_dom (53.0°) | 1.242 / 1.401 | 1.267 | 1.0895 | 1.965 (14.7 s, 0.973) | 8.64 | 1.0287 | 3.466 (3.40–3.54; 7) |
+| TC_1p | Mode_1_EW / Mode_1_NS | 0.977 EW / 0.747 NS | 0.860 / 0.667 | 1.4646 / 1.8991 | 1.953 / 1.790 | 90.2 / 94.3 | 1.4573 / 1.8852 | 2.101 / 2.652 (10 / 10) |
+| TC_3p | Mode_1_EW / Mode_1_NS | 1.335 EW / 0.816 NS | 0.860 / 0.656 | 1.4547 / 1.9037 | 2.204 / 3.082 | 155.2 / 148.1 | 1.4669 / 1.9047 | 2.011 / 2.968 (8 / 9) |
+| TC_5p | Mode_1_EW / Mode_1_NS | 0.963 EW / 0.808 NS | 0.860 / 0.661 | 1.4522 / 1.9228 | 1.538 / 4.317 | 222.1 / 74.7 | 1.4576 / 1.9072 | 1.910 / 3.406 (8 / 10) |
+| TC_7p | Mode_1_EW / Mode_1_NS | 0.977 EW / 0.824 NS | 0.860 / 0.667 | 1.4560 / 1.9062 | 2.154 / 3.040 | 242.6 / 71.9 | 1.4610 / 1.9032 | 1.927 / 2.955 (9 / 10) |
+| AP15_2p | Mode_1_coupled (79.6°) | 0.352 NS / 0.332 EW | 0.299 | 4.2052 | 0.983 (3.48% @ 4096; 0.872) | 2.05 | 4.1440 | 7.090 (6.93–8.12; 3) |
+
+---
+
+## Table S3: Complete 1D EQL Depth × $V_{s,\mathrm{rock}}$ Sensitivity Matrix (`eql_depth_vsrock_sensitivity.csv`)
+
+| Depth [m] | $V_{s,\mathrm{rock}}$ [m/s] | Comp | $T_{\mathrm{fund},0}$ [s] | $T_{\mathrm{fund},\mathrm{eq}}$ [s] | Elongation | Surface PGA [cm/s²] | $\gamma_{\max}$ [%] | $\min(G/G_{\max})$ | $\mathrm{PSA}_{\max}$ [cm/s²] | $\mathrm{PSA}(1\ \mathrm{s})$ [cm/s²] | $\mathrm{PSA}(3\ \mathrm{s})$ [cm/s²] |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 120 | 760 | N / E | 1.343 | 2.048 / 2.128 | 1.525 / 1.584 | 137.27 / 185.78 | 0.321 / 0.491 | 0.294 / 0.234 | 303.78 / 326.08 | 215.18 / 245.68 | 170.82 / 116.91 |
+| 120 | 1000 | N / E | 1.365 | 2.101 / 2.156 | 1.538 / 1.579 | 143.31 / 190.14 | 0.370 / 0.516 | 0.274 / 0.229 | 303.18 / 332.85 | 218.75 / 257.94 | 182.77 / 125.08 |
+| 120 | 1500 | N / E | 1.377 | 2.156 / 2.185 | 1.566 / 1.587 | 149.12 / 194.85 | 0.434 / 0.543 | 0.250 / 0.224 | 300.59 / 343.38 | 219.92 / 271.41 | 195.15 / 136.70 |
+| 240 | 760 | N / E | 1.862 | 4.096 / 3.724 | 2.200 / 2.000 | 83.91 / 140.97 | 0.209 / 0.375 | 0.182 / 0.241 | 194.58 / 268.54 | 161.72 / 175.61 | 149.16 / 123.09 |
+| 240 | 1000 | N / E | 1.974 | 4.096 / 3.810 | 2.075 / 1.930 | 86.64 / 143.84 | 0.244 / 0.408 | 0.168 / 0.222 | 195.73 / 285.61 | 165.95 / 181.99 | 157.12 / 136.58 |
+| 240 | 1500 | N / E | 2.023 | 4.201 / 3.901 | 2.077 / 1.929 | 89.27 / 146.14 | 0.284 / 0.442 | 0.155 / 0.205 | 205.06 / 302.20 | 170.86 / 187.47 | 164.83 / 150.64 |
+| 340 | 760 | N / E | 1.928 | 4.551 / 4.096 | 2.361 / 2.125 | 78.43 / 133.22 | 0.206 / 0.364 | 0.184 / 0.247 | 190.37 / 266.90 | 164.60 / 173.75 | 146.36 / 118.01 |
+| 340 | 1000 | N / E | 2.185 | 4.681 / 4.201 | 2.143 / 1.923 | 81.42 / 138.11 | 0.246 / 0.412 | 0.168 / 0.224 | 199.94 / 292.38 | 178.61 / 182.66 | 155.37 / 130.48 |
+| 340 | 1500 | N / E | 2.308 | 4.819 / 4.428 | 2.088 / 1.919 | 84.37 / 142.88 | 0.293 / 0.466 | 0.151 / 0.205 | 214.92 / 318.77 | 194.80 / 192.35 | 164.42 / 143.05 |

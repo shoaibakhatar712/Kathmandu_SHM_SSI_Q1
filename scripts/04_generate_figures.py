@@ -164,8 +164,10 @@ def load_datacube_gps_first(rel_path: str) -> tuple[float, float] | None:
 # ---------------------------------------------------------------------------
 # Figure 1: Study Context Map & Sensor Calibration Transfer Ratios
 # ---------------------------------------------------------------------------
-def make_fig1(cal_fit: dict[str, Any]) -> dict[str, Any]:
+def make_fig1(shm_json: dict[str, Any]) -> dict[str, Any]:
     print("Generating Fig 1...")
+    cal_fit = shm_json["tromino_calibration_fit_grilla31"]
+    cal_dc = shm_json["datacube_1hz_vs_45hz_calibration"]
     sm_coords = load_strong_motion_coords()
     xls_named, grid_df = load_xls_grid_and_sites()
     ap18_gps = load_datacube_gps_first("Survey2018/APEIRON/11200557.AAS")
@@ -178,7 +180,7 @@ def make_fig1(cal_fit: dict[str, Any]) -> dict[str, Any]:
         {"code": "THM", "lat": sm_coords["THM"]["lat"], "lon": sm_coords["THM"]["lon"], "cat": "Basin Strong-Motion (Gorkha)", "dx": -14, "dy": 12},
         {"code": "TVU", "lat": sm_coords["TVU"]["lat"], "lon": sm_coords["TVU"]["lon"], "cat": "Basin Strong-Motion (Gorkha)", "dx": -34, "dy": 12},
         {"code": "BH1", "lat": xls_named["BH1"]["lat"], "lon": xls_named["BH1"]["lon"], "cat": "Borehole / Free-Field Array", "dx": -32, "dy": 10},
-        {"code": "BH2", "lat": xls_named["BH2"]["lat"], "lon": xls_named["BH2"]["lon"], "cat": "Borehole / Free-Field Array", "dx": 10, "dy": -10},
+        {"code": "BH2\n(+TC 7F ref)", "lat": xls_named["BH2"]["lat"], "lon": xls_named["BH2"]["lon"], "cat": "Borehole / Free-Field Array", "dx": 10, "dy": -12},
         {"code": "RATNA", "lat": xls_named["RatnaPark"]["lat"], "lon": xls_named["RatnaPark"]["lon"], "cat": "Basin Free-Field (2015 & 2018)", "dx": -46, "dy": -14},
         {"code": "Dillibazar", "lat": xls_named["DilliBazar"]["lat"], "lon": xls_named["DilliBazar"]["lon"], "cat": "Borehole / Free-Field Array", "dx": 10, "dy": 8},
         {"code": "NSET", "lat": xls_named["NSET"]["lat"], "lon": xls_named["NSET"]["lon"], "cat": "Basin Free-Field (2015 & 2018)", "dx": 10, "dy": -8},
@@ -187,44 +189,17 @@ def make_fig1(cal_fit: dict[str, Any]) -> dict[str, Any]:
         {"code": "Baluwatal", "lat": balu18_gps[0] if balu18_gps else xls_named["Baluwatal"]["lat"], "lon": balu18_gps[1] if balu18_gps else xls_named["Baluwatal"]["lon"], "cat": "Basin Free-Field (2015 & 2018)", "dx": 10, "dy": -12},
     ]
 
-    # Compute empirical 1 Hz c0aas vs 4.5 Hz c0844 transfer ratios (RATNA & NSET)
-    f_out = np.geomspace(0.2, 25.0, 220)
-    pairs = [
-        ("RATNA (2755 s)", "Survey2018/RATNA/c0844181114045845", "Survey2018/RATNA/c0aas181114052304"),
-        ("NSET 06:24 UTC (241 s)", "Survey2018/NSET/c0844181113062457", "Survey2018/NSET/c0aas181113055115"),
-        ("NSET 06:02 UTC (238 s)", "Survey2018/NSET/c0844181113060243", "Survey2018/NSET/c0aas181113055115"),
-    ]
-    ratio_curves: dict[str, dict[str, Any]] = {}
-    for label, s8, sa in pairs:
-        d8 = s02.load_datacube_3c(RAW_DIR / s8)
-        da = s02.load_datacube_3c(RAW_DIR / sa)
-        a, b, ov_s = s02.extract_overlap(d8, da)
-        f, p8n = welch(detrend(a["NS"]), fs=200.0, nperseg=8192, noverlap=4096)
-        _, p8e = welch(detrend(a["EW"]), fs=200.0, nperseg=8192, noverlap=4096)
-        _, p8z = welch(detrend(a["Z"]), fs=200.0, nperseg=8192, noverlap=4096)
-        _, pan = welch(detrend(b["NS"]), fs=200.0, nperseg=8192, noverlap=4096)
-        _, pae = welch(detrend(b["EW"]), fs=200.0, nperseg=8192, noverlap=4096)
-        _, paz = welch(detrend(b["Z"]), fs=200.0, nperseg=8192, noverlap=4096)
-        KO = s02.konno_ohmachi_matrix(f, f_out, b=40.0)
-        r_h = np.sqrt((KO @ np.sqrt(pan * pae)) / np.maximum(KO @ np.sqrt(p8n * p8e), 1e-30))
-        r_z = np.sqrt((KO @ paz) / np.maximum(KO @ p8z, 1e-30))
-        m_flat = (f_out >= 5.0) & (f_out <= 20.0)
-        m_lf = (f_out >= 0.30) & (f_out <= 0.50)
-        ratio_curves[label] = {
-            "ov_s": round(ov_s, 2),
-            "r_h": r_h,
-            "r_z": r_z,
-            "flat_h_med": float(np.median(r_h[m_flat])),
-            "flat_z_med": float(np.median(r_z[m_flat])),
-            "lf_h_03": float(r_h[np.argmin(np.abs(f_out - 0.30))]),
-            "lf_h_05": float(r_h[np.argmin(np.abs(f_out - 0.50))]),
-            "lf_h_max": float(r_h[m_lf].max()),
-            "lf_z_max": float(r_z[m_lf].max()),
-        }
+    # Use precomputed, Welch-consistent 1 Hz c0aas vs 4.5 Hz c0844 transfer ratios & coherence from Step 2
+    f_out = np.array(cal_dc["f_grid_hz"], dtype=np.float64)
+    theo = cal_dc["theoretical_ratio_4x_H1Hz_over_H45Hz"]
+    theo_lo = np.array(theo["h45_056"], dtype=np.float64)
+    theo_mid = np.array(theo["h45_063"], dtype=np.float64)
+    theo_hi = np.array(theo["h45_070"], dtype=np.float64)
 
-    r_ratna = ratio_curves["RATNA (2755 s)"]
-    r_nset1 = ratio_curves["NSET 06:24 UTC (241 s)"]
-    r_nset2 = ratio_curves["NSET 06:02 UTC (238 s)"]
+    dc_pairs = cal_dc["pairs"]
+    r_ratna = {k: (np.array(v, dtype=np.float64) if isinstance(v, list) else v) for k, v in dc_pairs["RATNA_2755s"].items()}
+    r_nset1 = {k: (np.array(v, dtype=np.float64) if isinstance(v, list) else v) for k, v in dc_pairs["NSET_0624_241s"].items()}
+    r_nset2 = {k: (np.array(v, dtype=np.float64) if isinstance(v, list) else v) for k, v in dc_pairs["NSET_0602_238s"].items()}
 
     plotted_4 = {
         "RATNA H": r_ratna["r_h"],
@@ -278,8 +253,29 @@ def make_fig1(cal_fit: dict[str, Any]) -> dict[str, Any]:
     # Plot Figure 1
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.6, 6.2), gridspec_kw={"width_ratios": [1.05, 1.05], "wspace": 0.24})
 
-    # Panel (a)
-    ax1.scatter(grid_df["lon"], grid_df["lat"], s=10, color="#c8cfd6", alpha=0.55, zorder=1, label="Survey2015 Microtremor Grid (n=159)")
+    # Panel (a): Kathmandu Valley Topographic Basemap + Verified Site Locations
+    bm_cache = PROC_DIR / "ktm_basemap_wgs84.npz"
+    if bm_cache.exists():
+        bm = np.load(bm_cache)
+        bm_ext = [float(x) for x in bm["extent"]]
+        ax1.imshow(
+            bm["img"],
+            extent=(bm_ext[0], bm_ext[1], bm_ext[2], bm_ext[3]),
+            origin="upper",
+            alpha=0.84,
+            zorder=0,
+        )
+    ax1.scatter(
+        grid_df["lon"],
+        grid_df["lat"],
+        s=13,
+        color="#334155",
+        edgecolor="white",
+        linewidth=0.35,
+        alpha=0.72,
+        zorder=2,
+        label="Survey2015 Microtremor Grid (n=159)",
+    )
     cat_styles = {
         "Rock Strong-Motion (Gorkha)": ("^", "#d62728", 110),
         "Basin Strong-Motion (Gorkha)": ("s", "#1f77b4", 85),
@@ -324,12 +320,12 @@ def make_fig1(cal_fit: dict[str, Any]) -> dict[str, Any]:
     ax1.text(
         0.02,
         0.02,
-        "Omitted (no GPS in source headers):\n• Downtown 14F (DTPalace subsoil)\n• TimeCollege 7F (synced w/ BH2)",
+        "Basemap: Esri World Topographic Map (z=13)\nTimeCollege 7F paired w/ BH2; Downtown 14F (unplotted, no GPS)",
         transform=ax1.transAxes,
-        fontsize=7.6,
+        fontsize=6.9,
         va="bottom",
         ha="left",
-        bbox=dict(boxstyle="round,pad=0.35", fc="#fff8e7", ec="#d9a441", lw=0.8),
+        bbox=dict(boxstyle="round,pad=0.30", fc="white", ec="#64748b", lw=0.75, alpha=0.92),
     )
 
     # Panel (b)
@@ -337,10 +333,12 @@ def make_fig1(cal_fit: dict[str, Any]) -> dict[str, Any]:
     c_nset1 = "#D55E00"
     c_nset2 = "#009E73"
 
-    ax2.loglog(f_out, r_ratna["r_h"], color=c_ratna, lw=2.0, label=f"RATNA H (c0aas/c0844, flat={r_ratna['flat_h_med']:.2f}x)")
-    ax2.loglog(f_out, r_ratna["r_z"], color=c_ratna, lw=1.4, ls="--", label=f"RATNA Z (flat={r_ratna['flat_z_med']:.2f}x)")
-    ax2.loglog(f_out, r_nset1["r_h"], color=c_nset1, lw=1.9, label=f"NSET 06:24 H (flat={r_nset1['flat_h_med']:.2f}x)")
-    ax2.loglog(f_out, r_nset2["r_z"], color=c_nset2, lw=1.5, ls="-.", label=f"NSET 06:02 Z (flat={r_nset2['flat_z_med']:.2f}x)")
+    ax2.fill_between(f_out, theo_lo, theo_hi, color="#94a3b8", alpha=0.28, zorder=1, label="Theoretical 4×|H_1Hz|/|H_4.5Hz| (h4.5=0.56–0.70)")
+    ax2.loglog(f_out, theo_mid, color="#334155", lw=1.4, ls="--", zorder=2, label="Theoretical Midpoint (h4.5=0.63)")
+    ax2.loglog(f_out, r_ratna["r_h"], color=c_ratna, lw=2.0, zorder=3, label=f"RATNA H (c0aas/c0844, flat={flat_bounds['RATNA H']['median']:.2f}x)")
+    ax2.loglog(f_out, r_ratna["r_z"], color=c_ratna, lw=1.4, ls="--", zorder=3, label=f"RATNA Z (flat={flat_bounds['RATNA Z']['median']:.2f}x)")
+    ax2.loglog(f_out, r_nset1["r_h"], color=c_nset1, lw=1.9, zorder=3, label=f"NSET 06:24 H (flat={flat_bounds['NSET 06:24 H']['median']:.2f}x)")
+    ax2.loglog(f_out, r_nset2["r_z"], color=c_nset2, lw=1.5, ls="-.", zorder=3, label=f"NSET 06:02 Z (flat={flat_bounds['NSET 06:02 Z']['median']:.2f}x)")
 
     ax2.axvspan(0.30, 0.50, color="#fde8e8", alpha=0.55, zorder=0)
     ax2.axvspan(5.0, 20.0, color="#e8f4f8", alpha=0.65, zorder=0)
@@ -349,15 +347,18 @@ def make_fig1(cal_fit: dict[str, Any]) -> dict[str, Any]:
     ax2.text(1.04, 18.5, "1.0 Hz\n(c0aas)", fontsize=7.5, color="#333333")
     ax2.text(4.70, 2.2, "4.5 Hz\n(c0844)", fontsize=7.5, color="#333333")
 
+    rat_coh = r_ratna["summary"]
     ax2.annotate(
-        f"Low-freq boost:\n{lf_min:.1f}–{lf_max:.1f}x\n(0.30–0.50 Hz)",
+        f"LF boost (0.30–0.50 Hz): {lf_min:.1f}–{lf_max:.1f}x\n"
+        f"RATNA γ²(0.25 Hz): H={rat_coh['coh_h_at_025hz']:.2f},\n"
+        f"Z={rat_coh['coh_z_at_025hz']:.3f} (<0.024 bound)",
         xy=(0.40, 105.0),
-        xytext=(0.42, 220.0),
-        fontsize=8.0,
+        xytext=(0.21, 200.0),
+        fontsize=7.0,
         fontweight="bold",
         color="#9b1c1c",
         arrowprops=dict(arrowstyle="->", color="#9b1c1c", lw=0.9),
-        bbox=dict(boxstyle="round,pad=0.25", fc="white", ec="#d98282", alpha=0.9),
+        bbox=dict(boxstyle="round,pad=0.25", fc="white", ec="#d98282", alpha=0.94),
     )
     ax2.annotate(
         f"5–20 Hz passband:\nRange {flat_min:.2f}–{flat_max:.2f}x\nMedians {flat_med_min:.2f}–{flat_med_max:.2f}x",
@@ -374,10 +375,10 @@ def make_fig1(cal_fit: dict[str, Any]) -> dict[str, Any]:
     ax2.set_ylim(1.2, 450.0)
     ax2.set_xlabel("Frequency [Hz]")
     ax2.set_ylabel("Amplitude Sensitivity Ratio (1 Hz c0aas / 4.5 Hz c0844)")
-    ax2.set_title("(b) Empirical Data-Cube Transfer Ratios & Tromino Verification")
+    ax2.set_title("(b) Broadband vs. Short-Period Transfer & Tromino Calibration")
     ax2.xaxis.set_major_formatter(mticker.FormatStrFormatter("%g"))
     ax2.yaxis.set_major_formatter(mticker.FormatStrFormatter("%g"))
-    ax2.legend(loc="lower left", fontsize=7.5)
+    ax2.legend(loc="lower left", fontsize=6.7)
 
     # Inset: GRILLA31 Tromino .trc vs Tracemm_s .dat coherence
     ax_in = ax2.inset_axes([0.52, 0.56, 0.45, 0.39])
@@ -405,10 +406,10 @@ def make_fig1(cal_fit: dict[str, Any]) -> dict[str, Any]:
         "flat_5_20_overall": [round(flat_min, 4), round(flat_max, 4)],
         "flat_5_20_medians": [round(flat_med_min, 4), round(flat_med_max, 4)],
         "flat_5_20_per_curve": flat_bounds,
-        "ratna_flat_h": round(r_ratna["flat_h_med"], 2),
-        "nset_0624_flat_h": round(r_nset1["flat_h_med"], 2),
-        "ratna_05hz_h": round(r_ratna["lf_h_05"], 2),
-        "nset_0602_05hz_z": round(r_nset2["lf_z_max"], 2),
+        "ratna_flat_h": flat_bounds["RATNA H"]["median"],
+        "nset_0624_flat_h": flat_bounds["NSET 06:24 H"]["median"],
+        "ratna_05hz_h": float(r_ratna["summary"]["r_h_at_035hz"]),
+        "nset_0602_05hz_z": float(r_nset2["r_z"][m_lf_band].max()),
         "grilla31_coh": {k: round(cal_fit[k]["median_coherence_1_30Hz"], 6) for k in ("NS", "EW", "Z")},
     }
 
@@ -447,10 +448,15 @@ def make_fig2(shm_json: dict[str, Any], df_ms: pd.DataFrame) -> dict[str, Any]:
     p_b2_h = 0.5 * (p_b2_n + p_b2_e)
 
     ssr_h_curves = {}
+    ssr_14_ns = None
+    ssr_14_ew = None
     for fid in ["DT_floor4", "DT_floor8", "DT_floor12", "DT_floor14"]:
         _, pn = welch(detrend(recs[fid]["cal"]["NS"]), fs=128.0, nperseg=8192, noverlap=4096)
         _, pe = welch(detrend(recs[fid]["cal"]["EW"]), fs=128.0, nperseg=8192, noverlap=4096)
         ssr_h_curves[fid] = np.sqrt((0.5 * (pn + pe)) / np.maximum(p_b2_h, 1e-30))
+        if fid == "DT_floor14":
+            ssr_14_ns = np.sqrt(pn / np.maximum(p_b2_n, 1e-30))
+            ssr_14_ew = np.sqrt(pe / np.maximum(p_b2_e, 1e-30))
 
     # Directional HVSR polar curves at f1 = 0.97 Hz
     az_curves = {}
@@ -509,13 +515,17 @@ def make_fig2(shm_json: dict[str, Any], df_ms: pd.DataFrame) -> dict[str, Any]:
         lbl, col, _ = styles_dt[fid]
         m = (f_ssr >= 0.18) & (f_ssr <= 8.0)
         ax_ssr.plot(f_ssr[m], ssr_h_curves[fid][m], color=col, lw=1.6, label=f"{lbl}/B2")
+    m = (f_ssr >= 0.18) & (f_ssr <= 8.0)
+    ax_ssr.plot(f_ssr[m], ssr_14_ew[m], color="#9a3412", ls=":", lw=1.2, alpha=0.85, label="14F EW/B2 (Mode 1b)")
+    ax_ssr.axvline(1.09, color="#9a3412", ls=":", lw=0.8)
     ax_ssr.axhline(1.0, color="#666666", ls=":", lw=0.9)
+    ax_ssr.text(1.13, 12.2, "1b EW:\n1.03–1.10 Hz", fontsize=6.9, fontweight="bold", color="#9a3412")
     ax_ssr.text(3.50, 11.0, "f₂ = 3.38–3.41 Hz", fontsize=7.8, fontweight="bold", color="#075985")
-    ax_ssr.set_ylim(0.2, 16.0)
+    ax_ssr.set_ylim(0.2, 17.5)
     ax_ssr.set_xlabel("Frequency [Hz]")
-    ax_ssr.set_ylabel("Floor / Basement2 SSR")
+    ax_ssr.set_ylabel("Floor / B2 SSR (Hor.)")
     ax_ssr.xaxis.set_major_formatter(mticker.FormatStrFormatter("%g"))
-    ax_ssr.legend(loc="upper right", ncol=2, fontsize=7.0)
+    ax_ssr.legend(loc="upper right", ncol=2, fontsize=6.6)
 
     # Panel (b) Polar directional HVSR at f1 ~ 0.97 Hz
     ax_pol = fig.add_subplot(gs[1], projection="polar")
@@ -592,7 +602,7 @@ def make_fig2(shm_json: dict[str, Any], df_ms: pd.DataFrame) -> dict[str, Any]:
 # ---------------------------------------------------------------------------
 # Figure 3: TimeCollege 7F, Apeiron 2015 vs 2018, & HPB Damping
 # ---------------------------------------------------------------------------
-def make_fig3(shm_json: dict[str, Any], df_oma: pd.DataFrame) -> dict[str, Any]:
+def make_fig3(shm_json: dict[str, Any], df_oma: pd.DataFrame, df_efdd: pd.DataFrame) -> dict[str, Any]:
     print("Generating Fig 3...")
     cal_fit = shm_json["tromino_calibration_fit_grilla31"]
     K_cal = float(np.mean([cal_fit[c]["K_mms_per_count"] for c in ("NS", "EW", "Z")]))
@@ -686,10 +696,39 @@ def make_fig3(shm_json: dict[str, Any], df_oma: pd.DataFrame) -> dict[str, Any]:
     ns_err = np.array([[max(0.0, r["zeta_ns_60s_med_pct"] - parse_iqr(r, "zeta_ns_60s_iqr_pct")[0]), max(0.0, parse_iqr(r, "zeta_ns_60s_iqr_pct")[1] - r["zeta_ns_60s_med_pct"])] for _, r in sub.iterrows()]).T
     ew_err = np.array([[max(0.0, r["zeta_ew_60s_med_pct"] - parse_iqr(r, "zeta_ew_60s_iqr_pct")[0]), max(0.0, parse_iqr(r, "zeta_ew_60s_iqr_pct")[1] - r["zeta_ew_60s_med_pct"])] for _, r in sub.iterrows()]).T
 
-    ax3.errorbar(x - 0.14, ns60, yerr=ns_err, fmt="o", color="#0072B2", capsize=3, ms=5.5, lw=1.4, label="60s NS (med ± IQR)")
-    ax3.errorbar(x + 0.14, ew60, yerr=ew_err, fmt="s", color="#009E73", capsize=3, ms=5.5, lw=1.4, label="60s EW (med ± IQR)")
-    ax3.scatter(x - 0.14, ns40, marker="^", facecolors="none", edgecolors="#0072B2", s=48, lw=1.3, label="40s NS (biased high)")
-    ax3.scatter(x + 0.14, ew40, marker="D", facecolors="none", edgecolors="#009E73", s=45, lw=1.3, label="40s EW (biased high)")
+    ax3.errorbar(x - 0.18, ns60, yerr=ns_err, fmt="o", color="#0072B2", capsize=3, ms=5.0, lw=1.3, label="60s HPB NS (med ± IQR)")
+    ax3.errorbar(x - 0.06, ew60, yerr=ew_err, fmt="s", color="#009E73", capsize=3, ms=5.0, lw=1.3, label="60s HPB EW (med ± IQR)")
+    ax3.scatter(x - 0.18, ns40, marker="^", facecolors="none", edgecolors="#0072B2", s=40, lw=1.1, label="40s HPB NS (biased high)")
+    ax3.scatter(x - 0.06, ew40, marker="D", facecolors="none", edgecolors="#009E73", s=38, lw=1.1, label="40s HPB EW (biased high)")
+
+    # Overlay unbiased EFDD & SSI-COV primary-mode damping per station
+    ef_prim, ssi_prim = [], []
+    for rid in sel_ids:
+        if rid.startswith("DT_"):
+            m_row = df_efdd[(df_efdd["record_id"] == rid) & (df_efdd["mode_label"] == "Mode_1a_NS_dom")].iloc[0]
+        elif rid.startswith("TC_"):
+            m_row = df_efdd[(df_efdd["record_id"] == rid) & (df_efdd["mode_label"] == "Mode_1_EW")].iloc[0]
+        else:
+            m_row = df_efdd[df_efdd["record_id"] == rid].iloc[0]
+        ef_prim.append(float(m_row["efdd_zeta_pct"]))
+        ssi_prim.append(float(m_row["ssi_zeta_med_pct"]))
+
+    ef_arr = np.array(ef_prim)
+    ssi_arr = np.array(ssi_prim)
+    ax3.scatter(x + 0.08, ef_arr, marker="*", color="#d97706", edgecolor="black", s=85, lw=0.6, zorder=5, label="EFDD ζ₁ (unbiased)")
+    m_in = ssi_arr <= 4.7
+    ax3.scatter(x[m_in] + 0.20, ssi_arr[m_in], marker="X", color="#7e22ce", edgecolor="black", s=58, lw=0.6, zorder=5, label="SSI-COV ζ₁ (med)")
+    if ssi_arr[-1] > 4.7:
+        ax3.annotate(
+            f"AP 2p SSI:\n{ssi_arr[-1]:.2f}% (3p, broad)",
+            xy=(8.12, 4.72),
+            xytext=(6.25, 4.05),
+            fontsize=6.8,
+            fontweight="bold",
+            color="#581c87",
+            arrowprops=dict(arrowstyle="->", color="#7e22ce", lw=1.0),
+            bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="#7e22ce", alpha=0.92),
+        )
 
     # Stepped 60s Hann ENBW floor
     ax3.step(np.concatenate([[-0.5], x + 0.5]), np.concatenate([[floor60[0]], floor60]), where="pre", color="#b91c1c", ls="--", lw=1.7, label="60s Hann ENBW Floor")
@@ -697,17 +736,17 @@ def make_fig3(shm_json: dict[str, Any], df_oma: pd.DataFrame) -> dict[str, Any]:
 
     ax3.axvline(3.5, color="#888888", ls=":", lw=0.9)
     ax3.axvline(7.5, color="#888888", ls=":", lw=0.9)
-    ax3.text(1.5, 0.32, "Downtown\nENBW Floor:\n1.26–1.29%", ha="center", fontsize=7.4, fontweight="bold", color="#7f1d1d")
-    ax3.text(5.5, 0.22, "TimeCollege\nENBW Floor:\n0.65–0.67%", ha="center", fontsize=7.4, fontweight="bold", color="#7f1d1d")
-    ax3.text(8.05, 0.95, "Apeiron\n(0.30%)", ha="center", fontsize=7.3, fontweight="bold", color="#7f1d1d")
+    ax3.text(1.5, 0.22, "Downtown\nENBW Floor:\n1.26–1.29%", ha="center", fontsize=7.2, fontweight="bold", color="#7f1d1d")
+    ax3.text(5.5, 0.14, "TimeCollege\nENBW Floor:\n0.65–0.67%", ha="center", fontsize=7.2, fontweight="bold", color="#7f1d1d")
+    ax3.text(8.05, 1.35, "Apeiron\n(0.30%)", ha="center", fontsize=7.1, fontweight="bold", color="#7f1d1d")
 
     ax3.set_xticks(x)
     ax3.set_xticklabels(lbls, rotation=28, ha="right")
     ax3.set_xlim(-0.5, 8.6)
-    ax3.set_ylim(0.0, 2.85)
-    ax3.set_ylabel("HPB Damping Ratio ζ [%]")
-    ax3.set_title("(c) HPB Damping: 40s vs 60s & Resolution Floor", fontsize=9.8)
-    ax3.legend(loc="upper right", ncol=2, fontsize=6.6)
+    ax3.set_ylim(0.0, 4.85)
+    ax3.set_ylabel("Damping Ratio ζ₁ [%]")
+    ax3.set_title("(c) HPB vs EFDD & SSI-COV Damping & Resolution Floor", fontsize=9.5)
+    ax3.legend(loc="upper left", ncol=2, fontsize=6.2)
 
     out_path = FIG_DIR / "Fig3_TimeCollege_Apeiron_and_Damping.png"
     fig.savefig(out_path, dpi=300, bbox_inches="tight")
@@ -831,10 +870,10 @@ def make_fig4(sr_json: dict[str, Any]) -> dict[str, Any]:
     def gm(key_n: str, key_e: str) -> np.ndarray:
         return np.sqrt(np.array(psa[key_n]) * np.array(psa[key_e]))
 
-    ktp_gm = gm("obs_KTP_N", "obs_KTP_E")
-    ptn_gm = gm("obs_PTN_N", "obs_PTN_E")
-    thm_gm = gm("obs_THM_N", "obs_THM_E")
-    tvu_gm = gm("obs_TVU_N", "obs_TVN_E")
+    ktp_gm = gm("obs_corr_KTP_N", "obs_corr_KTP_E")
+    ptn_gm = gm("obs_corr_PTN_N", "obs_corr_PTN_E")
+    thm_gm = gm("obs_corr_THM_N", "obs_corr_THM_E")
+    tvu_gm = gm("obs_corr_TVU_N", "obs_corr_TVU_E")
     r120_gm = gm("sim_RATNA_BH2_120m_N", "sim_RATNA_BH2_120m_E")
     r340_gm = gm("sim_RATNA_BH2_Basin_340m_N", "sim_RATNA_BH2_Basin_340m_E")
     mh49_gm = gm("sim_MotherHood_49m_Shallow_N", "sim_MotherHood_49m_Shallow_E")
@@ -850,10 +889,10 @@ def make_fig4(sr_json: dict[str, Any]) -> dict[str, Any]:
     ax1 = fig.add_subplot(gs[0])
     ax1.axvspan(3.0, 4.0, color="#fde8e8", alpha=0.55, zorder=0, label="3–4 s 2D/3D Basin Exceedance Band")
 
-    ax1.plot(T, ktp_gm, color="#111111", lw=1.6, ls=":", label="KTP Rock Input (Obs GM)")
-    ax1.plot(T, ptn_gm, color="#56B4E9", lw=1.8, label="PTN Basin (Obs GM)")
-    ax1.plot(T, tvu_gm, color="#0072B2", lw=1.9, label="TVU Basin (Obs GM)")
-    ax1.plot(T, thm_gm, color="#D55E00", lw=2.3, label="THM Basin (Obs GM)")
+    ax1.plot(T, ktp_gm, color="#111111", lw=1.6, ls=":", label="KTP Rock Input (Corr. Obs GM)")
+    ax1.plot(T, ptn_gm, color="#56B4E9", lw=1.8, label="PTN Basin (Corr. Obs GM)")
+    ax1.plot(T, tvu_gm, color="#0072B2", lw=1.9, label="TVU Basin (Corr. Obs GM)")
+    ax1.plot(T, thm_gm, color="#D55E00", lw=2.3, label="THM Basin (Corr. Obs GM)")
     ax1.plot(T, r120_gm, color="#009E73", lw=1.8, ls="--", label="1D EQL RATNA_BH2_120m")
     ax1.plot(T, r340_gm, color="#9467bd", lw=1.9, ls="-.", label="1D EQL RATNA_BH2_Basin_340m")
     ax1.plot(T, mh49_gm, color="#E69F00", lw=1.6, ls="--", label="1D EQL MotherHood_49m")
@@ -861,8 +900,8 @@ def make_fig4(sr_json: dict[str, Any]) -> dict[str, Any]:
     ax1.plot(T, ec8_d, color="#666666", lw=1.8, ls=(0, (5, 2)), label="Eurocode 8 Type 1 Soil D (ag=0.35g)")
 
     m34 = (T >= 3.0) & (T <= 4.0)
-    thm_n = np.array(psa["obs_THM_N"])
-    thm_e = np.array(psa["obs_THM_E"])
+    thm_n = np.array(psa["obs_corr_THM_N"])
+    thm_e = np.array(psa["obs_corr_THM_E"])
     T_34 = T[m34]
     thm_gm_34 = thm_gm[m34]
     thm_n_34 = thm_n[m34]
@@ -897,7 +936,7 @@ def make_fig4(sr_json: dict[str, Any]) -> dict[str, Any]:
     )
 
     ax1.set_xlim(0.0, 4.0)
-    ax1.set_ylim(0.0, 1080.0)
+    ax1.set_ylim(0.0, 1260.0)
     ax1.set_xlabel("Period T [s]")
     ax1.set_ylabel("5%-Damped PSA Sa(T) [cm/s²]")
     ax1.set_title("(a) 5%-Damped PSA: KTP Rock, 1D EQL, Observed Basin & Codes")
@@ -912,8 +951,8 @@ def make_fig4(sr_json: dict[str, Any]) -> dict[str, Any]:
         ("MotherHood_49m", "MotherHood 49m", "#E69F00", "-", 1.9),
         ("RATNA_BH2_120m", "RATNA BH2 120m", "#009E73", "--", 1.9),
         ("RATNA_BH2_Basin_340m", "RATNA Basin 340m", "#9467bd", "-.", 2.0),
-        ("DTPalace_RealisticRho", "DTPalace (ρ₂=2.0)", "#0072B2", "-", 2.0),
-        ("DTPalace_RawRho04", "DTPalace Raw (ρ₂=0.4 artifact)", "#D55E00", ":", 2.1),
+        ("DTPalace_RealisticRho", "DTPalace (ρ₂=2.0 g/cm³)", "#0072B2", "-", 2.0),
+        ("DTPalace_RawRho04", "DTPalace Nominal (ρ₂=0.4 sensitivity)", "#D55E00", ":", 2.1),
     ]
     for pname, lbl, col, ls, lw in prof_styles:
         dp = depth_profs[pname]
@@ -939,7 +978,7 @@ def make_fig4(sr_json: dict[str, Any]) -> dict[str, Any]:
     ax_r.legend(loc="lower left", fontsize=7.0)
 
     ax_g.annotate(
-        "DTPalace ρ₂=0.4 g/cm³\nartifact (156–326 m):\nγ_max=0.404%\nG/G_max=0.122",
+        "DTPalace ρ₂=0.4 g/cm³\nsensitivity (156–326 m):\nγ_max=0.404%\nG/G_max=0.122",
         xy=(0.404, 190.3),
         xytext=(0.18, 280.0),
         fontsize=7.3,
@@ -1137,13 +1176,14 @@ def main() -> None:
     shm_json = json.loads((PROC_DIR / "shm_oma_detailed_results.json").read_text(encoding="utf-8"))
     sr_json = json.loads((PROC_DIR / "site_response_detailed.json").read_text(encoding="utf-8"))
     df_oma = pd.read_csv(TAB_DIR / "oma_building_modal_summary.csv")
+    df_efdd = pd.read_csv(TAB_DIR / "oma_ssi_efdd_damping.csv")
     df_ms = pd.read_csv(TAB_DIR / "downtown_mode_shapes.csv")
     df_ssi = pd.read_csv(TAB_DIR / "soil_structure_resonance_matrix.csv")
 
     summary = {
-        "Fig1": make_fig1(shm_json["tromino_calibration_fit_grilla31"]),
+        "Fig1": make_fig1(shm_json),
         "Fig2": make_fig2(shm_json, df_ms),
-        "Fig3": make_fig3(shm_json, df_oma),
+        "Fig3": make_fig3(shm_json, df_oma, df_efdd),
         "Fig4": make_fig4(sr_json),
         "Fig5": make_fig5(df_ssi),
     }

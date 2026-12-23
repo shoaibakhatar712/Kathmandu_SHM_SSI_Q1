@@ -319,13 +319,40 @@ def run_equivalent_linear_1d(
     acc_surf_m_s2 = np.fft.irfft(H_surf_eq * A_rock, n=nfft)[:n]
     acc_surf_cm_s2 = acc_surf_m_s2 * 100.0
 
-    # Fundamental site frequencies (low-strain vs EQ-softened)
+    # Check both (a) fundamental mode (lowest-frequency significant resonance peak >= 0.10 Hz,
+    # tracked into [0.06, 1.10 * f_fund_0] after softening) and (b) global argmax amplitude peak
+    # so shallow-vs-deep mode jumping is explicitly separated.
+    from scipy.signal import find_peaks
+
     m_f = (freqs >= 0.10) & (freqs <= 15.0)
     f_band = freqs[m_f]
     amp0 = np.abs(H_surf_0[m_f])
     ampeq = np.abs(H_surf_eq[m_f])
-    f_site_0 = float(f_band[np.argmax(amp0)])
-    f_site_eq = float(f_band[np.argmax(ampeq)])
+    f_dom_0 = float(f_band[np.argmax(amp0)])
+    f_dom_eq = float(f_band[np.argmax(ampeq)])
+
+    f_qw_0 = 1.0 / (4.0 * float(np.sum(h_arr / vs0_arr)))
+    pks0, _ = find_peaks(amp0, prominence=0.03, height=1.04)
+    pks0_near = [int(idx) for idx in pks0 if 0.55 * f_qw_0 <= f_band[idx] <= 1.65 * f_qw_0]
+    if len(pks0_near) > 0:
+        f_fund_0 = float(f_band[pks0_near[0]])
+    elif len(pks0) > 0:
+        f_fund_0 = float(f_band[pks0[0]])
+    else:
+        f_fund_0 = f_dom_0
+
+    f_qw_eq = 1.0 / (4.0 * float(np.sum(h_arr / vs_final)))
+    m_fund_eq = (f_band >= 0.06) & (f_band <= min(15.0, 1.15 * f_fund_0))
+    amp_eq_sub = ampeq[m_fund_eq]
+    f_eq_sub = f_band[m_fund_eq]
+    pks_eq, _ = find_peaks(amp_eq_sub, prominence=0.02, height=1.02)
+    pks_eq_near = [int(idx) for idx in pks_eq if 0.50 * f_qw_eq <= f_eq_sub[idx] <= min(1.50 * f_qw_eq, 1.05 * f_fund_0)]
+    if len(pks_eq_near) > 0:
+        f_fund_eq = float(f_eq_sub[pks_eq_near[0]])
+    elif len(pks_eq) > 0:
+        f_fund_eq = float(f_eq_sub[pks_eq[0]])
+    else:
+        f_fund_eq = float(f_eq_sub[np.argmax(amp_eq_sub)]) if len(f_eq_sub) else f_dom_eq
 
     # Check if there is also a shallow secondary peak (> 0.85 Hz)
     m_hi = (freqs >= 0.85) & (freqs <= 15.0)
@@ -337,11 +364,17 @@ def run_equivalent_linear_1d(
         "pga_rock_cm_s2": float(np.max(np.abs(acc_rock_cm_s2 - np.mean(acc_rock_cm_s2)))),
         "pga_surf_cm_s2": float(np.max(np.abs(acc_surf_cm_s2))),
         "pga_amp_factor": float(np.max(np.abs(acc_surf_cm_s2)) / max(np.max(np.abs(acc_rock_cm_s2 - np.mean(acc_rock_cm_s2))), 1e-9)),
-        "f_site_0_hz": f_site_0,
-        "T_site_0_s": 1.0 / f_site_0,
+        "f_fund_0_hz": f_fund_0,
+        "T_fund_0_s": 1.0 / f_fund_0,
+        "f_fund_eq_hz": f_fund_eq,
+        "T_fund_eq_s": 1.0 / f_fund_eq,
+        "fund_elongation_ratio": (1.0 / f_fund_eq) / (1.0 / f_fund_0),
+        "f_dom_0_hz": f_dom_0,
+        "T_dom_0_s": 1.0 / f_dom_0,
+        "f_dom_eq_hz": f_dom_eq,
+        "T_dom_eq_s": 1.0 / f_dom_eq,
+        "mode_jump_flagged": bool(abs(f_dom_0 - f_fund_0) / f_fund_0 > 0.25),
         "amp_tf_0": float(np.max(amp0)),
-        "f_site_eq_hz": f_site_eq,
-        "T_site_eq_s": 1.0 / f_site_eq,
         "amp_tf_eq": float(np.max(ampeq)),
         "f_hi_0_hz": f_hi_0,
         "f_hi_eq_hz": f_hi_eq,
@@ -349,7 +382,6 @@ def run_equivalent_linear_1d(
         "min_g_gmax": float(np.min(g_ratio)),
         "max_damping_pct": float(100.0 * np.max(xi)),
         "iterations": iters_used,
-        "vs30_m_s": float(30.0 / np.sum(np.minimum(np.cumsum(h_arr), 30.0) - np.minimum(np.cumsum(np.concatenate([[0.0], h_arr[:-1]])), 30.0) / vs0_arr * 0.0 + (np.maximum(0.0, np.minimum(np.cumsum(h_arr), 30.0) - np.concatenate([[0.0], np.minimum(np.cumsum(h_arr[:-1]), 30.0)])) / vs0_arr))),
     }
 
 
@@ -474,16 +506,16 @@ def main() -> None:
     bh2_pts = np.loadtxt(RAW_DIR / "Survey2018/RATNA/AVEL/mod-curvaBH2.txt")
     print("  RATNA mod-curvaBH2.txt:\n", bh2_pts)
 
-    # Define calibrated 1D soil profiles
+    # Define calibrated 1D soil profiles with explicit provenance tags
     profiles: dict[str, dict[str, Any]] = {
         "RATNA_BH2_120m": {
             "notes": "mod-curvaBH2.txt (120 m) over engineering rock Vs=760 m/s",
             "vs_rock": 760.0,
             "rho_rock": 2300.0,
             "layers": [
-                {"h_m": 23.8, "vs_m_s": 147.5, "rho_kg_m3": 1750.0, "pi": 30},
-                {"h_m": 87.2, "vs_m_s": 337.2, "rho_kg_m3": 1900.0, "pi": 30},
-                {"h_m": 9.0, "vs_m_s": 501.0, "rho_kg_m3": 2050.0, "pi": 0},
+                {"h_m": 23.8, "vs_m_s": 147.5, "rho_kg_m3": 1750.0, "pi": 30, "prov": "logged (mod-curvaBH2.txt)"},
+                {"h_m": 87.2, "vs_m_s": 337.2, "rho_kg_m3": 1900.0, "pi": 30, "prov": "logged (mod-curvaBH2.txt)"},
+                {"h_m": 9.0, "vs_m_s": 501.0, "rho_kg_m3": 2050.0, "pi": 0, "prov": "logged (mod-curvaBH2.txt)"},
             ],
         },
         "RATNA_BH2_Basin_340m": {
@@ -491,10 +523,10 @@ def main() -> None:
             "vs_rock": 1500.0,
             "rho_rock": 2500.0,
             "layers": [
-                {"h_m": 23.8, "vs_m_s": 147.5, "rho_kg_m3": 1750.0, "pi": 30},
-                {"h_m": 87.2, "vs_m_s": 337.2, "rho_kg_m3": 1900.0, "pi": 30},
-                {"h_m": 129.0, "vs_m_s": 501.0, "rho_kg_m3": 2050.0, "pi": 0},
-                {"h_m": 100.0, "vs_m_s": 720.0, "rho_kg_m3": 2150.0, "pi": 0},
+                {"h_m": 23.8, "vs_m_s": 147.5, "rho_kg_m3": 1750.0, "pi": 30, "prov": "logged (mod-curvaBH2.txt)"},
+                {"h_m": 87.2, "vs_m_s": 337.2, "rho_kg_m3": 1900.0, "pi": 30, "prov": "logged (mod-curvaBH2.txt)"},
+                {"h_m": 129.0, "vs_m_s": 501.0, "rho_kg_m3": 2050.0, "pi": 0, "prov": "extended_synthetic (+120 m at 501 m/s)"},
+                {"h_m": 100.0, "vs_m_s": 720.0, "rho_kg_m3": 2150.0, "pi": 0, "prov": "extended_synthetic (basal gravel 720 m/s)"},
             ],
         },
         "RATNA_BH2_Basin_SandPI0": {
@@ -502,10 +534,10 @@ def main() -> None:
             "vs_rock": 1500.0,
             "rho_rock": 2500.0,
             "layers": [
-                {"h_m": 23.8, "vs_m_s": 147.5, "rho_kg_m3": 1750.0, "pi": 0},
-                {"h_m": 87.2, "vs_m_s": 337.2, "rho_kg_m3": 1900.0, "pi": 0},
-                {"h_m": 129.0, "vs_m_s": 501.0, "rho_kg_m3": 2050.0, "pi": 0},
-                {"h_m": 100.0, "vs_m_s": 720.0, "rho_kg_m3": 2150.0, "pi": 0},
+                {"h_m": 23.8, "vs_m_s": 147.5, "rho_kg_m3": 1750.0, "pi": 0, "prov": "logged_Vs_PI0_sensitivity"},
+                {"h_m": 87.2, "vs_m_s": 337.2, "rho_kg_m3": 1900.0, "pi": 0, "prov": "logged_Vs_PI0_sensitivity"},
+                {"h_m": 129.0, "vs_m_s": 501.0, "rho_kg_m3": 2050.0, "pi": 0, "prov": "extended_synthetic_PI0"},
+                {"h_m": 100.0, "vs_m_s": 720.0, "rho_kg_m3": 2150.0, "pi": 0, "prov": "extended_synthetic_PI0"},
             ],
         },
         "DTPalace_326m_RealisticRho": {
@@ -513,8 +545,8 @@ def main() -> None:
             "vs_rock": 950.0,
             "rho_rock": 2200.0,
             "layers": [
-                {"h_m": 156.0, "vs_m_s": 280.0, "rho_kg_m3": 1800.0, "pi": 30},
-                {"h_m": 170.0, "vs_m_s": 500.0, "rho_kg_m3": 2000.0, "pi": 0},
+                {"h_m": 156.0, "vs_m_s": 280.0, "rho_kg_m3": 1800.0, "pi": 30, "prov": "SubsoilModel.dat (GRILLA92 HVSR-constrained)"},
+                {"h_m": 170.0, "vs_m_s": 500.0, "rho_kg_m3": 2000.0, "pi": 0, "prov": "SubsoilModel.dat (rho2 corrected 0.4->2.0 g/cm3)"},
             ],
         },
         "DTPalace_1116m_RealisticRho": {
@@ -522,9 +554,9 @@ def main() -> None:
             "vs_rock": 1500.0,
             "rho_rock": 2500.0,
             "layers": [
-                {"h_m": 156.0, "vs_m_s": 280.0, "rho_kg_m3": 1800.0, "pi": 30},
-                {"h_m": 170.0, "vs_m_s": 500.0, "rho_kg_m3": 2000.0, "pi": 0},
-                {"h_m": 790.0, "vs_m_s": 950.0, "rho_kg_m3": 2100.0, "pi": 0},
+                {"h_m": 156.0, "vs_m_s": 280.0, "rho_kg_m3": 1800.0, "pi": 30, "prov": "SubsoilModel.dat (GRILLA92)"},
+                {"h_m": 170.0, "vs_m_s": 500.0, "rho_kg_m3": 2000.0, "pi": 0, "prov": "SubsoilModel.dat (rho2 corrected 0.4->2.0 g/cm3)"},
+                {"h_m": 790.0, "vs_m_s": 950.0, "rho_kg_m3": 2100.0, "pi": 0, "prov": "SubsoilModel.dat (GRILLA92 unverified HVSR deep layer)"},
             ],
         },
         "DTPalace_1116m_RawAnomalyRho04": {
@@ -532,9 +564,9 @@ def main() -> None:
             "vs_rock": 1500.0,
             "rho_rock": 2500.0,
             "layers": [
-                {"h_m": 156.0, "vs_m_s": 280.0, "rho_kg_m3": 1800.0, "pi": 30},
-                {"h_m": 170.0, "vs_m_s": 500.0, "rho_kg_m3": 400.0, "pi": 0},
-                {"h_m": 790.0, "vs_m_s": 950.0, "rho_kg_m3": 2000.0, "pi": 0},
+                {"h_m": 156.0, "vs_m_s": 280.0, "rho_kg_m3": 1800.0, "pi": 30, "prov": "SubsoilModel.dat (GRILLA92 raw)"},
+                {"h_m": 170.0, "vs_m_s": 500.0, "rho_kg_m3": 400.0, "pi": 0, "prov": "SubsoilModel.dat (RAW ANOMALY rho2=0.4 g/cm3)"},
+                {"h_m": 790.0, "vs_m_s": 950.0, "rho_kg_m3": 2000.0, "pi": 0, "prov": "SubsoilModel.dat (GRILLA92 raw)"},
             ],
         },
         "MotherHood_49m_Shallow": {
@@ -542,8 +574,8 @@ def main() -> None:
             "vs_rock": 400.0,
             "rho_rock": 2100.0,
             "layers": [
-                {"h_m": 8.0, "vs_m_s": 140.0, "rho_kg_m3": 1800.0, "pi": 30},
-                {"h_m": 41.0, "vs_m_s": 240.0, "rho_kg_m3": 1900.0, "pi": 30},
+                {"h_m": 8.0, "vs_m_s": 140.0, "rho_kg_m3": 1800.0, "pi": 30, "prov": "SubsoilModel.dat (GRILLA05)"},
+                {"h_m": 41.0, "vs_m_s": 240.0, "rho_kg_m3": 1900.0, "pi": 30, "prov": "SubsoilModel.dat (GRILLA05)"},
             ],
         },
         "MotherHood_250m_Basin": {
@@ -551,10 +583,10 @@ def main() -> None:
             "vs_rock": 1200.0,
             "rho_rock": 2400.0,
             "layers": [
-                {"h_m": 8.0, "vs_m_s": 140.0, "rho_kg_m3": 1800.0, "pi": 30},
-                {"h_m": 41.0, "vs_m_s": 240.0, "rho_kg_m3": 1900.0, "pi": 30},
-                {"h_m": 101.0, "vs_m_s": 400.0, "rho_kg_m3": 2100.0, "pi": 0},
-                {"h_m": 100.0, "vs_m_s": 600.0, "rho_kg_m3": 2150.0, "pi": 0},
+                {"h_m": 8.0, "vs_m_s": 140.0, "rho_kg_m3": 1800.0, "pi": 30, "prov": "SubsoilModel.dat (GRILLA05)"},
+                {"h_m": 41.0, "vs_m_s": 240.0, "rho_kg_m3": 1900.0, "pi": 30, "prov": "SubsoilModel.dat (GRILLA05)"},
+                {"h_m": 101.0, "vs_m_s": 400.0, "rho_kg_m3": 2100.0, "pi": 0, "prov": "extended_synthetic (deep sand/stiff clay 400 m/s)"},
+                {"h_m": 100.0, "vs_m_s": 600.0, "rho_kg_m3": 2150.0, "pi": 0, "prov": "extended_synthetic (deep basal gravel 600 m/s)"},
             ],
         },
         "BH2_GRILLA07_82m": {
@@ -562,27 +594,93 @@ def main() -> None:
             "vs_rock": 465.0,
             "rho_rock": 2200.0,
             "layers": [
-                {"h_m": 2.5, "vs_m_s": 155.0, "rho_kg_m3": 1600.0, "pi": 30},
-                {"h_m": 79.5, "vs_m_s": 230.0, "rho_kg_m3": 1900.0, "pi": 30},
+                {"h_m": 2.5, "vs_m_s": 155.0, "rho_kg_m3": 1600.0, "pi": 30, "prov": "SubsoilModel.dat (GRILLA07)"},
+                {"h_m": 79.5, "vs_m_s": 230.0, "rho_kg_m3": 1900.0, "pi": 30, "prov": "SubsoilModel.dat (GRILLA07)"},
             ],
         },
     }
+
+    # Export reproducible layer-by-layer soil column definitions
+    col_rows = []
+    for pname, pcfg in profiles.items():
+        z_cur = 0.0
+        for idx_l, lay in enumerate(pcfg["layers"], start=1):
+            col_rows.append(
+                {
+                    "profile": pname,
+                    "layer_idx": idx_l,
+                    "top_z_m": round(z_cur, 1),
+                    "bot_z_m": round(z_cur + lay["h_m"], 1),
+                    "h_m": lay["h_m"],
+                    "vs_m_s": lay["vs_m_s"],
+                    "rho_kg_m3": lay["rho_kg_m3"],
+                    "pi": lay["pi"],
+                    "halfspace_vs_m_s": pcfg["vs_rock"],
+                    "halfspace_rho_kg_m3": pcfg["rho_rock"],
+                    "provenance": lay["prov"],
+                }
+            )
+            z_cur += lay["h_m"]
+    pd.DataFrame(col_rows).to_csv(TAB_DIR / "soil_column_definitions.csv", index=False)
 
     # 3. Run 1D Equivalent-Linear Site Response for KTP N & E (raw + sensor-corrected)
     print("\n=== 3. Running 1D Equivalent-Linear Site Response Analysis ===")
     sr_rows = []
     psa_curves = {"T_s": [round(float(t), 4) for t in T_grid]}
-    # Add observed PSA & design spectra
+    # Store BOTH raw xlsx spectra AND unified Mitutoyo-corrected observed PSA
     for col in ["KTP_N", "KTP_E", "PTN_N", "PTN_E", "THM_N", "THM_E", "TVU_N", "TVN_E"]:
-        psa_curves[f"obs_{col}"] = [round(float(x), 2) for x in df_spec[col].values]
+        psa_curves[f"obs_raw_{col}"] = [round(float(x), 2) for x in df_spec[col].values]
+    for stn in ("KTP", "PTN", "THM", "TVU"):
+        psa_curves[f"obs_corr_{stn}_N"] = [round(float(x), 2) for x in stations[stn]["psa_corr_N"]]
+        psa_curves[f"obs_corr_{stn}_E"] = [round(float(x), 2) for x in stations[stn]["psa_corr_E"]]
+        # Compute exact raw vs corr % diff over 0.1..4.0 s
+        m_diff = T_grid >= 0.10
+        gm_raw = np.sqrt(stations[stn]["psa_raw_N"] * stations[stn]["psa_raw_E"])
+        gm_corr = np.sqrt(stations[stn]["psa_corr_N"] * stations[stn]["psa_corr_E"])
+        rel_pct = 100.0 * np.abs(gm_corr[m_diff] - gm_raw[m_diff]) / np.maximum(gm_raw[m_diff], 1e-9)
+        verif_summary[stn]["corr_vs_raw_gm_diff_01_40_max_pct"] = round(float(rel_pct.max()), 2)
+        verif_summary[stn]["corr_vs_raw_gm_diff_01_40_med_pct"] = round(float(np.median(rel_pct)), 2)
+
     for st in ("C", "D"):
         psa_curves[f"NBC105_2020_Soil{st}_Z035"] = [round(float(x), 2) for x in nbc_105_2020_sa_cm_s2(T_grid, st, Z=0.35)]
         psa_curves[f"EC8_Type1_Soil{st}_ag035"] = [round(float(x), 2) for x in eurocode8_type1_sa_cm_s2(T_grid, st, ag_g=0.35)]
         psa_curves[f"EC8_Type1_Soil{st}_ag026"] = [round(float(x), 2) for x in eurocode8_type1_sa_cm_s2(T_grid, st, ag_g=0.26)]
 
-    # Compute NBC105 / EC8 values at key periods
+    # Compute NBC105 / EC8 values at key periods + exact observed corr station code ratios
     nbc_d = nbc_105_2020_sa_cm_s2(T_grid, "D", Z=0.35)
-    nbc_c = nbc_105_2020_sa_cm_s2(T_grid, "C", Z=0.35)
+    ec8_d = eurocode8_type1_sa_cm_s2(T_grid, "D", ag_g=0.35)
+    k10 = int(np.argmin(np.abs(T_grid - 1.0)))
+    k20 = int(np.argmin(np.abs(T_grid - 2.0)))
+    k30 = int(np.argmin(np.abs(T_grid - 3.0)))
+    k35 = int(np.argmin(np.abs(T_grid - 3.5)))
+    k40 = int(np.argmin(np.abs(T_grid - 4.0)))
+
+    obs_code_summary = {}
+    for stn in ("KTP", "PTN", "THM", "TVU"):
+        sn, se = stations[stn]["psa_corr_N"], stations[stn]["psa_corr_E"]
+        sgm = np.sqrt(sn * se)
+        obs_code_summary[stn] = {
+            "pga_corr_N": round(float(np.max(np.abs(stations[stn]["corr_N"]))), 2),
+            "pga_corr_E": round(float(np.max(np.abs(stations[stn]["corr_E"]))), 2),
+            "psa_max_corr_N": round(float(sn.max()), 2),
+            "T_max_corr_N": round(float(T_grid[np.argmax(sn)]), 2),
+            "psa_max_corr_E": round(float(se.max()), 2),
+            "T_max_corr_E": round(float(T_grid[np.argmax(se)]), 2),
+            "gm_T1s": round(float(sgm[k10]), 2),
+            "gm_T3s": round(float(sgm[k30]), 2),
+            "gm_T35s": round(float(sgm[k35]), 2),
+            "gm_T4s": round(float(sgm[k40]), 2),
+            "corr_N_T4s": round(float(sn[k40]), 2),
+            "corr_E_T4s": round(float(se[k40]), 2),
+            "ratio_gm_nbcD_T1s": round(float(sgm[k10] / nbc_d[k10]), 3),
+            "ratio_gm_nbcD_T3s": round(float(sgm[k30] / nbc_d[k30]), 3),
+            "ratio_gm_nbcD_T35s": round(float(sgm[k35] / nbc_d[k35]), 3),
+            "ratio_gm_nbcD_T4s": round(float(sgm[k40] / nbc_d[k40]), 3),
+            "ratio_gm_ec8D_T35s": round(float(sgm[k35] / ec8_d[k35]), 3),
+            "ratio_gm_ec8D_T4s": round(float(sgm[k40] / ec8_d[k40]), 3),
+        }
+    print("  Unified Mitutoyo-corrected observed station ratios:")
+    print(json.dumps(obs_code_summary, indent=2))
 
     for pname, pcfg in profiles.items():
         vs30 = compute_vs30(pcfg["layers"])
@@ -596,9 +694,6 @@ def main() -> None:
                 rho_rock=pcfg["rho_rock"],
             )
             psa_surf = calc_psa_nigam_jennings(res["acc_surf_cm_s2"], 0.01, T_grid)
-            k10 = int(np.argmin(np.abs(T_grid - 1.0)))
-            k20 = int(np.argmin(np.abs(T_grid - 2.0)))
-            k30 = int(np.argmin(np.abs(T_grid - 3.0)))
             sr_rows.append(
                 {
                     "profile": pname,
@@ -606,10 +701,18 @@ def main() -> None:
                     "ktp_comp": comp,
                     "vs30_m_s": round(vs30, 1),
                     "total_depth_m": round(sum(l["h_m"] for l in pcfg["layers"]), 1),
-                    "f_site_0_hz": round(res["f_site_0_hz"], 4),
-                    "T_site_0_s": round(res["T_site_0_s"], 3),
-                    "f_site_eq_hz": round(res["f_site_eq_hz"], 4),
-                    "T_site_eq_s": round(res["T_site_eq_s"], 3),
+                    "vs_rock_m_s": pcfg["vs_rock"],
+                    "f_fund_0_hz": round(res["f_fund_0_hz"], 4),
+                    "T_fund_0_s": round(res["T_fund_0_s"], 3),
+                    "f_fund_eq_hz": round(res["f_fund_eq_hz"], 4),
+                    "T_fund_eq_s": round(res["T_fund_eq_s"], 3),
+                    "fund_elongation_ratio": round(res["fund_elongation_ratio"], 3),
+                    "f_dom_0_hz": round(res["f_dom_0_hz"], 4),
+                    "T_dom_0_s": round(res["T_dom_0_s"], 3),
+                    "f_dom_eq_hz": round(res["f_dom_eq_hz"], 4),
+                    "T_dom_eq_s": round(res["T_dom_eq_s"], 3),
+                    "mode_jump_flagged": res["mode_jump_flagged"],
+                    "f_hi_0_hz": round(res["f_hi_0_hz"], 4),
                     "f_hi_eq_hz": round(res["f_hi_eq_hz"], 4),
                     "pga_rock_cm_s2": round(res["pga_rock_cm_s2"], 2),
                     "pga_surf_cm_s2": round(res["pga_surf_cm_s2"], 2),
@@ -633,11 +736,75 @@ def main() -> None:
 
     df_sr = pd.DataFrame(sr_rows)
     df_sr.to_csv(TAB_DIR / "site_response_1d_summary.csv", index=False)
-    print(df_sr[df_sr["input_mode"] == "corr"][["profile", "ktp_comp", "vs30_m_s", "f_site_0_hz", "f_site_eq_hz", "T_site_eq_s", "pga_surf_cm_s2", "max_strain_pct", "min_G_Gmax", "psa_max_cm_s2", "psa_peak_T_s", "psa_T1s_cm_s2", "psa_T3s_cm_s2"]].to_string(index=False))
+    print(
+        df_sr[df_sr["input_mode"] == "corr"][
+            [
+                "profile",
+                "ktp_comp",
+                "T_fund_0_s",
+                "T_fund_eq_s",
+                "fund_elongation_ratio",
+                "T_dom_0_s",
+                "T_dom_eq_s",
+                "mode_jump_flagged",
+                "pga_surf_cm_s2",
+                "max_strain_pct",
+                "min_G_Gmax",
+                "psa_max_cm_s2",
+            ]
+        ].to_string(index=False)
+    )
+
+    # 3b. Controlled Depth x Vs_rock Sensitivity Matrix on RATNA_BH2
+    print("\n=== 3b. Controlled Depth x Vs_rock Sensitivity Matrix (RATNA_BH2) ===")
+    sens_rows = []
+    depth_cfgs = {
+        120: [
+            {"h_m": 23.8, "vs_m_s": 147.5, "rho_kg_m3": 1750.0, "pi": 30},
+            {"h_m": 87.2, "vs_m_s": 337.2, "rho_kg_m3": 1900.0, "pi": 30},
+            {"h_m": 9.0, "vs_m_s": 501.0, "rho_kg_m3": 2050.0, "pi": 0},
+        ],
+        240: [
+            {"h_m": 23.8, "vs_m_s": 147.5, "rho_kg_m3": 1750.0, "pi": 30},
+            {"h_m": 87.2, "vs_m_s": 337.2, "rho_kg_m3": 1900.0, "pi": 30},
+            {"h_m": 129.0, "vs_m_s": 501.0, "rho_kg_m3": 2050.0, "pi": 0},
+        ],
+        340: [
+            {"h_m": 23.8, "vs_m_s": 147.5, "rho_kg_m3": 1750.0, "pi": 30},
+            {"h_m": 87.2, "vs_m_s": 337.2, "rho_kg_m3": 1900.0, "pi": 30},
+            {"h_m": 129.0, "vs_m_s": 501.0, "rho_kg_m3": 2050.0, "pi": 0},
+            {"h_m": 100.0, "vs_m_s": 720.0, "rho_kg_m3": 2150.0, "pi": 0},
+        ],
+    }
+    for H_m, lay_list in depth_cfgs.items():
+        for vs_rk in (760.0, 1000.0, 1500.0):
+            rho_rk = 2300.0 if vs_rk <= 800 else (2400.0 if vs_rk <= 1100 else 2500.0)
+            for comp in ("N", "E"):
+                acc_in = stations["KTP"][f"corr_{comp}"]
+                res = run_equivalent_linear_1d(acc_in, dt=0.01, profile=lay_list, vs_rock=vs_rk, rho_rock=rho_rk)
+                psa_surf = calc_psa_nigam_jennings(res["acc_surf_cm_s2"], 0.01, T_grid)
+                sens_rows.append(
+                    {
+                        "total_depth_m": H_m,
+                        "vs_rock_m_s": vs_rk,
+                        "ktp_comp": comp,
+                        "T_fund_0_s": round(res["T_fund_0_s"], 3),
+                        "T_fund_eq_s": round(res["T_fund_eq_s"], 3),
+                        "fund_elongation": round(res["fund_elongation_ratio"], 3),
+                        "pga_surf_cm_s2": round(res["pga_surf_cm_s2"], 2),
+                        "max_strain_pct": round(res["max_shear_strain_pct"], 4),
+                        "min_G_Gmax": round(res["min_g_gmax"], 3),
+                        "psa_max_cm_s2": round(float(psa_surf.max()), 2),
+                        "psa_T1s_cm_s2": round(float(psa_surf[k10]), 2),
+                        "psa_T3s_cm_s2": round(float(psa_surf[k30]), 2),
+                    }
+                )
+    df_sens = pd.DataFrame(sens_rows)
+    df_sens.to_csv(TAB_DIR / "eql_depth_vsrock_sensitivity.csv", index=False)
+    print(df_sens[df_sens["ktp_comp"] == "E"][["total_depth_m", "vs_rock_m_s", "T_fund_0_s", "T_fund_eq_s", "fund_elongation", "pga_surf_cm_s2", "max_strain_pct", "psa_T1s_cm_s2", "psa_T3s_cm_s2"]].to_string(index=False))
 
     # 4. Soil-Structure Resonance Compatibility Matrix R_T = T_bldg / T_site
     print("\n=== 4. Soil-Structure Period Compatibility Matrix ===")
-    # Read Step 2 outputs to ensure exact consistency with computed building & site periods
     df_hvsr = pd.read_csv(TAB_DIR / "site_hvsr_peaks.csv")
     df_oma = pd.read_csv(TAB_DIR / "oma_building_modal_summary.csv")
 
@@ -647,12 +814,10 @@ def main() -> None:
     def get_oma(rid: str, col: str) -> float:
         return float(df_oma.loc[df_oma["record_id"] == rid, col].iloc[0])
 
-    # Gather 1D EQL site periods for Downtown and RATNA/BH2 (mean of corr N/E)
     dt_eq = df_sr[(df_sr["profile"] == "DTPalace_326m_RealisticRho") & (df_sr["input_mode"] == "corr")]
     ratna_eq = df_sr[(df_sr["profile"] == "RATNA_BH2_Basin_340m") & (df_sr["input_mode"] == "corr")]
     mh_eq = df_sr[(df_sr["profile"] == "MotherHood_49m_Shallow") & (df_sr["input_mode"] == "corr")]
 
-    # Building cases and site modes (shallow/local vs deep basin + EQ-softened)
     dt_f1 = get_oma("DT_floor14", "fdd_f1_hz")
     dt_T1 = 1.0 / dt_f1
     dt_f2 = get_oma("DT_floor14", "fdd_f2_hz")
@@ -663,33 +828,33 @@ def main() -> None:
     tc_f_ns = get_oma("TC_7p", "p_ns_f1_hz")
     tc_T_ns = 1.0 / tc_f_ns
 
-    ap_f_ns = get_hvsr("AP15_2p", "f_ns_hz")
-    ap_f_ew = get_hvsr("AP15_2p", "f_ew_hz")
-    ap_T = 1.0 / (0.5 * (ap_f_ns + ap_f_ew))
+    # Standardize Apeiron_2F on FDD f1 (4.1719 Hz), consistent with Downtown & TimeCollege
+    ap_f1 = get_oma("AP15_2p", "fdd_f1_hz")
+    ap_T1 = 1.0 / ap_f1
 
     ssi_cases = [
-        # Downtown 14F
-        ("Downtown_14F_Mode1", "Trans_NS_EW", dt_f1, dt_T1, "DT_Point4_FF_local", get_hvsr("DT_Point4_FF", "f_basin_hz"), 1.0 / get_hvsr("DT_Point4_FF", "f_basin_hz"), "Local_HVSR_shallow"),
-        ("Downtown_14F_Mode1", "Trans_NS_EW", dt_f1, dt_T1, "DT_basement2_HVSR", get_hvsr("DT_basement2", "f_basin_hz"), 1.0 / get_hvsr("DT_basement2", "f_basin_hz"), "Basement_HVSR"),
-        ("Downtown_14F_Mode1", "Trans_NS_EW", dt_f1, dt_T1, "DT_Basin_EQL_326m", float(dt_eq["f_site_eq_hz"].mean()), float(dt_eq["T_site_eq_s"].mean()), "1D_EQL_DTPalace_326m"),
-        ("Downtown_14F_Mode1", "Trans_NS_EW", dt_f1, dt_T1, "DT_Basin_Deep_f0", 0.275, 1.0 / 0.275, "Basin_deep_f0_basement"),
+        # Downtown 14F (verified DT_Basement & DT_basement2 HVSR f0; no hardcoded 0.275 Hz)
+        ("Downtown_14F_Mode1", "Trans_NS_EW_30deg", dt_f1, dt_T1, "DT_Point4_FF_local", get_hvsr("DT_Point4_FF", "f_basin_hz"), 1.0 / get_hvsr("DT_Point4_FF", "f_basin_hz"), "Local_HVSR_shallow"),
+        ("Downtown_14F_Mode1", "Trans_NS_EW_30deg", dt_f1, dt_T1, "DT_Basement_HVSR", get_hvsr("DT_Basement", "f_basin_hz"), 1.0 / get_hvsr("DT_Basement", "f_basin_hz"), "Basin_deep_f0_basement1"),
+        ("Downtown_14F_Mode1", "Trans_NS_EW_30deg", dt_f1, dt_T1, "DT_basement2_HVSR", get_hvsr("DT_basement2", "f_basin_hz"), 1.0 / get_hvsr("DT_basement2", "f_basin_hz"), "Basin_deep_f0_basement2"),
+        ("Downtown_14F_Mode1", "Trans_NS_EW_30deg", dt_f1, dt_T1, "DT_Basin_EQL_326m", float(dt_eq["f_fund_eq_hz"].mean()), float(dt_eq["T_fund_eq_s"].mean()), "1D_EQL_DTPalace_326m"),
         ("Downtown_14F_Mode2", "2nd_Mode", dt_f2, dt_T2, "DT_Point4_FF_local", get_hvsr("DT_Point4_FF", "f_basin_hz"), 1.0 / get_hvsr("DT_Point4_FF", "f_basin_hz"), "Local_HVSR_shallow"),
         # Time College 7F
         ("TimeCollege_7F_EW", "Trans_EW_90deg", tc_f_ew, tc_T_ew, "BH2_GRILLA07_local", get_hvsr("BH2_2015", "f_basin_hz"), 1.0 / get_hvsr("BH2_2015", "f_basin_hz"), "Local_HVSR_shallow"),
         ("TimeCollege_7F_EW", "Trans_EW_90deg", tc_f_ew, tc_T_ew, "TC_Basement_deep_f0", get_hvsr("TC_Basement", "f_basin_hz"), 1.0 / get_hvsr("TC_Basement", "f_basin_hz"), "Basin_deep_f0"),
-        ("TimeCollege_7F_EW", "Trans_EW_90deg", tc_f_ew, tc_T_ew, "RATNA_BH2_Basin_EQ", float(ratna_eq["f_site_eq_hz"].mean()), float(ratna_eq["T_site_eq_s"].mean()), "1D_EQL_Basin_softened"),
+        ("TimeCollege_7F_EW", "Trans_EW_90deg", tc_f_ew, tc_T_ew, "RATNA_BH2_Basin_EQ", float(ratna_eq["f_fund_eq_hz"].mean()), float(ratna_eq["T_fund_eq_s"].mean()), "1D_EQL_Basin_softened"),
         ("TimeCollege_7F_NS", "Trans_NS_0deg", tc_f_ns, tc_T_ns, "BH2_GRILLA07_local", get_hvsr("BH2_2015", "f_basin_hz"), 1.0 / get_hvsr("BH2_2015", "f_basin_hz"), "Local_HVSR_shallow"),
         ("TimeCollege_7F_NS", "Trans_NS_0deg", tc_f_ns, tc_T_ns, "TC_Basement_deep_f0", get_hvsr("TC_Basement", "f_basin_hz"), 1.0 / get_hvsr("TC_Basement", "f_basin_hz"), "Basin_deep_f0"),
-        # Apeiron House 2F
-        ("Apeiron_2F", "Trans_NS_EW", 0.5 * (ap_f_ns + ap_f_ew), ap_T, "AP15_Outside_deep", get_hvsr("AP15_Outside", "f_basin_hz"), 1.0 / get_hvsr("AP15_Outside", "f_basin_hz"), "Basin_deep_f0_2015"),
-        ("Apeiron_2F", "Trans_NS_EW", 0.5 * (ap_f_ns + ap_f_ew), ap_T, "AP18_c0AAS_deep", get_hvsr("AP18_c0aas", "f_basin_hz"), 1.0 / get_hvsr("AP18_c0aas", "f_basin_hz"), "Basin_deep_f0_2018"),
-        ("Apeiron_2F", "Trans_NS_EW", 0.5 * (ap_f_ns + ap_f_ew), ap_T, "AP15_Basement_local", get_hvsr("AP15_Basement", "f_basin_hz"), 1.0 / get_hvsr("AP15_Basement", "f_basin_hz"), "Local_shallow_mode"),
-        # MotherHood (no verified upper-floor building mode; ground/soil local peak vs EQL)
+        # Apeiron House 2F (standardized on FDD f1 = 4.1719 Hz)
+        ("Apeiron_2F", "Trans_NS_EW_FDD", ap_f1, ap_T1, "AP15_Outside_deep", get_hvsr("AP15_Outside", "f_basin_hz"), 1.0 / get_hvsr("AP15_Outside", "f_basin_hz"), "Basin_deep_f0_2015"),
+        ("Apeiron_2F", "Trans_NS_EW_FDD", ap_f1, ap_T1, "AP18_c0AAS_deep", get_hvsr("AP18_c0aas", "f_basin_hz"), 1.0 / get_hvsr("AP18_c0aas", "f_basin_hz"), "Basin_deep_f0_2018"),
+        ("Apeiron_2F", "Trans_NS_EW_FDD", ap_f1, ap_T1, "AP15_Basement_local", get_hvsr("AP15_Basement", "f_basin_hz"), 1.0 / get_hvsr("AP15_Basement", "f_basin_hz"), "Local_shallow_mode"),
+        # MotherHood (no verified upper-floor building mode)
         ("MotherHood_SiteOnly", "NULL_NoUpperFloor", np.nan, np.nan, "MH_4_HVSR_local", get_hvsr("MH_4", "f_struct_hz"), 1.0 / get_hvsr("MH_4", "f_struct_hz"), "Weak_local_soil_peak"),
-        ("MotherHood_SiteOnly", "NULL_NoUpperFloor", np.nan, np.nan, "MH_49m_1D_EQL", float(mh_eq["f_site_eq_hz"].mean()), float(mh_eq["T_site_eq_s"].mean()), "1D_EQL_GRILLA05_49m"),
-        # Baluwatar (purely free-field soil; no building mode)
-        ("Baluwatar_SiteOnly", "NULL_FreeFieldSoil", np.nan, np.nan, "BALU_c0AAS_deep", get_hvsr("BALU18_c0aas1", "f_basin_hz"), 1.0 / get_hvsr("BALU18_c0aas1", "f_basin_hz"), "Basin_deep_f0"),
-        ("Baluwatar_SiteOnly", "NULL_FreeFieldSoil", np.nan, np.nan, "BALU_c0844_shallow", get_hvsr("BALU18_c0844", "f_basin_hz"), 1.0 / get_hvsr("BALU18_c0844", "f_basin_hz"), "Local_shallow_mode"),
+        ("MotherHood_SiteOnly", "NULL_NoUpperFloor", np.nan, np.nan, "MH_49m_1D_EQL", float(mh_eq["f_fund_eq_hz"].mean()), float(mh_eq["T_fund_eq_s"].mean()), "1D_EQL_GRILLA05_49m"),
+        # Baluwatar (purely free-field deep basin f0 on both 1 Hz c0AAS and 4.5 Hz c0844)
+        ("Baluwatar_SiteOnly", "NULL_FreeFieldSoil", np.nan, np.nan, "BALU_c0AAS_deep", get_hvsr("BALU18_c0aas1", "f_basin_hz"), 1.0 / get_hvsr("BALU18_c0aas1", "f_basin_hz"), "Basin_deep_f0_c0AAS"),
+        ("Baluwatar_SiteOnly", "NULL_FreeFieldSoil", np.nan, np.nan, "BALU_c0844_deep", get_hvsr("BALU18_c0844", "f_basin_hz"), 1.0 / get_hvsr("BALU18_c0844", "f_basin_hz"), "Basin_deep_f0_c0844"),
     ]
 
     ssi_rows = []
@@ -729,6 +894,7 @@ def main() -> None:
         json.dump(
             {
                 "strong_motion_verification": verif_summary,
+                "observed_code_summary_corr": obs_code_summary,
                 "subsoil_raw_dtpalace": dt_sub,
                 "subsoil_raw_motherhood": mh_sub,
                 "subsoil_raw_bh2": bh2_sub,
@@ -737,6 +903,10 @@ def main() -> None:
             f,
             indent=2,
         )
+
+
+if __name__ == "__main__":
+    main()
 
 
 if __name__ == "__main__":

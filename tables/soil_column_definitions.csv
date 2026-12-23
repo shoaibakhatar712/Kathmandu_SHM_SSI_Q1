@@ -1,0 +1,28 @@
+profile,layer_idx,top_z_m,bot_z_m,h_m,vs_m_s,rho_kg_m3,pi,halfspace_vs_m_s,halfspace_rho_kg_m3,provenance
+RATNA_BH2_120m,1,0.0,23.8,23.8,147.5,1750.0,30,760.0,2300.0,logged (mod-curvaBH2.txt)
+RATNA_BH2_120m,2,23.8,111.0,87.2,337.2,1900.0,30,760.0,2300.0,logged (mod-curvaBH2.txt)
+RATNA_BH2_120m,3,111.0,120.0,9.0,501.0,2050.0,0,760.0,2300.0,logged (mod-curvaBH2.txt)
+RATNA_BH2_Basin_340m,1,0.0,23.8,23.8,147.5,1750.0,30,1500.0,2500.0,logged (mod-curvaBH2.txt)
+RATNA_BH2_Basin_340m,2,23.8,111.0,87.2,337.2,1900.0,30,1500.0,2500.0,logged (mod-curvaBH2.txt)
+RATNA_BH2_Basin_340m,3,111.0,240.0,129.0,501.0,2050.0,0,1500.0,2500.0,extended_synthetic (+120 m at 501 m/s)
+RATNA_BH2_Basin_340m,4,240.0,340.0,100.0,720.0,2150.0,0,1500.0,2500.0,extended_synthetic (basal gravel 720 m/s)
+RATNA_BH2_Basin_SandPI0,1,0.0,23.8,23.8,147.5,1750.0,0,1500.0,2500.0,logged_Vs_PI0_sensitivity
+RATNA_BH2_Basin_SandPI0,2,23.8,111.0,87.2,337.2,1900.0,0,1500.0,2500.0,logged_Vs_PI0_sensitivity
+RATNA_BH2_Basin_SandPI0,3,111.0,240.0,129.0,501.0,2050.0,0,1500.0,2500.0,extended_synthetic_PI0
+RATNA_BH2_Basin_SandPI0,4,240.0,340.0,100.0,720.0,2150.0,0,1500.0,2500.0,extended_synthetic_PI0
+DTPalace_326m_RealisticRho,1,0.0,156.0,156.0,280.0,1800.0,30,950.0,2200.0,SubsoilModel.dat (GRILLA92 HVSR-constrained)
+DTPalace_326m_RealisticRho,2,156.0,326.0,170.0,500.0,2000.0,0,950.0,2200.0,SubsoilModel.dat (rho2 corrected 0.4->2.0 g/cm3)
+DTPalace_1116m_RealisticRho,1,0.0,156.0,156.0,280.0,1800.0,30,1500.0,2500.0,SubsoilModel.dat (GRILLA92)
+DTPalace_1116m_RealisticRho,2,156.0,326.0,170.0,500.0,2000.0,0,1500.0,2500.0,SubsoilModel.dat (rho2 corrected 0.4->2.0 g/cm3)
+DTPalace_1116m_RealisticRho,3,326.0,1116.0,790.0,950.0,2100.0,0,1500.0,2500.0,SubsoilModel.dat (GRILLA92 unverified HVSR deep layer)
+DTPalace_1116m_RawAnomalyRho04,1,0.0,156.0,156.0,280.0,1800.0,30,1500.0,2500.0,SubsoilModel.dat (GRILLA92 raw)
+DTPalace_1116m_RawAnomalyRho04,2,156.0,326.0,170.0,500.0,400.0,0,1500.0,2500.0,SubsoilModel.dat (RAW ANOMALY rho2=0.4 g/cm3)
+DTPalace_1116m_RawAnomalyRho04,3,326.0,1116.0,790.0,950.0,2000.0,0,1500.0,2500.0,SubsoilModel.dat (GRILLA92 raw)
+MotherHood_49m_Shallow,1,0.0,8.0,8.0,140.0,1800.0,30,400.0,2100.0,SubsoilModel.dat (GRILLA05)
+MotherHood_49m_Shallow,2,8.0,49.0,41.0,240.0,1900.0,30,400.0,2100.0,SubsoilModel.dat (GRILLA05)
+MotherHood_250m_Basin,1,0.0,8.0,8.0,140.0,1800.0,30,1200.0,2400.0,SubsoilModel.dat (GRILLA05)
+MotherHood_250m_Basin,2,8.0,49.0,41.0,240.0,1900.0,30,1200.0,2400.0,SubsoilModel.dat (GRILLA05)
+MotherHood_250m_Basin,3,49.0,150.0,101.0,400.0,2100.0,0,1200.0,2400.0,extended_synthetic (deep sand/stiff clay 400 m/s)
+MotherHood_250m_Basin,4,150.0,250.0,100.0,600.0,2150.0,0,1200.0,2400.0,extended_synthetic (deep basal gravel 600 m/s)
+BH2_GRILLA07_82m,1,0.0,2.5,2.5,155.0,1600.0,30,465.0,2200.0,SubsoilModel.dat (GRILLA07)
+BH2_GRILLA07_82m,2,2.5,82.0,79.5,230.0,1900.0,30,465.0,2200.0,SubsoilModel.dat (GRILLA07)

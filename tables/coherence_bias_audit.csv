@@ -1,0 +1,15 @@
+pair,ref_id,target_id,status,overlap_s,nperseg,seg_len_s,K_segments,K_eff,gamma2_95_keff,gamma2_95_knom,f_ns_eval_hz,coh_ns,exceeds_95_ns,f_ew_eval_hz,coh_ew,exceeds_95_ew,note
+BH2_2015<->TC_1p,BH2_2015,TC_1p,NON_SIMULTANEOUS,0.0,8192,64.0,0,0.0,,,,,False,,,False,Zero overlap (gap 2197 s).
+BH2_2015<->TC_1p,BH2_2015,TC_1p,NON_SIMULTANEOUS,0.0,2048,16.0,0,0.0,,,,,False,,,False,Zero overlap (gap 2197 s).
+BH2_2015<->TC_3p,BH2_2015,TC_3p,NON_SIMULTANEOUS,0.0,8192,64.0,0,0.0,,,,,False,,,False,Zero overlap (gap 868 s).
+BH2_2015<->TC_3p,BH2_2015,TC_3p,NON_SIMULTANEOUS,0.0,2048,16.0,0,0.0,,,,,False,,,False,Zero overlap (gap 868 s).
+BH2_2015<->TC_5p,BH2_2015,TC_5p,SIMULTANEOUS,179.0,8192,64.0,4,3.84,0.6518,0.6316,1.9375,0.6465,False,1.4531,0.5498,False,Small-K Welch upward bias (K=4; collapses at nperseg=2048)
+BH2_2015<->TC_5p,BH2_2015,TC_5p,SIMULTANEOUS,179.0,2048,16.0,21,19.94,0.1463,0.1391,1.9375,0.1488,True,1.4375,0.0009,False,Marginal near 95% bound
+BH2_2015<->TC_7p,BH2_2015,TC_7p,SIMULTANEOUS,960.0,8192,64.0,29,27.52,0.1068,0.1015,1.875,0.0735,False,1.4531,0.0275,False,Null coherence below 95% bound
+BH2_2015<->TC_7p,BH2_2015,TC_7p,SIMULTANEOUS,960.0,2048,16.0,119,112.79,0.0264,0.0251,1.875,0.002,False,1.4375,0.0091,False,Null coherence below 95% bound
+DT_Point4_FF<->DT_floor4,DT_Point4_FF,DT_floor4,SIMULTANEOUS,1080.0,8192,64.0,32,30.37,0.097,0.0921,0.9844,0.0046,False,1.0312,0.0109,False,Null coherence below 95% bound
+DT_Point4_FF<->DT_floor4,DT_Point4_FF,DT_floor4,SIMULTANEOUS,1080.0,2048,16.0,134,127.0,0.0235,0.0223,1.0,0.0137,False,1.0625,0.0056,False,Null coherence below 95% bound
+DT_basement2<->DT_floor8,DT_basement2,DT_floor8,SIMULTANEOUS,690.0,8192,64.0,20,19.0,0.1533,0.1459,0.9688,0.0099,False,1.0938,0.0005,False,Null coherence below 95% bound
+DT_basement2<->DT_floor8,DT_basement2,DT_floor8,SIMULTANEOUS,690.0,2048,16.0,85,80.58,0.0369,0.035,1.0,0.0162,False,1.0625,0.0107,False,Null coherence below 95% bound
+DT_basement2<->DT_floor14,DT_basement2,DT_floor14,SIMULTANEOUS,616.0,8192,64.0,18,17.1,0.1698,0.1616,0.9844,0.0494,False,1.0312,0.0909,False,Null coherence below 95% bound
+DT_basement2<->DT_floor14,DT_basement2,DT_floor14,SIMULTANEOUS,616.0,2048,16.0,76,72.05,0.0413,0.0392,1.0,0.0276,False,1.0625,0.0107,False,Null coherence below 95% bound
