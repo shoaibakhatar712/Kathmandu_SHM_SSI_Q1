@@ -112,3 +112,23 @@
 | 201505161134 | Mw 5.5 | Dolakha | 8 | 4.63 | 35.01 | Weak (< 10) |
 
 *Source:* Aftershock records from Shigefuji et al. (2022), *Scientific Data* 9:513 (`doi:10.1038/s41597-022-01634-6`, Figshare `doi:10.6084/m9.figshare.19809052.v2`). Full 108-row waveform metrics, 77-row SSR/shape distributions, and nonlinearity tables are archived in `tables/multievent_19eq_records.csv`, `tables/multievent_19eq_ssr_stats.csv`, and `tables/multievent_nonlinearity_summary.csv`.
+
+---
+
+## Table S6: $V_s \pm 20\%$ 1D EQL Sensitivity ($M_w$ 7.8 KTP N/E) and True Multi-Damping PSA
+
+| Profile | $V_s$ Scale | $V_{s,30}$ [m/s] | $T_{\mathrm{fund},0}$ [s] | $T_{\mathrm{fund,eq}}$ N / E [s] | Elongation N / E | $\gamma_{\max}$ N / E [%] | $\mathrm{PSA}(3.0\ \mathrm{s})$ N / E [cm/s²] | $\mathrm{PSA}(4.0\ \mathrm{s})$ N / E [cm/s²] |
+|---|---|---|---|---|---|---|---|---|
+| RATNA_BH2_120m | 0.80 | 133.5 | 1.707 | 2.926 / 2.874 | 1.714 / 1.684 | 0.734 / 0.675 | 207.14 / 156.99 | 174.74 / 155.71 |
+| RATNA_BH2_120m | 1.00 | 166.9 | 1.343 | 2.048 / 2.128 | 1.525 / 1.584 | 0.321 / 0.491 | 170.82 / 116.91 | 123.92 / 107.39 |
+| RATNA_BH2_120m | 1.20 | 200.3 | 1.092 | 1.503 / 1.622 | 1.376 / 1.485 | 0.156 / 0.365 | 138.53 / 105.76 | 101.72 / 94.99 |
+| RATNA_BH2_Basin_340m | 0.80 | 133.5 | 2.926 | 6.554 / 6.068 | 2.240 / 2.074 | 0.454 / 0.565 | 154.91 / 118.99 | 142.58 / 145.97 |
+| RATNA_BH2_Basin_340m | 1.00 | 166.9 | 2.308 | 4.819 / 4.428 | 2.088 / 1.919 | 0.293 / 0.466 | 164.42 / 143.05 | 192.58 / 200.54 |
+| RATNA_BH2_Basin_340m | 1.20 | 200.3 | 1.883 | 3.562 / 3.413 | 1.891 / 1.813 | 0.177 / 0.341 | 183.06 / 151.14 | 200.63 / 178.05 |
+| DTPalace_326m | 0.80 | 224.0 | 3.641 | 8.192 / 7.447 | 2.250 / 2.045 | 0.506 / 0.362 | 117.96 / 90.07 | 118.90 / 114.44 |
+| DTPalace_326m | 1.00 | 280.0 | 2.874 | 6.068 / 5.461 | 2.111 / 1.900 | 0.301 / 0.223 | 140.04 / 113.24 | 144.86 / 142.73 |
+| DTPalace_326m | 1.20 | 336.0 | 2.341 | 4.681 / 4.201 | 2.000 / 1.795 | 0.195 / 0.154 | 152.77 / 128.09 | 167.40 / 164.68 |
+
+**True Recomputed Multi-Damping PSA ($M_w$ 7.8 Gorkha, Nigam–Jennings geometric mean; full CSV: `tables/true_multidamping_psa_ratios.csv`):**
+- **THM ($T = 4.0$ s):** $\zeta = 2\%$: 797.49 cm/s² (4.860x NBC-D 5%, 6.884x EC8-D 5%); $\zeta = 5\%$: 541.62 cm/s² (3.300x, 4.676x); $\zeta = 10\%$: 348.48 cm/s² (2.123x, 3.008x).
+- **TVU ($T = 3.0$ s):** $\zeta = 2\%$: 614.56 cm/s² (2.014x NBC-D 5%, 2.984x EC8-D 5%); $\zeta = 5\%$: 495.71 cm/s² (1.625x, 2.407x); $\zeta = 10\%$: 374.55 cm/s² (1.228x, 1.819x).

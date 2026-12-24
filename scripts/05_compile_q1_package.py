@@ -74,6 +74,11 @@ FIG_SPECS: dict[str, tuple[Path, str, str]] = {
         "Figure 6.",
         "Multi-event validation across 19 Gorkha-sequence earthquakes (1 mainshock + 18 aftershocks, Shigefuji et al. [31]; 108 uniformly Mitutoyo-deconvolved 3C records). *(a)* Basin-to-rock `SSR(T) = PSA/PSA_KTP` median and 16–84% band at TVU, PTN, and THM (dashed = $M_w$ 7.8 Gorkha). *(b)* Normalized spectral shape $S(T) = \\mathrm{PSA}(T)/\\mathrm{PSA}(1.0\\ \\mathrm{s})$ medians and 16–84% bands versus NBC 105:2020 and EC8 Type 1 Soil D. *(c)* Empirical soil nonlinearity `SSR_strong / SSR_weak` for $M_w$ 7.3 Dolakha and $M_w$ 7.8 Gorkha relative to weak aftershocks (`KTP PGA_GM < 10 cm/s²`, $n = 11$). *(d)* Significant duration $D_{5\\text{–}95}$ stretching across all seven basin stations relative to rock reference KTP (5.9x outlier = local `201504250653` $m_b$ 5.0 burst).",
     ),
+    "Fig7": (
+        FIG_DIR / "Fig7_19Event_EQL_Validation_and_Vs_Sensitivity.png",
+        "Figure 7.",
+        "Field-vs-1D-EQL validation and $V_s \\pm 20\\%$ sensitivity (`scripts/07_eql_vs_19eq_validation.py`). *(a)* Mean 1D EQL `PSA(3.0 s)` under $V_s \\times \\{0.80, 1.00, 1.20\\}$ across three profiles versus observed TVU `495.7 cm/s²` (all remain 2.4–5.5x low). *(b)* Period elongation $T_{\\mathrm{eq}}/T_0$ predicted by 1D EQL (`RATNA_BH2_Basin_340m`, all 19 KTP events) versus observed peak-period shifts at $M_w$ 7.3 and $M_w$ 7.8. *(c)* Observed versus 1D-EQL predicted `SSR_Mw7.8 / SSR_weak` showing over-damping at short periods (`0.073x` vs. `0.167–0.379x` at 0.2 s). *(d)* 19-event model-discrepancy factor $B(T) = \\mathrm{PSA}_{\\mathrm{obs}}/\\mathrm{PSA}_{\\mathrm{1D\\,EQL}}$ median and 16–84% band at TVU, PTN, and THM.",
+    ),
 }
 
 GREEK_AND_SYMBOLS = {
