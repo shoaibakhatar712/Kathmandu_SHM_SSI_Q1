@@ -2277,7 +2277,7 @@
       "norm_label": "subsoil profiles & safer/geo-591 stratigraphy (ratna/bh2, dtpalace, motherhood)"
     },
     {
-      "label": "OpenAmp v1.0 (Zhu et al. 2025, 1,742 K-NET/KiK-net sites, CC BY 4.0)",
+      "label": "OpenAmp (Zhu et al. 2026, Figshare v1 MD5 7e5dd0a8, 1,742 K-NET/KiK-net sites, CC BY 4.0)",
       "file_type": "concept",
       "source_file": "data/external/openamp/OpenAmp_v1.0_MachineReadable.csv",
       "id": "data_openamp2025",
@@ -2295,7 +2295,7 @@
       "norm_label": "fig8: openamp 1,742-site hvsr law & blind kathmandu transfer"
     },
     {
-      "label": "Finding: OpenAmp M1 law raises R2(log10 A) 0.297->0.532 (M3: 0.569) & cuts blind Kathmandu RMSE 35.2-52.6% (weak; paired+refit 44.0% [38.6-47.8%]) / 35.7-54.7% (all 19)",
+      "label": "Finding: Canonical 47-region LOPO M1 R2=0.523 (M3=0.561, M4=0.562) vs c-HVSR-style K=6 R2=0.555; blind KTM weak RMSE M1 35.2-52.6% (44.0% [38.6-47.8%]) vs K=6 50.9% [45.1-53.6%]; conformal 95% PI \u00b10.497 dex (95.0% cov)",
       "file_type": "concept",
       "source_file": "05_Final_Paper/Revised_Manuscript_Final.md",
       "id": "find_openamp",

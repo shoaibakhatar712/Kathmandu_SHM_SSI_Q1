@@ -1,4 +1,4 @@
-> **Synced Snapshot (`2026-12-24`, post-review):** Reflects full pipeline `01–04 → 06–09 → 05 LAST`, **12 tables**, **9 figures (`Fig1–Fig9`)**, **Tables S1–S8**, **27 CSVs**, **37 references**, primary-windowed multi-event analysis (10/108 traces trimmed), `pyStrata` VD91 curves, 5% Tukey taper, `M1/M2/M3` (`R² = 0.532 / 0.554 / 0.569`), paired event-block + site-cluster bootstrap (`44.0% [38.6–47.8%]`), conformal 95% PI (`±0.492 dex`, **95.0%** blind Kathmandu coverage), and `Bijukchhen et al. (2017)` station 1D verification (`Fig9`, `Table 12`).
+> **Synced Snapshot (`2026-12-24`, post-review):** Reflects full pipeline `01–04 → 06–09 → 05 LAST`, **12 tables**, **9 figures (`Fig1–Fig9`)**, **Tables S1–S8**, **27 CSVs**, **37 references**, primary-windowed multi-event analysis (10/108 traces trimmed), `pyStrata` VD91 curves, 5% Tukey taper, canonical **47-region LOPO CV** (fixing 67 raw-label leakage), `c-HVSR`-style `K=6` benchmark (`R² = 0.555`, KTM `50.9% [45.1–53.6%]`), `M1–M4` (`R² = 0.523 / 0.539 / 0.561 / 0.562`), paired event-block + site-cluster bootstrap (`M1: 44.0% [38.6–47.8%]`), conformal 95% PI (`±0.497 dex`, **95.0%** blind Kathmandu coverage), and `Bijukchhen et al. (2017)` station 1D verification (`Fig9`, `Table 12`).
 
 # Graph Report - Kathmandu_SHM_SSI_Q1  (2026-12-24)
 
@@ -75,7 +75,7 @@ Nodes (23): audit_report2015(), bcd_to_int(), compute_overlaps(), decode_datacub
 
 ### Community 6 - "OpenAmp Cross-Basin Law"
 Cohesion: 0.20
-Nodes (15): OpenAmp v1.0 (Zhu et al. 2025, 1,742 K-NET/KiK-net sites, CC BY 4.0), Fig8: OpenAmp 1,742-Site HVSR Law & Blind Kathmandu Transfer, Finding: OpenAmp M1 law raises R2(log10 A) 0.297->0.532 (M3: 0.569) & cuts blind Kathmandu RMSE 35.2-52.6% (weak; paired+refit 44.0% [38.6-47.8%]) / 35.7-54.7% (all 19), compute_fas_33(), design_matrix(), fit_ols(), ko_eval_at_freqs(), main() (+7 more)
+Nodes (15): OpenAmp (Zhu et al. 2026, Figshare v1 MD5 7e5dd0a8, 1,742 K-NET/KiK-net sites, CC BY 4.0), Fig8: OpenAmp 1,742-Site HVSR Law & Blind Kathmandu Transfer, Finding: Canonical 47-region LOPO M1 R2=0.523 (M3=0.561, M4=0.562) vs c-HVSR-style K=6 R2=0.555; blind KTM weak RMSE M1 35.2-52.6% (44.0% [38.6-47.8%]) vs K=6 50.9% [45.1-53.6%]; conformal 95% PI ±0.497 dex (95.0% cov), compute_fas_33(), design_matrix(), fit_ols(), ko_eval_at_freqs(), main() (+7 more)
 
 ## Knowledge Gaps
 - **5 isolated node(s):** `OpenAmp v1.0 (Zhu et al. 2025, 1,742 K-NET/KiK-net sites, CC BY 4.0)`, `Subsoil profiles & SAFER/GEO-591 stratigraphy (RATNA/BH2, DTPalace, MotherHood)`, `site_hvsr_peaks.csv (valley-wide f0 peaks)`, `Cover_Letter_to_Editor_SDEE.{md,docx,pdf}`, `01_Deep_Research..04_Peer_Review & 06_Process_Record`

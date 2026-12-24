@@ -1,5 +1,7 @@
 {
-  "source": "OpenAmp v1.0 (Figshare 29649008 v1, modified 2026-02-04, CC BY 4.0; includes kappa_0_ave, hv_std, I_1D3D, cs)",
+  "source": "OpenAmp DOI 10.25398/rd.northumbria.29649008 (Figshare API verified 2026-12-24: version=1, updated 2026-02-04, OpenAmp_v1.0_MachineReadable.csv MD5=7e5dd0a898a0ea712d714e936242a87c, 4,319,202 bytes; byte-identical to local file; already includes kappa_0_ave, hv_std, I_1D3D, cs, slope_Horn_30, Bouguer_anomaly)",
+  "cv_grouping_note": "Primary CV groups by 47 canonical regions (46 of Japan's 47 prefectures + offshore Izu-Oshima; Okinawa lacks GIT amp_f). Legacy raw 67 `prefecture` column labels (splitting Hokkaido subprefectures, Tokyo islands, Shizuoka space typo, and offshore azimuths) also reported.",
+  "chvsr_benchmark_note": "cHVSR_style_kmeans_K6_openamp is a nonparametric K=6 log10(f0)-clustered median lookup (198 params) re-implementing the Zhu, Pilz & Cotton (2020) clustering framework on OpenAmp. Original 90-KiK-net Excel lookup on chuanbinzhu.com was inaccessible (expired TLS cert); Mendeley 10.17632/vkp7m3p2wb.1 hosts 181 PNG plots only.",
   "windowing": "primary event window (STA/LTA + secondary-aftershock cut, max 100 s) + linear detrend + tukey(alpha=0.05)",
   "freqs_hz": [
     0.16,
@@ -82,12 +84,58 @@
     -0.036435,
     0.194255
   ],
+  "M4_formula": "M3 + b10*log10(max(slope_Horn_30,0.1)) + b11*Bouguer_anomaly",
+  "M4_coefficients": [
+    -0.114265,
+    -0.058593,
+    -0.064272,
+    -0.059076,
+    -0.349307,
+    0.325376,
+    -0.059921,
+    -0.171351,
+    -0.048639,
+    0.24329,
+    -0.195688,
+    0.00034
+  ],
+  "chvsr_k6_centers_f0_hz": [
+    0.3937,
+    1.0127,
+    2.0802,
+    4.0974,
+    7.4427,
+    12.5242
+  ],
   "lopo_spatial_cv": {
-    "M1": {
+    "M1_canon47": {
       "model": "M1_universal_f_f0",
+      "cv_grouping": "pref_can",
+      "n_params": 5,
       "n_pairs": 47520,
       "n_sites": 1440,
-      "n_prefectures": 67,
+      "n_regions": 47,
+      "n_raw_labels": 67,
+      "rmse_log10_raw_hvsr": 0.3057,
+      "rmse_log10_lopo_cv": 0.2518,
+      "rmse_reduction_pct": 17.62,
+      "r2_log_c_lopo_cv": 0.2751,
+      "r2_log_A_raw_hvsr": 0.2966,
+      "r2_log_A_lopo_cv": 0.5226,
+      "deep_rmse_raw": 0.4227,
+      "deep_rmse_lopo_cv": 0.2731,
+      "deep_rmse_reduction_pct": 35.39,
+      "bias_log10_raw_deep": -0.2699,
+      "bias_log10_cv_deep": -0.0415
+    },
+    "M1_legacy_raw67": {
+      "model": "M1_universal_f_f0_legacy_raw_labels",
+      "cv_grouping": "pref_raw",
+      "n_params": 5,
+      "n_pairs": 47520,
+      "n_sites": 1440,
+      "n_regions": 67,
+      "n_raw_labels": 67,
       "rmse_log10_raw_hvsr": 0.3057,
       "rmse_log10_lopo_cv": 0.2493,
       "rmse_reduction_pct": 18.45,
@@ -100,39 +148,85 @@
       "bias_log10_raw_deep": -0.2699,
       "bias_log10_cv_deep": -0.0435
     },
-    "M2": {
+    "cHVSR_style_K6": {
+      "model": "cHVSR_style_kmeans_K6_openamp",
+      "cv_grouping": "pref_can",
+      "n_params": 198,
+      "n_pairs": 47520,
+      "n_sites": 1440,
+      "n_regions": 47,
+      "n_raw_labels": 67,
+      "rmse_log10_raw_hvsr": 0.3057,
+      "rmse_log10_lopo_cv": 0.2431,
+      "rmse_reduction_pct": 20.48,
+      "r2_log_c_lopo_cv": 0.3245,
+      "r2_log_A_raw_hvsr": 0.2966,
+      "r2_log_A_lopo_cv": 0.5552,
+      "deep_rmse_raw": 0.4227,
+      "deep_rmse_lopo_cv": 0.2479,
+      "deep_rmse_reduction_pct": 41.36,
+      "bias_log10_raw_deep": -0.2699,
+      "bias_log10_cv_deep": -0.0132
+    },
+    "M2_canon46": {
       "model": "M2_basin_I1D3D_cs",
+      "cv_grouping": "pref_can",
+      "n_params": 8,
       "n_pairs": 44748,
       "n_sites": 1356,
-      "n_prefectures": 63,
+      "n_regions": 46,
+      "n_raw_labels": 63,
       "rmse_log10_raw_hvsr": 0.3033,
-      "rmse_log10_lopo_cv": 0.2404,
-      "rmse_reduction_pct": 20.74,
-      "r2_log_c_lopo_cv": 0.3329,
+      "rmse_log10_lopo_cv": 0.2442,
+      "rmse_reduction_pct": 19.49,
+      "r2_log_c_lopo_cv": 0.3116,
       "r2_log_A_raw_hvsr": 0.2895,
-      "r2_log_A_lopo_cv": 0.5537,
+      "r2_log_A_lopo_cv": 0.5394,
       "deep_rmse_raw": 0.4244,
-      "deep_rmse_lopo_cv": 0.2717,
-      "deep_rmse_reduction_pct": 35.97,
+      "deep_rmse_lopo_cv": 0.2754,
+      "deep_rmse_reduction_pct": 35.1,
       "bias_log10_raw_deep": -0.2607,
-      "bias_log10_cv_deep": -0.0476
+      "bias_log10_cv_deep": -0.039
     },
-    "M3": {
+    "M3_canon46": {
       "model": "M3_physics_kappa_hvstd",
+      "cv_grouping": "pref_can",
+      "n_params": 10,
       "n_pairs": 39171,
       "n_sites": 1187,
-      "n_prefectures": 61,
+      "n_regions": 46,
+      "n_raw_labels": 61,
       "rmse_log10_raw_hvsr": 0.2933,
-      "rmse_log10_lopo_cv": 0.2304,
-      "rmse_reduction_pct": 21.47,
-      "r2_log_c_lopo_cv": 0.3304,
+      "rmse_log10_lopo_cv": 0.2327,
+      "rmse_reduction_pct": 20.68,
+      "r2_log_c_lopo_cv": 0.3169,
       "r2_log_A_raw_hvsr": 0.3017,
-      "r2_log_A_lopo_cv": 0.5694,
+      "r2_log_A_lopo_cv": 0.5607,
       "deep_rmse_raw": 0.4161,
-      "deep_rmse_lopo_cv": 0.2554,
-      "deep_rmse_reduction_pct": 38.62,
+      "deep_rmse_lopo_cv": 0.2582,
+      "deep_rmse_reduction_pct": 37.95,
       "bias_log10_raw_deep": -0.2752,
-      "bias_log10_cv_deep": -0.0467
+      "bias_log10_cv_deep": -0.0409
+    },
+    "M4_canon46": {
+      "model": "M4_plus_topo_bouguer",
+      "cv_grouping": "pref_can",
+      "n_params": 12,
+      "n_pairs": 39171,
+      "n_sites": 1187,
+      "n_regions": 46,
+      "n_raw_labels": 61,
+      "rmse_log10_raw_hvsr": 0.2933,
+      "rmse_log10_lopo_cv": 0.2324,
+      "rmse_reduction_pct": 20.76,
+      "r2_log_c_lopo_cv": 0.3183,
+      "r2_log_A_raw_hvsr": 0.3017,
+      "r2_log_A_lopo_cv": 0.5616,
+      "deep_rmse_raw": 0.4161,
+      "deep_rmse_lopo_cv": 0.258,
+      "deep_rmse_reduction_pct": 38.0,
+      "bias_log10_raw_deep": -0.2752,
+      "bias_log10_cv_deep": -0.0382
     }
   },
   "baseline_and_uncertainty_summary": {
@@ -146,6 +240,15 @@
       20.7,
       24.7
     ],
+    "mean_red_chvsr_k6_pct": 52.8,
+    "chvsr_k6_ci95_paired7": [
+      45.1,
+      53.6
+    ],
+    "chvsr_k6_ci95_paired3_n11": [
+      48.8,
+      52.6
+    ],
     "mean_red_M1_law_pct": 45.5,
     "M1_law_ci95_paired7_coef_prop": [
       38.6,
@@ -155,8 +258,8 @@
       43.7,
       49.0
     ],
-    "conformal_95_all_hw_log10": 0.4919,
-    "conformal_95_deep_hw_log10": 0.5301,
+    "conformal_95_all_hw_log10": 0.497,
+    "conformal_95_deep_hw_log10": 0.5329,
     "conformal_ktm_mean_cov_all_pct": 95.1,
     "conformal_ktm_mean_cov_deep_pct": 97.3
   }

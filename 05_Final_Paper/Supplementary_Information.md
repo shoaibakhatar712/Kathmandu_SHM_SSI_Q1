@@ -135,15 +135,20 @@
 
 ---
 
-## Table S7: OpenAmp v1.0 (1,742 Sites) Closed-Form Law Coefficients, Spatial CV & Uncertainty (`openamp_law_coefficients_and_cv.csv`)
+## Table S7: OpenAmp (1,742 Sites) Closed-Form Law, `c-HVSR`-Style `K=6` Benchmark & Canonical-Region LOPO CV (`openamp_law_coefficients_and_cv.csv`)
 
-| Model | Predictors | Pairs / Sites / Prefectures | $R^2(\log_{10} A)$ Raw → LOPO CV | RMSE Raw → CV | Deep Basin ($f_0 \le 0.5$ Hz) RMSE Raw → CV | Deep Bias Raw → CV |
+| Model (Params) | Predictors / Grouping | Pairs / Sites / Canonical Regions (Raw Labels) | $R^2(\log_{10} A)$ Raw → LOPO CV | RMSE Raw → CV | Deep Basin ($f_0 \le 0.5$ Hz) RMSE Raw → CV | Deep Bias Raw → CV |
 |---|---|---|---|---|---|---|
-| `M1` | $[1, x, x^2, x^3, \log_{10} f_0]$ | 47,520 / 1,440 / 67 | 0.2966 → **0.5322** | 0.3057 → **0.2493** (−18.5%) | 0.4227 → **0.2715** (−35.8%) | −0.2699 → **−0.0435** |
-| `M2` | `M1` + $[I_{\mathrm{1D3D}}, \log_{10} c_s, x \cdot I_{\mathrm{1D3D}}]$ | 44,748 / 1,356 / 63 | 0.2895 → **0.5537** | 0.3033 → **0.2404** (−20.7%) | 0.4244 → **0.2717** (−36.0%) | −0.2607 → **−0.0476** |
-| `M3` | `M2` + $[hv_{\mathrm{std}}, \kappa_{0,\mathrm{ave}}]$ | 39,171 / 1,187 / 61 | 0.3017 → **0.5694** | 0.2933 → **0.2304** (−21.5%) | 0.4161 → **0.2554** (−38.6%) | −0.2752 → **−0.0467** |
+| `M1` (5) | $[1, x, x^2, x^3, \log_{10} f_0]$, **canonical** | 47,520 / 1,440 / **47** (67) | 0.2966 → **0.5226** | 0.3057 → **0.2518** (−17.6%) | 0.4227 → **0.2731** (−35.4%) | −0.2699 → **−0.0415** |
+| `M1` legacy (5) | Same, raw `prefecture` strings | 47,520 / 1,440 / 67 (67) | 0.2966 → 0.5322 | 0.3057 → 0.2493 (−18.5%) | 0.4227 → 0.2715 (−35.8%) | −0.2699 → −0.0435 |
+| `c-HVSR` `K=6` (198) | 1D *k*-means $\log_{10} f_0$ cluster medians, **canonical** | 47,520 / 1,440 / **47** (67) | 0.2966 → **0.5552** | 0.3057 → **0.2431** (−20.5%) | 0.4227 → **0.2479** (−41.4%) | −0.2699 → **−0.0132** |
+| `M2` (8) | `M1` + $[I_{\mathrm{1D3D}}, \log_{10} c_s, x \cdot I_{\mathrm{1D3D}}]$, **canonical** | 44,748 / 1,356 / **46** (63) | 0.2895 → **0.5394** | 0.3033 → **0.2442** (−19.5%) | 0.4244 → **0.2754** (−35.1%) | −0.2607 → **−0.0390** |
+| `M3` (10) | `M2` + $[hv_{\mathrm{std}}, \kappa_{0,\mathrm{ave}}]$, **canonical** | 39,171 / 1,187 / **46** (61) | 0.3017 → **0.5607** | 0.2933 → **0.2327** (−20.7%) | 0.4161 → **0.2582** (−38.0%) | −0.2752 → **−0.0409** |
+| `M4` (12) | `M3` + $[\log_{10}(\mathrm{slope}_{30}), \mathrm{Bouguer}]$, **canonical** | 39,171 / 1,187 / **46** (61) | 0.3017 → **0.5616** | 0.2933 → **0.2324** (−20.8%) | 0.4161 → **0.2580** (−38.0%) | −0.2752 → **−0.0382** |
 
-*Lookup, Paired Bootstrap & Conformal 95% PIs:* Full 198-row `c(f) = A_GIT/HVSR` table (`tables/openamp_global_cf_table.csv`), site-cluster bootstrap coefficient CIs (`data/processed/openamp_law_summary.json`), primary-window blind Kathmandu transfer (`tables/openamp_kathmandu_blind_transfer.csv`), baselines (`tables/openamp_baseline_comparison.csv`), paired event-block + site-cluster refit 95% CIs (`tables/openamp_uncertainty_summary.csv`: 7 shared sites `M1` **44.0% [38.6–47.8%]** vs. constant **[11.2–12.5%]** and freq-mean **[20.7–24.7%]**; 3 core sites `n=11` **46.4% [43.7–49.0%]**), and conformal 95% PI coverage (`tables/openamp_conformal_pi_coverage.csv`: `±0.4919 dex` all-site mean **95.0%**; `±0.5301 dex` deep-basin mean **97.3%**). Multi-event windowing sensitivity: `tables/event_window_d595_sensitivity.csv` (10/108 traces trimmed).
+*Canonical Grouping Note:* Raw OpenAmp `prefecture` strings (`67` in `M1`) split `HOKKAIDO` into 15 subprefectures + typo `HOKKAIDOH OSHIMA`, `TOKYOTO` into islands (`HACHIJOH`, `OHSIMA`), `SHIZUOKA KEN` vs. `SHIZUOKAKEN`, and offshore Izu–Oshima into 3 azimuths. Collapsing these yields **47 canonical regions** in `M1` (**46 of Japan's 47 prefectures**—Okinawa lacks GIT $A(f)$—plus `OFFSHORE_IZU_OSHIMA`) and **46 prefectures** in `M2–M4`.
+
+*Lookup, Paired Bootstrap & Conformal 95% PIs:* Figshare `29649008` API (`version = 1`, updated `2026-02-04`) serves byte-identical `OpenAmp_v1.0_MachineReadable.csv` (`4,319,202` bytes, MD5 `7e5dd0a898a0ea712d714e936242a87c`). `cHVSR_style_kmeans_K6_openamp` re-implements Zhu et al. (2020) [36] clustering on OpenAmp (`f0` centers `[0.394, 1.013, 2.080, 4.097, 7.443, 12.524]` Hz); original 90-KiK-net Excel lookup on `chuanbinzhu.com` was inaccessible (expired TLS cert) and Mendeley `10.17632/vkp7m3p2wb.1` contains 181 PNG plots only. Paired event-block + site-cluster refit 95% CIs (`tables/openamp_uncertainty_summary.csv`): 7 shared sites `M1` **44.0% [38.6–47.8%]**, `K=6` **50.9% [45.1–53.6%]**, constant **[11.2–12.5%]**, freq-mean **[20.7–24.7%]**; 3 core sites (`n=11`) `M1` **46.4% [43.7–49.0%]**, `K=6` **51.0% [48.8–52.6%]**. Conformal 95% PIs (`tables/openamp_conformal_pi_coverage.csv`): `±0.4970 dex` all-site mean **95.0%** blind Kathmandu coverage; `±0.5329 dex` deep-basin mean **97.3%**. Multi-event windowing sensitivity: `tables/event_window_d595_sensitivity.csv` (10/108 traces trimmed).
 
 ---
 
