@@ -281,7 +281,9 @@ def main() -> None:
     df_eql = pd.DataFrame(eql_runs)
     df_eql.to_csv(TAB_DIR / "eql_19eq_runs.csv", index=False)
 
-    # 19-event model-discrepancy factor B(T) = PSA_obs(T) / PSA_1D_EQL(T)
+    # 19-event model-discrepancy factor B(T) = PSA_obs(T) / PSA_1D_EQL(T) + 95% bootstrap CIs
+    rng = np.random.default_rng(20261224)
+    n_boot = 10000
     b_rows = []
     for st in ["TVU", "PTN", "THM"]:
         sub = df_obs[df_obs["station"] == st].set_index("event_id")
@@ -293,11 +295,16 @@ def main() -> None:
                 b_vals.append(p_obs / max(p_eql, 1e-12))
             b_arr = np.array(b_vals)
             lb = np.log(b_arr)
+            boot_idx = rng.integers(0, len(b_arr), size=(n_boot, len(b_arr)))
+            boot_meds = np.median(b_arr[boot_idx], axis=1)
+            ci_lo, ci_hi = np.percentile(boot_meds, [2.5, 97.5])
             b_rows.append({
                 "station": st,
                 "n_events": len(b_arr),
                 "T_s": t,
                 "B_median": round(float(np.median(b_arr)), 3),
+                "B_ci95_lo": round(float(ci_lo), 3),
+                "B_ci95_hi": round(float(ci_hi), 3),
                 "B_geom_mean": round(float(np.exp(np.mean(lb))), 3),
                 "B_sigma_ln": round(float(np.std(lb, ddof=1)), 3),
                 "B_p16": round(float(np.percentile(b_arr, 16)), 3),
@@ -309,6 +316,26 @@ def main() -> None:
     df_b.to_csv(TAB_DIR / "eql_19eq_basin_factor_stats.csv", index=False)
     print("\n=== 2. 19-EVENT MODEL-DISCREPANCY B(T) = PSA_obs / PSA_1D_EQL (Basin-340m) ===")
     print(df_b[df_b["T_s"].isin([1.0, 2.0, 3.0, 3.5, 4.0])].to_string(index=False))
+
+    # 95% bootstrap CIs for per-event significant duration ratios (D5-95 / D5-95_KTP)
+    dur_rows = []
+    for st in ["TVU", "PTN", "THM", "BKT", "PPR", "RNB", "KPN"]:
+        d_arr = df_obs[df_obs["station"] == st]["d595_ratio_vs_ktp"].dropna().to_numpy(dtype=np.float64)
+        b_idx = rng.integers(0, len(d_arr), size=(n_boot, len(d_arr)))
+        b_meds = np.median(d_arr[b_idx], axis=1)
+        lo, hi = np.percentile(b_meds, [2.5, 97.5])
+        dur_rows.append({
+            "station": st,
+            "n_events": int(len(d_arr)),
+            "median_ratio_vs_ktp": round(float(np.median(d_arr)), 3),
+            "ci95_lo": round(float(lo), 3),
+            "ci95_hi": round(float(hi), 3),
+            "includes_1.0": bool(lo <= 1.0 <= hi),
+        })
+    df_dur = pd.DataFrame(dur_rows)
+    df_dur.to_csv(TAB_DIR / "duration_ratio_bootstrap_cis.csv", index=False)
+    print("\n=== 2b. DURATION RATIO MEDIAN & 95% BOOTSTRAP CI ===")
+    print(df_dur.to_string(index=False))
 
     # Compare 1D-EQL predicted nonlinearity vs observed (Mw 7.8 / weak)
     weak_ids = df_eql[df_eql["ktp_pga_gm_cm_s2"] < 10.0]["event_id"].tolist()

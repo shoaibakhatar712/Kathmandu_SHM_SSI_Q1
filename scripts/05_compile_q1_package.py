@@ -47,7 +47,7 @@ FIG_SPECS: dict[str, tuple[Path, str, str]] = {
     "Fig1": (
         FIG_DIR / "Fig1_Study_Context_and_Sensor_Calibration.png",
         "Figure 1.",
-        "*(a)* Kathmandu Valley Esri World Topographic basemap showing WGS84 coordinates of the Survey2015 microtremor grid ($n = 159$), Report2015 Gorkha strong-motion stations (KTP, PTN, THM, TVU), borehole/free-field arrays (BH1, BH2 with paired TimeCollege 7F reference, RATNA, Dillibazar, NSET, Baluwatal), and building sites Apeiron 2F and MotherHood (Downtown 14F omitted due to absent GPS metadata). *(b)* Broadband vs. short-period DataCube sensitivity ratios (1 Hz c0aas / 4.5 Hz c0844) across co-located RATNA (2,754.8 s) and NSET (237.8–240.8 s) overlaps overlaid on the theoretical 2nd-order SDOF curve ($4|H_{1\\,\\mathrm{Hz}}|/|H_{4.5\\,\\mathrm{Hz}}|$, $h_{1} = 0.707$, $h_{4.5} = 0.56\\text{–}0.70$), highlighting RATNA vertical coherence roll-off ($\\gamma^2_Z = 0.016 < 0.024$) at 0.25 Hz and inset GRILLA31 `.trc` vs. `.dat` calibration coherence ($\\ge 0.9992$).",
+        "*(a)* Kathmandu Valley Esri World Topographic basemap showing WGS84 coordinates of the Survey2015 microtremor grid ($n = 159$), Report2015 Gorkha strong-motion stations (KTP, PTN, THM, TVU), borehole/free-field arrays (BH1, BH2 with paired TimeCollege 7F reference, RATNA, Dillibazar, NSET, Baluwatal), and building sites Apeiron 2F and MotherHood (Downtown 14F omitted due to absent GPS metadata). *(b)* 1 Hz vs. short-period (4.5 Hz) DataCube sensitivity ratios (c0aas / c0844) across co-located RATNA (2,754.8 s) and NSET (237.8–240.8 s) overlaps overlaid on the theoretical 2nd-order SDOF curve ($4|H_{1\\,\\mathrm{Hz}}|/|H_{4.5\\,\\mathrm{Hz}}|$, $h_{1} = 0.707$, $h_{4.5} = 0.56\\text{–}0.70$), highlighting RATNA vertical coherence roll-off ($\\gamma^2_Z = 0.016 < 0.024$) at 0.25 Hz and inset GRILLA31 `.trc` vs. `.dat` calibration coherence ($\\ge 0.9992$).",
     ),
     "Fig2": (
         FIG_DIR / "Fig2_Downtown_14F_OMA_and_ModeShapes.png",
@@ -57,7 +57,7 @@ FIG_SPECS: dict[str, tuple[Path, str, str]] = {
     "Fig3": (
         FIG_DIR / "Fig3_TimeCollege_Apeiron_and_Damping.png",
         "Figure 3.",
-        "*(a)* TimeCollege 7F Floor/Basement (`TC_Basement`) SSR separating orthogonal EW (1.45 Hz, 63.5x) and NS (1.88–1.92 Hz, 39.3x) translational modes. *(b)* Apeiron 2015 vs. 2018 ground comparison showing the apparent low-frequency peak shift (0.354 → 0.313 Hz; 2.14x amplitude ratio driven by 4.5 Hz geophone roll-off) and the AP15_2p structural mode (4.17 Hz FDD). *(c)* Multi-estimator damping comparison (40 s and 60 s HPB ± IQR, 60 s Hann ENBW resolution floor, unbiased EFDD, and SSI-COV medians).",
+        "*(a)* TimeCollege 7F Floor/Basement (`TC_Basement`) SSR separating orthogonal EW (1.45 Hz, 63.5x) and NS (1.88–1.92 Hz, 39.3x) translational modes. *(b)* Apeiron 2015 vs. 2018 ground comparison showing the apparent low-frequency peak shift (0.354 → 0.313 Hz; Tromino vs. 1 Hz DataCube c0aas). *(c)* Multi-estimator damping comparison (40 s and 60 s HPB ± IQR, 60 s Hann ENBW resolution floor, EFDD, and SSI-COV medians).",
     ),
     "Fig4": (
         FIG_DIR / "Fig4_1D_EQL_SiteResponse_vs_Gorkha_and_Codes.png",
@@ -77,12 +77,17 @@ FIG_SPECS: dict[str, tuple[Path, str, str]] = {
     "Fig7": (
         FIG_DIR / "Fig7_19Event_EQL_Validation_and_Vs_Sensitivity.png",
         "Figure 7.",
-        "Field-vs-1D-EQL validation and $V_s \\pm 20\\%$ sensitivity (`scripts/07_eql_vs_19eq_validation.py`). *(a)* Mean 1D EQL `PSA(3.0 s)` under $V_s \\times \\{0.80, 1.00, 1.20\\}$ across three profiles versus observed TVU `495.7 cm/s²` (all remain 2.4–5.5x low). *(b)* Period elongation $T_{\\mathrm{eq}}/T_0$ predicted by 1D EQL (`RATNA_BH2_Basin_340m`, all 19 KTP events) versus observed peak-period shifts at $M_w$ 7.3 and $M_w$ 7.8. *(c)* Observed versus 1D-EQL predicted `SSR_Mw7.8 / SSR_weak` showing over-damping at short periods (`0.073x` vs. `0.167–0.379x` at 0.2 s). *(d)* 19-event model-discrepancy factor $B(T) = \\mathrm{PSA}_{\\mathrm{obs}}/\\mathrm{PSA}_{\\mathrm{1D\\,EQL}}$ median and 16–84% band at TVU, PTN, and THM.",
+        "Field-vs-1D-EQL validation and $V_s \\pm 20\\%$ sensitivity (published `pyStrata` Vucetic–Dobry curves). *(a)* Mean 1D EQL `PSA(3.0 s)` under $V_s \\times \\{0.80, 1.00, 1.20\\}$ across three profiles versus observed TVU `495.7 cm/s²` (all remain 2.6–4.8x low). *(b)* Period elongation $T_{\\mathrm{eq}}/T_0$ predicted by 1D EQL (`RATNA_BH2_Basin_340m`, all 19 KTP events) versus observed peak-period shifts at $M_w$ 7.3 and $M_w$ 7.8. *(c)* Observed versus 1D-EQL predicted `SSR_Mw7.8 / SSR_weak` showing over-damping at short periods (`0.097x` vs. `0.167–0.379x` at 0.2 s). *(d)* 19-event model-discrepancy factor $B(T) = \\mathrm{PSA}_{\\mathrm{obs}}/\\mathrm{PSA}_{\\mathrm{1D\\,EQL}}$ median and 16–84% band at TVU, PTN, and THM.",
     ),
     "Fig8": (
         FIG_DIR / "Fig8_Global_OpenAmp_HVSR_Law_and_Kathmandu_Transfer.png",
         "Figure 8.",
-        "Cross-basin HVSR-to-amplification benchmark (`OpenAmp v1.0`, 1,742 K-NET/KiK-net sites, CC BY 4.0; Zhu et al. [32, 33]) and blind zero-tuning transfer to Kathmandu Valley (`scripts/08_openamp_global_hvsr_law.py`). *(a)* Global ratio $c(f) = A_{\\mathrm{GIT}}(f)/\\mathrm{HVSR}(f)$ stratified by $f_0$, rising to 2.0–3.7x at deep-basin sites ($f_0 \\le 0.50$ Hz, $n = 96$). *(b)* 1D-like ($I_{\\mathrm{1D3D}} \\le 0.30$) versus 2D/3D-like ($I_{\\mathrm{1D3D}} \\ge 0.50$) envelopes overlaid with Kathmandu weak-event $c_{\\mathrm{obs}}$. *(c)* Blind zero-tuning prediction $c_{\\mathrm{M1}}(f, f_0)\\cdot\\mathrm{HVSR}(f)$ vs. observed Fourier `FAS/KTP` at TVU and THM. *(d)* Out-of-country RMSE reduction (**32.4–48.3%**) across all seven Kathmandu basin stations.",
+        "Cross-basin HVSR-to-amplification benchmark (`OpenAmp v1.0`, 1,742 K-NET/KiK-net sites, CC BY 4.0; Zhu et al. [32, 33]) and blind zero-tuning transfer to Kathmandu Valley (5% Tukey cosine taper). *(a)* Global ratio $c(f) = A_{\\mathrm{GIT}}(f)/\\mathrm{HVSR}(f)$ stratified by $f_0$, rising to 2.0–3.7x at deep-basin sites ($f_0 \\le 0.50$ Hz, $n = 96$). *(b)* 1D-like ($I_{\\mathrm{1D3D}} \\le 0.30$) versus 2D/3D-like ($I_{\\mathrm{1D3D}} \\ge 0.50$) envelopes overlaid with Kathmandu weak-event $c_{\\mathrm{obs}}$. *(c)* Blind zero-tuning prediction $c_{\\mathrm{M1}}(f, f_0)\\cdot\\mathrm{HVSR}(f)$ vs. observed Fourier `FAS/KTP` at TVU and THM. *(d)* Out-of-country RMSE reduction (**34.0–52.3%**, mean **45.1%**) across all seven Kathmandu basin stations.",
+    ),
+    "Fig9": (
+        FIG_DIR / "Fig9_Bijukchhen2017_Station_EQL_vs_Observed.png",
+        "Figure 9.",
+        "Station-specific 1D validation using vector-digitized Bijukchhen et al. (2017) [37] profiles (`Vs_rock = 3,200 m/s`, `pyStrata` Vucetic–Dobry curves). *(a)* Station-specific 1D $V_s(z)$ profiles for TVU (325 m), PTN (350 m), and THM (460 m) versus `RATNA_BH2_340m` (1,500 m/s rock). *(b)* $M_w$ 7.8 Gorkha observed 5%-damped GM PSA at TVU and THM versus 1D linear viscoelastic ($Q = 0.1 V_s$, matching THM 4.0 s at 507.9 vs. 541.6 cm/s²) and 1D EQL (crushed to 130.9–141.0 cm/s² by 20–21% damping). *(c)* 19-event model-discrepancy factor $B_{\\mathrm{bij}}(T)$ (solid, 16–84% band) versus `RATNA_340m` (dashed). *(d)* Station-specific 1D EQL period elongation versus observed $M_w$ 7.8 peak shifts (stars, 1.21–1.38x).",
     ),
 }
 

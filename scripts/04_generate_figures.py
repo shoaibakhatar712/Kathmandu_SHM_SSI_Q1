@@ -294,11 +294,11 @@ def make_fig1(shm_json: dict[str, Any]) -> dict[str, Any]:
             xy=(st["lon"], st["lat"]),
             xytext=(st["dx"], st["dy"]),
             textcoords="offset points",
-            fontsize=8.2,
+            fontsize=9.4,
             fontweight="bold",
             color="#1a1a1a",
-            bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.80),
-            arrowprops=dict(arrowstyle="-", color="#666666", lw=0.7, shrinkA=0, shrinkB=3),
+            bbox=dict(boxstyle="round,pad=0.18", fc="white", ec="none", alpha=0.86),
+            arrowprops=dict(arrowstyle="-", color="#666666", lw=0.75, shrinkA=0, shrinkB=3),
             zorder=5,
         )
 
@@ -306,26 +306,34 @@ def make_fig1(shm_json: dict[str, Any]) -> dict[str, Any]:
     ax1.set_aspect(1.0 / np.cos(np.deg2rad(27.69)))
     ax1.set_xlim(85.258, 85.405)
     ax1.set_ylim(27.614, 27.750)
-    ax1.set_xlabel("Longitude [°E, WGS84]")
-    ax1.set_ylabel("Latitude [°N, WGS84]")
-    ax1.set_title("(a) Kathmandu Valley Study Sites (Verified WGS84 Coordinates)")
-    ax1.legend(loc="upper left", fontsize=7.2, frameon=True)
+    ax1.set_xlabel("Longitude [°E, WGS84]", fontsize=10.0)
+    ax1.set_ylabel("Latitude [°N, WGS84]", fontsize=10.0)
+    ax1.set_title("(a) Kathmandu Valley Study Sites (Verified WGS84 Coordinates)", fontsize=10.8)
+    ax1.legend(
+        loc="upper center",
+        bbox_to_anchor=(0.50, -0.14),
+        ncol=2,
+        fontsize=7.6,
+        frameon=True,
+        handletextpad=0.45,
+        columnspacing=1.0,
+    )
 
     # 2 km scale bar
     deg_per_km_lon = 1.0 / (111.32 * np.cos(np.deg2rad(27.69)))
     sb_x0, sb_y0 = 85.360, 27.622
     ax1.plot([sb_x0, sb_x0 + 2.0 * deg_per_km_lon], [sb_y0, sb_y0], color="black", lw=2.5, zorder=6)
-    ax1.text(sb_x0 + deg_per_km_lon, sb_y0 + 0.0025, "2 km", ha="center", va="bottom", fontsize=8.0, fontweight="bold")
+    ax1.text(sb_x0 + deg_per_km_lon, sb_y0 + 0.0025, "2 km", ha="center", va="bottom", fontsize=9.0, fontweight="bold")
 
     ax1.text(
         0.02,
         0.02,
-        "Basemap: Esri World Topographic Map (z=13)\nTimeCollege 7F paired w/ BH2; Downtown 14F (unplotted, no GPS)",
+        "Basemap: Esri World Topographic Map (z=13)\nTimeCollege 7F paired w/ BH2; Downtown 14F: no GPS in .trc header (unplotted)",
         transform=ax1.transAxes,
-        fontsize=6.9,
+        fontsize=7.6,
         va="bottom",
         ha="left",
-        bbox=dict(boxstyle="round,pad=0.30", fc="white", ec="#64748b", lw=0.75, alpha=0.92),
+        bbox=dict(boxstyle="round,pad=0.30", fc="white", ec="#64748b", lw=0.75, alpha=0.94),
     )
 
     # Panel (b)
@@ -375,10 +383,10 @@ def make_fig1(shm_json: dict[str, Any]) -> dict[str, Any]:
     ax2.set_ylim(1.2, 450.0)
     ax2.set_xlabel("Frequency [Hz]")
     ax2.set_ylabel("Amplitude Sensitivity Ratio (1 Hz c0aas / 4.5 Hz c0844)")
-    ax2.set_title("(b) Broadband vs. Short-Period Transfer & Tromino Calibration")
+    ax2.set_title("(b) 1 Hz vs. 4.5 Hz DataCube Transfer & Tromino Calibration", fontsize=10.8)
     ax2.xaxis.set_major_formatter(mticker.FormatStrFormatter("%g"))
     ax2.yaxis.set_major_formatter(mticker.FormatStrFormatter("%g"))
-    ax2.legend(loc="lower left", fontsize=6.7)
+    ax2.legend(loc="lower left", fontsize=7.4)
 
     # Inset: GRILLA31 Tromino .trc vs Tracemm_s .dat coherence
     ax_in = ax2.inset_axes([0.52, 0.56, 0.45, 0.39])
@@ -966,7 +974,14 @@ def make_fig4(sr_json: dict[str, Any]) -> dict[str, Any]:
         ax.axhline(326.0, color="#c2410c", ls=":", lw=0.8)
         ax.set_ylim(350.0, 0.0)
 
-    ax_g.set_xlim(0.0, 0.56)
+    dp_raw = depth_profs["DTPalace_RawRho04"]
+    m_anom = (dp_raw["z_mid"] >= 156.0) & (dp_raw["z_mid"] <= 326.0)
+    idx_anom = int(np.argmax(dp_raw["gamma_max_pct"][m_anom]))
+    z_anom = float(dp_raw["z_mid"][m_anom][idx_anom])
+    g_anom = float(dp_raw["gamma_max_pct"][m_anom][idx_anom])
+    gg_anom = float(dp_raw["g_gmax"][m_anom][idx_anom])
+    max_g_all = max(float(np.max(dp["gamma_max_pct"][dp["z_mid"] <= 350.0])) for dp in depth_profs.values())
+    ax_g.set_xlim(0.0, max(0.56, max_g_all * 1.12))
     ax_g.set_xlabel("Max Shear Strain γ_max [%]")
     ax_g.set_ylabel("Depth z [m]")
     ax_g.set_title("(b1) Strain γ_max(z)")
@@ -978,9 +993,9 @@ def make_fig4(sr_json: dict[str, Any]) -> dict[str, Any]:
     ax_r.legend(loc="lower left", fontsize=7.0)
 
     ax_g.annotate(
-        "DTPalace ρ₂=0.4 g/cm³\nsensitivity (156–326 m):\nγ_max=0.404%\nG/G_max=0.122",
-        xy=(0.404, 190.3),
-        xytext=(0.18, 280.0),
+        f"DTPalace ρ₂=0.4 g/cm³\nsensitivity (156–326 m):\nγ_max={g_anom:.3f}%\nG/G_max={gg_anom:.3f}",
+        xy=(g_anom, z_anom),
+        xytext=(0.14, 280.0),
         fontsize=7.3,
         fontweight="bold",
         color="#9a3412",

@@ -137,17 +137,18 @@ def decode_subsoil_dat(path: Path) -> list[dict[str, float]]:
 
 
 # ---------------------------------------------------------------------------
-# Vucetic & Dobry (1991) Nonlinear Soil Curves + 1D Equivalent-Linear SH
+# Vucetic & Dobry (1991) Nonlinear Soil Curves (pyStrata published_curves.toml digitization)
+# + 1D Equivalent-Linear SH
 # ---------------------------------------------------------------------------
-VD91_GAMMA_PCT = np.array([1e-4, 3e-4, 1e-3, 3e-3, 1e-2, 3e-2, 1e-1, 3e-1, 1.0], dtype=np.float64)
+VD91_GAMMA_PCT = np.array([1e-4, 3.16e-4, 1e-3, 3.16e-3, 1e-2, 3.16e-2, 1e-1, 3.16e-1, 1.0], dtype=np.float64)
 VD91_CURVES = {
-    0: {  # PI = 0 (Sand / Gravel)
-        "g_gmax": np.array([1.00, 0.980, 0.920, 0.800, 0.590, 0.380, 0.210, 0.110, 0.050]),
-        "d_pct": np.array([0.80, 1.10, 1.90, 3.60, 6.70, 11.20, 17.50, 23.00, 26.50]),
+    0: {  # PI = 0 (Sand / Gravel; pyStrata digitization of Vucetic & Dobry, 1991)
+        "g_gmax": np.array([1.00, 1.00, 0.96, 0.88, 0.70, 0.47, 0.26, 0.11, 0.03]),
+        "d_pct": np.array([1.00, 1.00, 1.00, 3.00, 5.40, 9.80, 15.00, 20.30, 24.00]),
     },
-    30: {  # PI = 30 (Kathmandu lacustrine clay)
-        "g_gmax": np.array([1.00, 0.995, 0.975, 0.925, 0.810, 0.630, 0.410, 0.240, 0.120]),
-        "d_pct": np.array([1.20, 1.40, 1.90, 2.80, 4.50, 7.40, 11.80, 16.50, 21.00]),
+    30: {  # PI = 30 (Kathmandu lacustrine clay; pyStrata digitization of Vucetic & Dobry, 1991)
+        "g_gmax": np.array([1.00, 1.00, 1.00, 0.98, 0.90, 0.75, 0.53, 0.35, 0.17]),
+        "d_pct": np.array([1.00, 1.00, 1.00, 2.10, 3.80, 5.90, 8.80, 12.50, 16.90]),
     },
 }
 

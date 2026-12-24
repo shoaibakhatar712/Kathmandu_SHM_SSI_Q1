@@ -36,6 +36,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from scipy.signal.windows import tukey
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 OPENAMP_CSV = BASE_DIR / "data" / "external" / "openamp" / "OpenAmp_v1.0_MachineReadable.csv"
@@ -82,10 +83,10 @@ def ko_eval_at_freqs(freqs_fft: np.ndarray, spec: np.ndarray, target_freqs: np.n
 
 
 def compute_fas_33(acc_n: np.ndarray, acc_e: np.ndarray, acc_z: np.ndarray, dt: float, target_f: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-    """Smoothed horizontal GM FAS and vertical FAS on exact OpenAmp 33-frequency grid."""
+    """Smoothed horizontal GM FAS and vertical FAS on exact OpenAmp 33-frequency grid (5% Tukey taper)."""
     n = len(acc_n)
     nfft = int(2 ** np.ceil(np.log2(n)))
-    taper = np.hanning(n)
+    taper = tukey(n, alpha=0.05)
     freqs = np.fft.rfftfreq(nfft, d=dt)
     fn = np.abs(np.fft.rfft((acc_n - np.mean(acc_n)) * taper, n=nfft))
     fe = np.abs(np.fft.rfft((acc_e - np.mean(acc_e)) * taper, n=nfft))
@@ -261,10 +262,19 @@ def main() -> None:
             az = correct_mitutoyo(arr[:, 3], dt)
             fas_store[eid][st] = compute_fas_33(an, ae, az, dt, freqs)
 
+    # Simple Japan-wide baselines for apples-to-apples defence of M1
+    jp_const_log_c = float(dl_m1["log_c"].mean())
+    jp_freq_log_c = dl_m1.groupby("f")["log_c"].mean().reindex(freqs).to_numpy()
+    print(f"Baselines: single Japan constant c={10**jp_const_log_c:.3f} (log10={jp_const_log_c:.4f})")
+
     # Zero-tuning blind transfer to Kathmandu (both weak linear n=11 and all n=19)
     # Use Kathmandu station deep fundamental f0_hv from weak-event earthquake HVSR peak in [0.16, 0.80] Hz
+    rng = np.random.default_rng(20261224)
+    n_boot = 5000
     ktm_rows = []
+    base_rows = []
     ktm_curves = {}
+    weak_ev_ratios: dict[str, tuple[np.ndarray, np.ndarray, float]] = {}
     m_f0_band = (freqs >= 0.16) & (freqs <= 0.80)
     m_eval = (freqs >= 0.20) & (freqs <= 10.0)
 
@@ -279,21 +289,29 @@ def main() -> None:
                 fh_r, _ = fas_store[e]["KTP"]
                 a_list.append(fh_b / np.maximum(fh_r, 1e-20))
                 h_list.append(fh_b / np.maximum(fz_b, 1e-20))
-            a_med = np.median(np.array(a_list), axis=0)
-            h_med = np.median(np.array(h_list), axis=0)
+            a_arr = np.array(a_list)
+            h_arr = np.array(h_list)
+            a_med = np.median(a_arr, axis=0)
+            h_med = np.median(h_arr, axis=0)
             # Determine f0 from median earthquake HVSR peak in basin band [0.16, 0.80] Hz
             idx_pk = int(np.argmax(h_med[m_f0_band]))
             f0_st = float(freqs[m_f0_band][idx_pk])
 
-            # Apply ZERO-TUNING Japan-trained M1 law!
+            # Apply ZERO-TUNING Japan-trained M1 law + two simple Japan baselines!
             log_c_pred = design_matrix(np.log10(freqs / f0_st), np.full_like(freqs, np.log10(f0_st)), "M1_universal_f_f0") @ b_m1
             a_pred = h_med * (10.0 ** log_c_pred)
+            a_const = h_med * (10.0 ** jp_const_log_c)
+            a_fmean = h_med * (10.0 ** jp_freq_log_c)
 
             la = np.log10(a_med[m_eval])
             lh = np.log10(h_med[m_eval])
             lp = np.log10(a_pred[m_eval])
+            lc = np.log10(a_const[m_eval])
+            lf = np.log10(a_fmean[m_eval])
             rmse_raw = float(np.sqrt(np.mean((la - lh) ** 2)))
             rmse_law = float(np.sqrt(np.mean((la - lp) ** 2)))
+            rmse_const = float(np.sqrt(np.mean((la - lc) ** 2)))
+            rmse_fmean = float(np.sqrt(np.mean((la - lf) ** 2)))
             bias_raw = float(np.mean(lh - la))
             bias_law = float(np.mean(lp - la))
 
@@ -320,24 +338,77 @@ def main() -> None:
                 "rmse_LP_M1": round(rmse_lp_law, 4),
             })
             if reg_name == "Weak_linear":
+                base_rows.append({
+                    "station": st,
+                    "n_events": len(eids),
+                    "rmse_raw_hvsr": round(rmse_raw, 4),
+                    "rmse_jp_constant": round(rmse_const, 4),
+                    "red_jp_constant_pct": round((1.0 - rmse_const / rmse_raw) * 100.0, 1),
+                    "rmse_jp_freq_mean": round(rmse_fmean, 4),
+                    "red_jp_freq_mean_pct": round((1.0 - rmse_fmean / rmse_raw) * 100.0, 1),
+                    "rmse_M1_law": round(rmse_law, 4),
+                    "red_M1_law_pct": round((1.0 - rmse_law / rmse_raw) * 100.0, 1),
+                })
+                weak_ev_ratios[st] = (a_arr, h_arr, f0_st)
                 ktm_curves[st] = {"f0": f0_st, "a_obs": a_med, "h_obs": h_med, "a_pred": a_pred, "c_obs": a_med / h_med, "c_pred": 10.0 ** log_c_pred}
 
     df_ktm = pd.DataFrame(ktm_rows)
     df_ktm.to_csv(TAB_DIR / "openamp_kathmandu_blind_transfer.csv", index=False)
-    print("\n=== BLIND ZERO-TUNING JAPAN -> KATHMANDU TRANSFER TEST ===")
+    df_base = pd.DataFrame(base_rows)
+    df_base.to_csv(TAB_DIR / "openamp_baseline_comparison.csv", index=False)
+
+    # Event-level bootstrap 95% CI on mean 7-station weak-event RMSE reduction for M1 vs raw HVSR
+    boot_mean_red = np.empty(n_boot, dtype=np.float64)
+    boot_const_red = np.empty(n_boot, dtype=np.float64)
+    boot_fmean_red = np.empty(n_boot, dtype=np.float64)
+    st_log_c = {}
+    for st, (a_arr, h_arr, f0_st) in weak_ev_ratios.items():
+        st_log_c[st] = design_matrix(np.log10(freqs / f0_st), np.full_like(freqs, np.log10(f0_st)), "M1_universal_f_f0") @ b_m1
+    for b_i in range(n_boot):
+        rm_m1, rm_co, rm_fm = [], [], []
+        for st, (a_arr, h_arr, _) in weak_ev_ratios.items():
+            idx = rng.integers(0, len(a_arr), size=len(a_arr))
+            la_b = np.log10(np.median(a_arr[idx], axis=0)[m_eval])
+            lh_b = np.log10(np.median(h_arr[idx], axis=0)[m_eval])
+            rr = float(np.sqrt(np.mean((la_b - lh_b) ** 2)))
+            r1 = float(np.sqrt(np.mean((la_b - (lh_b + st_log_c[st][m_eval])) ** 2)))
+            rc = float(np.sqrt(np.mean((la_b - (lh_b + jp_const_log_c)) ** 2)))
+            rf = float(np.sqrt(np.mean((la_b - (lh_b + jp_freq_log_c[m_eval])) ** 2)))
+            rm_m1.append((1.0 - r1 / rr) * 100.0)
+            rm_co.append((1.0 - rc / rr) * 100.0)
+            rm_fm.append((1.0 - rf / rr) * 100.0)
+        boot_mean_red[b_i] = float(np.mean(rm_m1))
+        boot_const_red[b_i] = float(np.mean(rm_co))
+        boot_fmean_red[b_i] = float(np.mean(rm_fm))
+
+    baseline_summary = {
+        "mean_red_jp_constant_pct": round(float(df_base["red_jp_constant_pct"].mean()), 1),
+        "jp_constant_ci95": [round(float(x), 1) for x in np.percentile(boot_const_red, [2.5, 97.5])],
+        "mean_red_jp_freq_mean_pct": round(float(df_base["red_jp_freq_mean_pct"].mean()), 1),
+        "jp_freq_mean_ci95": [round(float(x), 1) for x in np.percentile(boot_fmean_red, [2.5, 97.5])],
+        "mean_red_M1_law_pct": round(float(df_base["red_M1_law_pct"].mean()), 1),
+        "M1_law_ci95": [round(float(x), 1) for x in np.percentile(boot_mean_red, [2.5, 97.5])],
+    }
+
+    print("\n=== BLIND ZERO-TUNING JAPAN -> KATHMANDU TRANSFER TEST (5% TUKEY TAPER) ===")
     print(df_ktm[df_ktm["regime"] == "Weak_linear"].to_string(index=False))
+    print("\n=== BASELINE COMPARISON (RAW vs CONST vs FREQ-MEAN vs M1) ===")
+    print(df_base.to_string(index=False))
+    print("Mean 7-station weak-event RMSE reductions & 95% event-bootstrap CIs:", baseline_summary)
     print("\n(All 19/8 events comparison):")
     print(df_ktm[df_ktm["regime"] == "All_events"][["station", "n_events", "c_obs_0.33Hz", "c_pred_M1_0.33Hz", "rmse_raw_hvsr", "rmse_M1_law", "rmse_change_pct", "bias_raw_log10", "bias_M1_log10"]].to_string(index=False))
 
     # Save reusable JSON lookup & closed-form coefficients
     summary = {
         "source": "OpenAmp v1.0 (Zhu et al., 2025, doi:10.25398/rd.northumbria.29649008, CC BY 4.0)",
+        "taper": "tukey(alpha=0.05)",
         "freqs_hz": freqs.tolist(),
         "M1_formula": "log10(c) = b0 + b1*x + b2*x^2 + b3*x^3 + b4*log10(f0); x = clip(log10(f/f0), -1.5, 1.8); A_pred = HVSR * 10^log10(c)",
         "M1_coefficients": [round(float(v), 6) for v in b_m1],
         "M2_formula": "log10(c) = b0 + b1*x + b2*x^2 + b3*x^3 + b4*log10(f0) + b5*I_1D3D + b6*log10(cs) + b7*x*I_1D3D",
         "M2_coefficients": [round(float(v), 6) for v in b_m2],
         "lopo_spatial_cv": {"M1": met_m1, "M2": met_m2},
+        "baseline_comparison_weak_7sites": baseline_summary,
     }
     (PROC_DIR / "openamp_law_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
 

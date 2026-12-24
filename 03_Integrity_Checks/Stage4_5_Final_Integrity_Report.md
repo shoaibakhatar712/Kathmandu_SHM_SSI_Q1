@@ -1,8 +1,10 @@
 # Stage 4.5: Final Pre-Packaging Integrity & Reproducibility Report
 
+> **Historical Scope Note (Important):** This report was generated on **2026-12-20** and covers **only scripts `01–04`, Figures `1–5`, and the original 30 references**. Subsequent additions (`scripts/06–08`, 19-event Shigefuji validation, `OpenAmp` HVSR law, corrected Vucetic & Dobry 1991 curves from `pyStrata`, 5% Tukey taper, and References `[31–37]`) are **not** audited by this file. Do not cite this file as an audit of the current manuscript.
+
 **Target Manuscript:** `05_Final_Paper/Revised_Manuscript_Final.md`  
-**Audit Date:** 2026-12-20  
-**Status:** **PASS — ZERO CRITICAL, MODERATE, OR MINOR DEFECTS**
+**Audit Date:** 2026-12-20 (pre-Step 6/7/8 historical snapshot)  
+**Status:** **HISTORICAL PASS (Scripts 01–04 only — superseded)**
 
 ---
 

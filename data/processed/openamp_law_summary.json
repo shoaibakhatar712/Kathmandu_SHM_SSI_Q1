@@ -1,5 +1,6 @@
 {
   "source": "OpenAmp v1.0 (Zhu et al., 2025, doi:10.25398/rd.northumbria.29649008, CC BY 4.0)",
+  "taper": "tukey(alpha=0.05)",
   "freqs_hz": [
     0.16,
     0.18,
@@ -89,5 +90,22 @@
       "bias_log10_raw_deep": -0.2607,
       "bias_log10_cv_deep": -0.0476
     }
+  },
+  "baseline_comparison_weak_7sites": {
+    "mean_red_jp_constant_pct": 12.2,
+    "jp_constant_ci95": [
+      11.5,
+      12.3
+    ],
+    "mean_red_jp_freq_mean_pct": 23.2,
+    "jp_freq_mean_ci95": [
+      21.9,
+      23.8
+    ],
+    "mean_red_M1_law_pct": 45.1,
+    "M1_law_ci95": [
+      42.1,
+      46.1
+    ]
   }
 }
