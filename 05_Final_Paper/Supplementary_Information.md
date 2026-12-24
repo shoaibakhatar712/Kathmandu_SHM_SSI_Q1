@@ -132,3 +132,14 @@
 **True Recomputed Multi-Damping PSA ($M_w$ 7.8 Gorkha, Nigam–Jennings geometric mean; full CSV: `tables/true_multidamping_psa_ratios.csv`):**
 - **THM ($T = 4.0$ s):** $\zeta = 2\%$: 797.49 cm/s² (4.860x NBC-D 5%, 6.884x EC8-D 5%); $\zeta = 5\%$: 541.62 cm/s² (3.300x, 4.676x); $\zeta = 10\%$: 348.48 cm/s² (2.123x, 3.008x).
 - **TVU ($T = 3.0$ s):** $\zeta = 2\%$: 614.56 cm/s² (2.014x NBC-D 5%, 2.984x EC8-D 5%); $\zeta = 5\%$: 495.71 cm/s² (1.625x, 2.407x); $\zeta = 10\%$: 374.55 cm/s² (1.228x, 1.819x).
+
+---
+
+## Table S7: OpenAmp (1,742 Sites) Closed-Form Law Coefficients & Spatial CV (`openamp_law_coefficients_and_cv.csv`)
+
+| Model | Predictors | Pairs / Sites / Prefectures | $R^2(\log_{10} A)$ Raw → LOPO CV | RMSE Raw → CV | Deep Basin ($f_0 \le 0.5$ Hz) RMSE Raw → CV | Deep Bias Raw → CV |
+|---|---|---|---|---|---|---|
+| `M1` | $[1, x, x^2, x^3, \log_{10} f_0]$ | 47,520 / 1,440 / 67 | 0.2966 → **0.5322** | 0.3057 → **0.2493** (−18.5%) | 0.4227 → **0.2715** (−35.8%) | −0.2699 → **−0.0435** |
+| `M2` | `M1` + $[I_{\mathrm{1D3D}}, \log_{10} c_s, x \cdot I_{\mathrm{1D3D}}]$ | 44,748 / 1,356 / 63 | 0.2895 → **0.5537** | 0.3033 → **0.2404** (−20.7%) | 0.4244 → **0.2717** (−36.0%) | −0.2607 → **−0.0476** |
+
+*Lookup & Reuse:* Full 198-row `c(f) = A_GIT/HVSR` table (ALL, deep/mid/stiff $f_0$, low/high $I_{\mathrm{1D3D}}$) is archived in `tables/openamp_global_cf_table.csv`, coefficients in `data/processed/openamp_law_summary.json`, and 7-station blind Kathmandu transfer results in `tables/openamp_kathmandu_blind_transfer.csv` (`OpenAmp v1.0`, CC BY 4.0, Zhu et al. 2021, 2025).

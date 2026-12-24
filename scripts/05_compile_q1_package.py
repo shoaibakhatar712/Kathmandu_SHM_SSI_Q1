@@ -79,6 +79,11 @@ FIG_SPECS: dict[str, tuple[Path, str, str]] = {
         "Figure 7.",
         "Field-vs-1D-EQL validation and $V_s \\pm 20\\%$ sensitivity (`scripts/07_eql_vs_19eq_validation.py`). *(a)* Mean 1D EQL `PSA(3.0 s)` under $V_s \\times \\{0.80, 1.00, 1.20\\}$ across three profiles versus observed TVU `495.7 cm/s²` (all remain 2.4–5.5x low). *(b)* Period elongation $T_{\\mathrm{eq}}/T_0$ predicted by 1D EQL (`RATNA_BH2_Basin_340m`, all 19 KTP events) versus observed peak-period shifts at $M_w$ 7.3 and $M_w$ 7.8. *(c)* Observed versus 1D-EQL predicted `SSR_Mw7.8 / SSR_weak` showing over-damping at short periods (`0.073x` vs. `0.167–0.379x` at 0.2 s). *(d)* 19-event model-discrepancy factor $B(T) = \\mathrm{PSA}_{\\mathrm{obs}}/\\mathrm{PSA}_{\\mathrm{1D\\,EQL}}$ median and 16–84% band at TVU, PTN, and THM.",
     ),
+    "Fig8": (
+        FIG_DIR / "Fig8_Global_OpenAmp_HVSR_Law_and_Kathmandu_Transfer.png",
+        "Figure 8.",
+        "Cross-basin HVSR-to-amplification benchmark (`OpenAmp v1.0`, 1,742 K-NET/KiK-net sites, CC BY 4.0; Zhu et al. [32, 33]) and blind zero-tuning transfer to Kathmandu Valley (`scripts/08_openamp_global_hvsr_law.py`). *(a)* Global ratio $c(f) = A_{\\mathrm{GIT}}(f)/\\mathrm{HVSR}(f)$ stratified by $f_0$, rising to 2.0–3.7x at deep-basin sites ($f_0 \\le 0.50$ Hz, $n = 96$). *(b)* 1D-like ($I_{\\mathrm{1D3D}} \\le 0.30$) versus 2D/3D-like ($I_{\\mathrm{1D3D}} \\ge 0.50$) envelopes overlaid with Kathmandu weak-event $c_{\\mathrm{obs}}$. *(c)* Blind zero-tuning prediction $c_{\\mathrm{M1}}(f, f_0)\\cdot\\mathrm{HVSR}(f)$ vs. observed Fourier `FAS/KTP` at TVU and THM. *(d)* Out-of-country RMSE reduction (**32.4–48.3%**) across all seven Kathmandu basin stations.",
+    ),
 }
 
 GREEK_AND_SYMBOLS = {
