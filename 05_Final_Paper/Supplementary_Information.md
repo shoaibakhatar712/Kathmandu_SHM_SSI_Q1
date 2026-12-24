@@ -84,3 +84,31 @@
 | Pettenati et al. (2023) [8] | NSET–OGS 2015+2018 basin HVSR/arrays | Preliminary basin structure and period map | Qualitative soil scope; no building OMA, $R_T$, or code ratios | Adds engineering layer: OMA, damping reconciliation, $R_T$, $B(T)$, and 1.62–4.68x shape audit |
 
 *Note on Uncertainty & Rounding:* Independent component window bootstrapping (Downtown 12F `GRILLA31`, 18 × 60 s Hann windows, 2,000 resamples, seed `20261224`, NS and EW resampled separately without pooling correlated channels) yields NS $f = 0.986$ Hz (95% CI: 0.980–0.999 Hz; HPB 2.37% [1.52–3.59%]) and EW $f = 1.001$ Hz (95% CI: 0.989–1.015 Hz; HPB 3.16% [2.31–4.09%]). Exact processed TVU/NBC-D ratio at 3.0 s is `1.625` (`495.71 / 305.10 = 1.6247`), reported consistently as `1.62x` across the revised manuscript.
+
+---
+
+## Table S5: 19-Event Strong-Motion Catalog (Mainshock + Shigefuji et al. 2022 Aftershocks)
+
+| Event ID (UTC) | Magnitude | Region | Stations ($n$) | KTP $\mathrm{PGA}_{\mathrm{GM}}$ [cm/s²] | KTP $D_{5\text{–}95}$ [s] | Intensity Bin |
+|---|---|---|---|---|---|---|
+| 201504250611 | Mw 7.8 | Gorkha (mainshock) | 4 (KTP, TVU, PTN, THM) | 193.89 | 38.41 | Mw 7.8 Gorkha |
+| 201504250645 | Mw 6.6 | Gorkha | 4 | 31.56 | 25.37 | Moderate (10–55) |
+| 201504250653 | mb 5.0 | Kathmandu (local) | 4 | 55.24 | 2.71 | Moderate (10–55) |
+| 201504250656 | mb 5.5 | Sindhupalchowk | 4 | 8.57 | 123.85 | Weak (< 10) |
+| 201504250747 | mb 5.0 | Sindhupalchowk | 4 | 4.52 | 24.41 | Weak (< 10) |
+| 201504250855 | mb 5.3 | Kavrepalanchok | 4 | 30.79 | 68.08 | Moderate (10–55) |
+| 201504251244 | mb 5.2 | Gorkha | 4 | 2.07 | 40.10 | Weak (< 10) |
+| 201504251742 | Mw 5.1 | Tibet | 4 | 3.66 | 28.32 | Weak (< 10) |
+| 201504252316 | Mw 5.1 | Dhading | 4 | 17.79 | 9.91 | Moderate (10–55) |
+| 201504260709 | Mw 6.7 | Sindhupalchowk | 4 | 46.04 | 24.85 | Moderate (10–55) |
+| 201504261626 | Mw 5.0 | Sindhupalchowk | 4 | 4.51 | 28.97 | Weak (< 10) |
+| 201505120705 | Mw 7.3 | Dolakha | 8 (+BKT, KPN, PPR, RNB) | 65.11 | 28.96 | Mw 7.3 Dolakha |
+| 201505120734 | mb 5.4 | Dolakha | 8 | 2.03 | 40.08 | Weak (< 10) |
+| 201505120736 | Mw 6.3 | Dolakha | 8 | 10.75 | 36.29 | Moderate (10–55) |
+| 201505120806 | mb 5.0 | Dolakha | 8 | 2.10 | 62.23 | Weak (< 10) |
+| 201505120813 | mb 5.1 | Sindhupalchowk | 8 | 7.04 | 17.67 | Weak (< 10) |
+| 201505122125 | mb 5.2 | Dhading | 8 | 5.41 | 24.44 | Weak (< 10) |
+| 201505132138 | mb 5.0 | Dolakha | 8 | 0.58 | 43.48 | Weak (< 10) |
+| 201505161134 | Mw 5.5 | Dolakha | 8 | 4.63 | 35.01 | Weak (< 10) |
+
+*Source:* Aftershock records from Shigefuji et al. (2022), *Scientific Data* 9:513 (`doi:10.1038/s41597-022-01634-6`, Figshare `doi:10.6084/m9.figshare.19809052.v2`). Full 108-row waveform metrics, 77-row SSR/shape distributions, and nonlinearity tables are archived in `tables/multievent_19eq_records.csv`, `tables/multievent_19eq_ssr_stats.csv`, and `tables/multievent_nonlinearity_summary.csv`.

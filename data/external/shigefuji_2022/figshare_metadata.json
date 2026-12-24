@@ -1,0 +1,156 @@
+{
+  "files": [
+    {
+      "id": 36721743,
+      "name": "datasets.zip",
+      "size": 31869369,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/36721743",
+      "supplied_md5": "84b6e4b6257191486f53d63ce8d98d78",
+      "computed_md5": "84b6e4b6257191486f53d63ce8d98d78",
+      "mimetype": "application/zip"
+    }
+  ],
+  "folder_structure": {},
+  "authors": [
+    {
+      "id": 12577117,
+      "full_name": "Michiko Shigefuji",
+      "first_name": "Michiko",
+      "last_name": "Shigefuji",
+      "is_active": true,
+      "url_name": "Michiko_Shigefuji",
+      "orcid_id": "0000-0003-2264-6825"
+    },
+    {
+      "id": 12578592,
+      "full_name": "Nobuo Takai",
+      "first_name": "Nobuo",
+      "last_name": "Takai",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": "0000-0001-6761-913X"
+    },
+    {
+      "id": 12578595,
+      "full_name": "Subeg Bijukchhen",
+      "first_name": "Subeg",
+      "last_name": "Bijukchhen",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": "0000-0001-7829-8976"
+    },
+    {
+      "id": 12578598,
+      "full_name": "Masayoshi Ichiyanagi",
+      "first_name": "Masayoshi",
+      "last_name": "Ichiyanagi",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": "0000-0001-5764-8607"
+    },
+    {
+      "id": 3474800,
+      "full_name": "Sudhir Rajaure",
+      "first_name": "Sudhir",
+      "last_name": "Rajaure",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 13270392,
+      "full_name": "Megh Raj Dhital",
+      "first_name": "Megh Raj",
+      "last_name": "Dhital",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 13270390,
+      "full_name": "Lalu Prasad Paudel",
+      "first_name": "Lalu Prasad",
+      "last_name": "Paudel",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 3474812,
+      "full_name": "Tsutomu Sasatani",
+      "first_name": "Tsutomu",
+      "last_name": "Sasatani",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    }
+  ],
+  "custom_fields": [],
+  "figshare_url": "https://figshare.com/articles/dataset/Strong_ground_motion_datasets_of_the_Mw7_8_2015_Gorkha_earthquake_aftershocks_obtained_at_the_seismograph_array_in_the_Kathmandu_Valley_Nepal/19809052",
+  "download_disabled": false,
+  "description": "<p>These datasets contain the strong ground motion for 18 aftershocks (5.0 < <em>M</em> < 7.3) \u00a0of the <em>M</em><sub>w</sub> 7.8 2015 Gorkha earthquake collected at the seismograph array in the Kathmandu Valley, Nepal.</p>\n<p>If you use this data, please cite the following paper:</p>\n<p>Michiko Shigefuji, Nobuo Takai, Subeg Bijukchhen, Masayoshi Ichiyanagi, Sudhir Rajaure, Megh Raj Dhital, Lalu Prasad Paudel, Tsutomu Sasatani. Strong ground motion data of the 2015 Gorkha Nepal earthquake sequence in the Kathmandu Valley. <em>Sci. Data</em> <strong>9</strong>, 513 (2022) .\u00a0<a href=\"https://doi.org/10.1038/s41597-022-01634-6\" target=\"_blank\">https://doi.org/10.1038/s41597-022-01634-6</a></p>\n<p><br></p>\n<p><br></p>\n<p><br></p>",
+  "funding": null,
+  "funding_list": [],
+  "version": 2,
+  "status": "public",
+  "size": 31869369,
+  "created_date": "2022-08-19T07:32:29Z",
+  "modified_date": "2022-08-21T02:11:46Z",
+  "is_public": true,
+  "is_confidential": false,
+  "is_metadata_record": false,
+  "confidential_reason": "",
+  "metadata_reason": "",
+  "license": {
+    "value": null,
+    "name": null,
+    "url": null
+  },
+  "tags": [
+    "2015 Gorkha earthquake",
+    "Seismic data",
+    "Strong ground motion",
+    "Kathmandu Valley",
+    "Nepal",
+    "Seismology and Seismic Exploration",
+    "Earthquake Engineering"
+  ],
+  "keywords": [
+    "2015 Gorkha earthquake",
+    "Seismic data",
+    "Strong ground motion",
+    "Kathmandu Valley",
+    "Nepal",
+    "Seismology and Seismic Exploration",
+    "Earthquake Engineering"
+  ],
+  "categories": [],
+  "references": [],
+  "has_linked_file": false,
+  "citation": "Shigefuji, Michiko; Takai, Nobuo; Bijukchhen, Subeg; Ichiyanagi, Masayoshi; Rajaure, Sudhir; Dhital, Megh Raj; et al. (2022). Strong ground motion datasets of the Mw7.8 2015 Gorkha earthquake aftershocks obtained at the seismograph array in the Kathmandu Valley, Nepal. figshare. Dataset. https://doi.org/10.6084/m9.figshare.19809052.v2",
+  "related_materials": [],
+  "is_embargoed": false,
+  "embargo_date": null,
+  "embargo_type": "file",
+  "embargo_title": "",
+  "embargo_reason": "",
+  "embargo_options": [],
+  "id": 19809052,
+  "title": "Strong ground motion datasets of the Mw7.8 2015 Gorkha earthquake aftershocks obtained at the seismograph array in the Kathmandu Valley, Nepal",
+  "doi": "10.6084/m9.figshare.19809052.v2",
+  "handle": "",
+  "url": "https://api.figshare.com/v2/articles/19809052",
+  "published_date": "2022-08-19T07:32:29Z",
+  "thumb": "",
+  "defined_type": 3,
+  "defined_type_name": "dataset",
+  "group_id": null,
+  "url_private_api": "https://api.figshare.com/v2/account/articles/19809052",
+  "url_public_api": "https://api.figshare.com/v2/articles/19809052",
+  "url_private_html": "https://figshare.com/account/articles/19809052",
+  "url_public_html": "https://figshare.com/articles/dataset/Strong_ground_motion_datasets_of_the_Mw7_8_2015_Gorkha_earthquake_aftershocks_obtained_at_the_seismograph_array_in_the_Kathmandu_Valley_Nepal/19809052",
+  "timeline": {},
+  "resource_title": null,
+  "resource_doi": null
+}

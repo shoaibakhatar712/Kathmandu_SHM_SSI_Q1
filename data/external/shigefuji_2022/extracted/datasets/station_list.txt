@@ -1,0 +1,9 @@
+No.	Station code	Latitude(deg.)	Longitude(deg.)	Location
+1	KTP	27.68216	85.27259	Kirtipur Municipality Office, Kirtipur
+2	TVU	27.68179	85.28825	Central Department of Geology, Tribhuvan University, Kirtipur
+3	PTN	27.68150	85.31896	Pulchowk Campus, Institute of Engineering, Tribhuvan University, Lalitpur
+4	THM	27.68130	85.37705	University Grants Commission Office, Sanothimi, Bhaktapur
+5	BKT	27.67367	85.42392	Bhaktapur
+6	RNB	27.65662	85.31328	Ranibu, Lalitpur
+7	PPR	27.72795	85.32345	Panipokhari, Kathmandu
+8	KPN	27.73083	85.35088	Kapan, Kathmandu

@@ -69,6 +69,11 @@ FIG_SPECS: dict[str, tuple[Path, str, str]] = {
         "Figure 5.",
         "*(a)* Multi-site period compatibility map linking building modes ($T_{\\mathrm{bldg}}$), shallow local soil peaks, deep-basin ambient $f_0$, and 1D EQL-softened periods across Gorkha demand bands (KTP 0.26 s, TVU E 0.70 s, PTN E / TVU N 1.36–1.45 s, and THM/basin 3.0–5.0 s). *(b)* Quantified resonance ratio $R_T = T_{\\mathrm{bldg}}/T_{\\mathrm{site}}$ bar matrix isolating Downtown 14F Mode 1 / DT_Point4_FF ($R_T = 0.722$) as the sole Moderate Proximity pairing.",
     ),
+    "Fig6": (
+        FIG_DIR / "Fig6_19Event_Basin_SSR_Nonlinearity_Duration.png",
+        "Figure 6.",
+        "Multi-event validation across 19 Gorkha-sequence earthquakes (1 mainshock + 18 aftershocks, Shigefuji et al. [31]; 108 uniformly Mitutoyo-deconvolved 3C records). *(a)* Basin-to-rock `SSR(T) = PSA/PSA_KTP` median and 16–84% band at TVU, PTN, and THM (dashed = $M_w$ 7.8 Gorkha). *(b)* Normalized spectral shape $S(T) = \\mathrm{PSA}(T)/\\mathrm{PSA}(1.0\\ \\mathrm{s})$ medians and 16–84% bands versus NBC 105:2020 and EC8 Type 1 Soil D. *(c)* Empirical soil nonlinearity `SSR_strong / SSR_weak` for $M_w$ 7.3 Dolakha and $M_w$ 7.8 Gorkha relative to weak aftershocks (`KTP PGA_GM < 10 cm/s²`, $n = 11$). *(d)* Significant duration $D_{5\\text{–}95}$ stretching across all seven basin stations relative to rock reference KTP (5.9x outlier = local `201504250653` $m_b$ 5.0 burst).",
+    ),
 }
 
 GREEK_AND_SYMBOLS = {
