@@ -1,6 +1,6 @@
 {
-  "source": "OpenAmp v1.0 (Zhu et al., 2025, doi:10.25398/rd.northumbria.29649008, CC BY 4.0)",
-  "taper": "tukey(alpha=0.05)",
+  "source": "OpenAmp v1.0 (Figshare 29649008 v1, modified 2026-02-04, CC BY 4.0; includes kappa_0_ave, hv_std, I_1D3D, cs)",
+  "windowing": "primary event window (STA/LTA + secondary-aftershock cut, max 100 s) + linear detrend + tukey(alpha=0.05)",
   "freqs_hz": [
     0.16,
     0.18,
@@ -44,6 +44,20 @@
     -0.054702,
     -0.423069
   ],
+  "M1_site_cluster_ci95_lo": [
+    0.261496,
+    -0.18062,
+    -0.083379,
+    -0.064396,
+    -0.439565
+  ],
+  "M1_site_cluster_ci95_hi": [
+    0.286008,
+    -0.145328,
+    -0.061609,
+    -0.045534,
+    -0.404622
+  ],
   "M2_formula": "log10(c) = b0 + b1*x + b2*x^2 + b3*x^3 + b4*log10(f0) + b5*I_1D3D + b6*log10(cs) + b7*x*I_1D3D",
   "M2_coefficients": [
     0.146896,
@@ -54,6 +68,19 @@
     0.302805,
     -0.072178,
     -0.170496
+  ],
+  "M3_formula": "M2 + b8*hv_std + b9*kappa_0_ave",
+  "M3_coefficients": [
+    0.130009,
+    -0.057752,
+    -0.063702,
+    -0.058819,
+    -0.351866,
+    0.337459,
+    -0.047446,
+    -0.173552,
+    -0.036435,
+    0.194255
   ],
   "lopo_spatial_cv": {
     "M1": {
@@ -89,23 +116,48 @@
       "deep_rmse_reduction_pct": 35.97,
       "bias_log10_raw_deep": -0.2607,
       "bias_log10_cv_deep": -0.0476
+    },
+    "M3": {
+      "model": "M3_physics_kappa_hvstd",
+      "n_pairs": 39171,
+      "n_sites": 1187,
+      "n_prefectures": 61,
+      "rmse_log10_raw_hvsr": 0.2933,
+      "rmse_log10_lopo_cv": 0.2304,
+      "rmse_reduction_pct": 21.47,
+      "r2_log_c_lopo_cv": 0.3304,
+      "r2_log_A_raw_hvsr": 0.3017,
+      "r2_log_A_lopo_cv": 0.5694,
+      "deep_rmse_raw": 0.4161,
+      "deep_rmse_lopo_cv": 0.2554,
+      "deep_rmse_reduction_pct": 38.62,
+      "bias_log10_raw_deep": -0.2752,
+      "bias_log10_cv_deep": -0.0467
     }
   },
-  "baseline_comparison_weak_7sites": {
-    "mean_red_jp_constant_pct": 12.2,
-    "jp_constant_ci95": [
-      11.5,
-      12.3
+  "baseline_and_uncertainty_summary": {
+    "mean_red_jp_constant_pct": 12.3,
+    "jp_constant_ci95_paired7": [
+      11.2,
+      12.5
     ],
-    "mean_red_jp_freq_mean_pct": 23.2,
-    "jp_freq_mean_ci95": [
-      21.9,
-      23.8
+    "mean_red_jp_freq_mean_pct": 23.5,
+    "jp_freq_mean_ci95_paired7": [
+      20.7,
+      24.7
     ],
-    "mean_red_M1_law_pct": 45.1,
-    "M1_law_ci95": [
-      42.1,
-      46.1
-    ]
+    "mean_red_M1_law_pct": 45.5,
+    "M1_law_ci95_paired7_coef_prop": [
+      38.6,
+      47.8
+    ],
+    "M1_law_ci95_paired3_n11_coef_prop": [
+      43.7,
+      49.0
+    ],
+    "conformal_95_all_hw_log10": 0.4919,
+    "conformal_95_deep_hw_log10": 0.5301,
+    "conformal_ktm_mean_cov_all_pct": 95.1,
+    "conformal_ktm_mean_cov_deep_pct": 97.3
   }
 }

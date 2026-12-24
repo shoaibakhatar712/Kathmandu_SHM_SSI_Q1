@@ -30,6 +30,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from scipy.signal import detrend
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 RAW_MAIN = BASE_DIR / "data" / "raw_selected" / "Report2015"
@@ -80,9 +81,95 @@ def load_shigefuji_txt(path: Path) -> tuple[np.ndarray, float]:
     return np.asarray(rows, dtype=np.float64), fs
 
 
+def extract_primary_event_window(
+    acc_n: np.ndarray,
+    acc_e: np.ndarray,
+    acc_z: np.ndarray | None,
+    dt: float,
+    max_post_s: float = 100.0,
+) -> dict:
+    """
+    Baseline-detrend 3C record, compute pre-event SNR, detect primary P/S onset via
+    STA/LTA (1 s / 10 s), and cut trailing secondary-aftershock contamination if a
+    later 5 s RMS burst exceeds 4x the post-peak quiet trough and 10% of peak RMS.
+    """
+    n_det = detrend(acc_n - np.mean(acc_n), type="linear")
+    e_det = detrend(acc_e - np.mean(acc_e), type="linear")
+    z_det = detrend(acc_z - np.mean(acc_z), type="linear") if acc_z is not None else np.zeros_like(n_det)
+    vec = np.sqrt(n_det**2 + e_det**2 + z_det**2)
+    n = len(vec)
+    fs = 1.0 / dt
+
+    # 1 s moving RMS envelope
+    w_s = max(1, int(round(1.0 * fs)))
+    cs = np.concatenate([[0.0], np.cumsum(vec**2)])
+    rms1 = np.sqrt(np.maximum((cs[w_s:] - cs[:-w_s]) / w_s, 0.0))
+
+    # Pre-event noise from first 5 s (or quietest 5 s if record starts during shaking)
+    w_5 = max(1, int(round(5.0 * fs)))
+    rms5 = np.sqrt(np.maximum((cs[w_5:] - cs[:-w_5]) / w_5, 0.0))
+    noise_pre5 = float(rms5[0])
+    noise_floor = float(np.percentile(rms5, 10))
+    pk_vec = float(np.max(vec))
+    i_pk = int(np.argmax(vec))
+    snr_pre = pk_vec / max(noise_pre5, 1e-12)
+
+    # Onset: first 1 s RMS reaching max(4 * noise_floor, 5% of peak 1 s RMS) before peak
+    pk_rms1 = float(np.max(rms1))
+    thr_on = max(4.0 * noise_floor, 0.05 * pk_rms1)
+    hits_on = np.where(rms1[: max(1, min(i_pk, len(rms1)))] >= thr_on)[0]
+    i_trig = int(hits_on[0]) if len(hits_on) > 0 else 0
+    i_start = max(0, i_trig - int(round(5.0 * fs)))
+
+    # Secondary-event contamination check after primary peak + 20 s
+    pk_rms5 = float(np.max(rms5))
+    i_pk5 = int(np.argmax(rms5))
+    search_start = min(len(rms5), i_pk5 + int(round(20.0 * fs)))
+    search_end = max(search_start, len(rms5) - int(round(10.0 * fs)))
+    multi_flagged = False
+    i_end_cut = n
+    if search_end - search_start > int(round(15.0 * fs)):
+        # Scan for quietest 5 s trough followed by a renewed 5 s burst
+        seg = rms5[search_start:search_end]
+        # Walk forward tracking running min trough
+        run_min = seg[0]
+        run_min_idx = search_start
+        for k in range(1, len(seg)):
+            if seg[k] < run_min:
+                run_min = seg[k]
+                run_min_idx = search_start + k
+            elif seg[k] >= max(4.0 * run_min, 0.10 * pk_rms5):
+                # Require peak at least 15 s after trough to avoid coda ripples
+                if (search_start + k) - run_min_idx >= int(round(5.0 * fs)):
+                    multi_flagged = True
+                    i_end_cut = min(n, run_min_idx + w_5 // 2)
+                    break
+
+    i_end = min(i_end_cut, i_start + int(round(max_post_s * fs)), n)
+    if i_end - i_start < int(round(10.0 * fs)):
+        i_start, i_end = 0, n
+
+    return {
+        "n_win": n_det[i_start:i_end],
+        "e_win": e_det[i_start:i_end],
+        "z_win": z_det[i_start:i_end] if acc_z is not None else None,
+        "n_det": n_det,
+        "e_det": e_det,
+        "i_start": i_start,
+        "i_end": i_end,
+        "i_end_nomulti": i_end_cut,
+        "win_start_s": round(i_start * dt, 2),
+        "win_end_s": round(i_end * dt, 2),
+        "win_dur_s": round((i_end - i_start) * dt, 2),
+        "snr_pre": round(snr_pre, 2),
+        "multi_event_flagged": multi_flagged,
+    }
+
+
 def arias_and_d595(acc_cm_s2: np.ndarray, dt: float) -> tuple[float, float]:
-    """Arias intensity [m/s] and significant duration D5-95 [s]."""
-    a_ms2 = acc_cm_s2 / 100.0
+    """Arias intensity [m/s] and significant duration D5-95 [s] on baseline-detrended window."""
+    x = detrend(acc_cm_s2 - np.mean(acc_cm_s2), type="linear")
+    a_ms2 = x / 100.0
     cum = np.cumsum(a_ms2**2) * dt
     total = float(cum[-1])
     if total <= 0.0:
@@ -148,6 +235,7 @@ def main() -> None:
     print(f"Loaded {len(events)} events (1 mainshock + {len(events)-1} aftershocks).")
 
     records = []
+    sens_rows = []
     psa_store: dict[str, dict[str, np.ndarray]] = {}
     t_idx = {t: int(np.argmin(np.abs(T_GRID - t))) for t in ANCHOR_T}
     for t, idx in t_idx.items():
@@ -172,16 +260,31 @@ def main() -> None:
             dt = 1.0 / fs
             acc_n = correct_mitutoyo(arr[:, 1], dt)
             acc_e = correct_mitutoyo(arr[:, 2], dt)
+            acc_z = correct_mitutoyo(arr[:, 3], dt)
+
+            win = extract_primary_event_window(acc_n, acc_e, acc_z, dt, max_post_s=100.0)
+            wn, we = win["n_win"], win["e_win"]
 
             pga_n = float(np.max(np.abs(acc_n)))
             pga_e = float(np.max(np.abs(acc_e)))
             pga_gm = float(np.sqrt(pga_n * pga_e))
-            pgv_gm = float(np.sqrt(pgv_from_acc(acc_n, dt) * pgv_from_acc(acc_e, dt)))
-            ia_n, d_n = arias_and_d595(acc_n, dt)
-            ia_e, d_e = arias_and_d595(acc_e, dt)
+            pgv_gm = float(np.sqrt(pgv_from_acc(wn, dt) * pgv_from_acc(we, dt)))
+            ia_n, d_n = arias_and_d595(wn, dt)
+            ia_e, d_e = arias_and_d595(we, dt)
+            _, d_fn = arias_and_d595(acc_n, dt)
+            _, d_fe = arias_and_d595(acc_e, dt)
 
-            psa_n = calc_psa(acc_n, dt, T_GRID, zeta=0.05)
-            psa_e = calc_psa(acc_e, dt, T_GRID, zeta=0.05)
+            # Window-length sensitivity for D5-95 (60, 80, 100, 120 s vs full record)
+            s_entry = {"event_id": eid, "station": st, "multi_event_flagged": win["multi_event_flagged"], "d595_full_s": round(0.5 * (d_fn + d_fe), 2)}
+            for wlen in [60, 80, 100, 120]:
+                i_hi = min(win["i_end_nomulti"], win["i_start"] + int(round(wlen * fs)), len(arr))
+                _, dn_w = arias_and_d595(win["n_det"][win["i_start"]:i_hi], dt)
+                _, de_w = arias_and_d595(win["e_det"][win["i_start"]:i_hi], dt)
+                s_entry[f"d595_{wlen}s"] = round(0.5 * (dn_w + de_w), 2)
+            sens_rows.append(s_entry)
+
+            psa_n = calc_psa(wn, dt, T_GRID, zeta=0.05)
+            psa_e = calc_psa(we, dt, T_GRID, zeta=0.05)
             psa_gm = np.sqrt(np.maximum(psa_n, 1e-12) * np.maximum(psa_e, 1e-12))
             psa_store[eid][st] = psa_gm
 
@@ -194,6 +297,11 @@ def main() -> None:
                 "is_mainshock": ev["is_mainshock"],
                 "station": st,
                 "duration_rec_s": round(len(arr) * dt, 1),
+                "win_start_s": win["win_start_s"],
+                "win_end_s": win["win_end_s"],
+                "win_dur_s": win["win_dur_s"],
+                "snr_pre": win["snr_pre"],
+                "multi_event_flagged": win["multi_event_flagged"],
                 "pga_n_cm_s2": round(pga_n, 3),
                 "pga_e_cm_s2": round(pga_e, 3),
                 "pga_gm_cm_s2": round(pga_gm, 3),
@@ -202,6 +310,7 @@ def main() -> None:
                 "d595_n_s": round(d_n, 2),
                 "d595_e_s": round(d_e, 2),
                 "d595_mean_s": round(0.5 * (d_n + d_e), 2),
+                "d595_full_s": round(0.5 * (d_fn + d_fe), 2),
                 "psa_peak_cm_s2": round(float(np.max(psa_gm)), 3),
                 "T_peak_s": round(float(T_GRID[int(np.argmax(psa_gm))]), 2),
             }
@@ -242,7 +351,49 @@ def main() -> None:
 
     df["intensity_bin"] = df.apply(bin_intensity, axis=1)
     df.to_csv(TAB_DIR / "multievent_19eq_records.csv", index=False)
+    df_sens = pd.DataFrame(sens_rows)
+    ktp_sens = df_sens[df_sens["station"] == "KTP"].set_index("event_id")
+    for col in ["d595_60s", "d595_80s", "d595_100s", "d595_120s", "d595_full_s"]:
+        df_sens[f"ratio_{col[5:]}"] = (df_sens[col] / df_sens["event_id"].map(ktp_sens[col])).round(3)
+    df_sens.to_csv(TAB_DIR / "event_window_d595_sensitivity.csv", index=False)
+
     print(f"Saved {len(df)} records to tables/multievent_19eq_records.csv")
+    print(f"Multi-event contaminated records flagged & trimmed: {int(df['multi_event_flagged'].sum())} / {len(df)}")
+    if df["multi_event_flagged"].any():
+        print(df[df["multi_event_flagged"]][["event_id", "mag_str", "station", "win_start_s", "win_end_s", "d595_full_s", "d595_mean_s"]].to_string(index=False))
+
+    # Paired event-block bootstrap (10,000 shared-event draws across stations!)
+    rng = np.random.default_rng(20261224)
+    n_boot = 10000
+    piv_dur = df.pivot(index="event_id", columns="station", values="d595_ratio_vs_ktp")
+    core_events = piv_dur[["TVU", "PTN", "THM"]].dropna().index.to_numpy()
+    ext_events = piv_dur[BASIN_STATIONS].dropna().index.to_numpy()
+    idx_core = rng.integers(0, len(core_events), size=(n_boot, len(core_events)))
+    idx_ext = rng.integers(0, len(ext_events), size=(n_boot, len(ext_events)))
+    dur_rows = []
+    for st in ["TVU", "PTN", "THM", "BKT", "PPR", "RNB", "KPN"]:
+        if st in ["TVU", "PTN", "THM"]:
+            vals = piv_dur.loc[core_events, st].to_numpy(dtype=float)
+            b_meds = np.median(vals[idx_core], axis=1)
+        else:
+            vals = piv_dur.loc[ext_events, st].to_numpy(dtype=float)
+            b_meds = np.median(vals[idx_ext], axis=1)
+        lo, hi = np.percentile(b_meds, [2.5, 97.5])
+        dur_rows.append({
+            "station": st,
+            "n_events": int(len(vals)),
+            "bootstrap_mode": "paired_event_block_19" if st in ["TVU", "PTN", "THM"] else "paired_event_block_8",
+            "median_ratio_vs_ktp": round(float(np.median(vals)), 3),
+            "ci95_lo": round(float(lo), 3),
+            "ci95_hi": round(float(hi), 3),
+            "includes_1.0": bool(lo <= 1.0 <= hi),
+        })
+    df_dur = pd.DataFrame(dur_rows)
+    df_dur.to_csv(TAB_DIR / "duration_ratio_bootstrap_cis.csv", index=False)
+    print("\n=== PAIRED EVENT-BLOCK BOOTSTRAP DURATION RATIOS (PRIMARY WINDOW) ===")
+    print(df_dur.to_string(index=False))
+    print("\n=== WINDOW-LENGTH SENSITIVITY (MEDIAN RATIO VS KTP) ===")
+    print(df_sens[df_sens["station"].isin(["TVU", "PTN", "THM"])].groupby("station")[["ratio_60s", "ratio_80s", "ratio_100s", "ratio_120s", "ratio_full_s"]].median().round(3).to_string())
     print("\n=== KTP INTENSITY BINS (EVENTS) ===")
     print(df[df["station"] == "KTP"][["event_id", "mag_str", "pga_gm_cm_s2", "d595_mean_s", "intensity_bin"]].to_string(index=False))
 
@@ -409,8 +560,9 @@ def main() -> None:
         patch.set_facecolor(colors.get(st, "#64748b"))
         patch.set_alpha(0.35)
     ax.axhline(1.0, color="#111827", ls=":", lw=1.0)
+    max_dr = float(df["d595_ratio_vs_ktp"].max())
     ax.set_ylabel("Duration Ratio  D5–95(basin) / D5–95(KTP)")
-    ax.set_title("(d) Duration Stretching (n=19 TVU/PTN/THM; n=8 others; 5.9×=local mb 5.0)")
+    ax.set_title(f"(d) Primary-Window Duration Ratio (max={max_dr:.1f}×; n=19 core, n=8 ext.)")
     ax.grid(axis="y", alpha=0.25)
 
     plt.tight_layout(pad=1.4)

@@ -1,11 +1,12 @@
 """
-Step 5: Compile Publication-Grade Elsevier Q1 Deliverables for Kathmandu_SHM_SSI_Q1.
+Step 5 (RUN LAST — after scripts 01–04 and 06–09): Compile Publication-Grade
+Elsevier Q1 Deliverables for Kathmandu_SHM_SSI_Q1.
 
 Reads verified:
   - 05_Final_Paper/Revised_Manuscript_Final.md (with inline [[FIGURE:FigX]] markers)
   - 05_Final_Paper/Supplementary_Information.md
   - 05_Final_Paper/Cover_Letter_to_Editor_SDEE.md
-  - figures/Fig1..Fig5.png (300 dpi)
+  - figures/Fig1..Fig9.png (300 dpi)
 
 Generates:
   - 05_Final_Paper/Full_Q1_Publishable_Manuscript.docx & .pdf (Word COM)
@@ -72,7 +73,7 @@ FIG_SPECS: dict[str, tuple[Path, str, str]] = {
     "Fig6": (
         FIG_DIR / "Fig6_19Event_Basin_SSR_Nonlinearity_Duration.png",
         "Figure 6.",
-        "Multi-event validation across 19 Gorkha-sequence earthquakes (1 mainshock + 18 aftershocks, Shigefuji et al. [31]; 108 uniformly Mitutoyo-deconvolved 3C records). *(a)* Basin-to-rock `SSR(T) = PSA/PSA_KTP` median and 16–84% band at TVU, PTN, and THM (dashed = $M_w$ 7.8 Gorkha). *(b)* Normalized spectral shape $S(T) = \\mathrm{PSA}(T)/\\mathrm{PSA}(1.0\\ \\mathrm{s})$ medians and 16–84% bands versus NBC 105:2020 and EC8 Type 1 Soil D. *(c)* Empirical soil nonlinearity `SSR_strong / SSR_weak` for $M_w$ 7.3 Dolakha and $M_w$ 7.8 Gorkha relative to weak aftershocks (`KTP PGA_GM < 10 cm/s²`, $n = 11$). *(d)* Significant duration $D_{5\\text{–}95}$ stretching across all seven basin stations relative to rock reference KTP (5.9x outlier = local `201504250653` $m_b$ 5.0 burst).",
+        "Multi-event validation across 19 Gorkha-sequence earthquakes (1 mainshock + 18 aftershocks, Shigefuji et al. [31]; 108 baseline-detrended primary-window 3C records, 10 multi-event traces trimmed). *(a)* Basin-to-rock `SSR(T) = PSA/PSA_KTP` median and 16–84% band at TVU, PTN, and THM (dashed = $M_w$ 7.8 Gorkha). *(b)* Normalized spectral shape $S(T) = \\mathrm{PSA}(T)/\\mathrm{PSA}(1.0\\ \\mathrm{s})$ medians and 16–84% bands versus NBC 105:2020 and EC8 Type 1 Soil D. *(c)* Empirical soil nonlinearity `SSR_strong / SSR_weak` for $M_w$ 7.3 Dolakha and $M_w$ 7.8 Gorkha relative to weak aftershocks (`KTP PGA_GM < 10 cm/s²`, $n = 11$). *(d)* Primary-window significant duration $D_{5\\text{–}95}$ per-event ratios relative to KTP (outlier = local `201504250653` $m_b$ 5.0 burst).",
     ),
     "Fig7": (
         FIG_DIR / "Fig7_19Event_EQL_Validation_and_Vs_Sensitivity.png",
@@ -82,7 +83,7 @@ FIG_SPECS: dict[str, tuple[Path, str, str]] = {
     "Fig8": (
         FIG_DIR / "Fig8_Global_OpenAmp_HVSR_Law_and_Kathmandu_Transfer.png",
         "Figure 8.",
-        "Cross-basin HVSR-to-amplification benchmark (`OpenAmp v1.0`, 1,742 K-NET/KiK-net sites, CC BY 4.0; Zhu et al. [32, 33]) and blind zero-tuning transfer to Kathmandu Valley (5% Tukey cosine taper). *(a)* Global ratio $c(f) = A_{\\mathrm{GIT}}(f)/\\mathrm{HVSR}(f)$ stratified by $f_0$, rising to 2.0–3.7x at deep-basin sites ($f_0 \\le 0.50$ Hz, $n = 96$). *(b)* 1D-like ($I_{\\mathrm{1D3D}} \\le 0.30$) versus 2D/3D-like ($I_{\\mathrm{1D3D}} \\ge 0.50$) envelopes overlaid with Kathmandu weak-event $c_{\\mathrm{obs}}$. *(c)* Blind zero-tuning prediction $c_{\\mathrm{M1}}(f, f_0)\\cdot\\mathrm{HVSR}(f)$ vs. observed Fourier `FAS/KTP` at TVU and THM. *(d)* Out-of-country RMSE reduction (**34.0–52.3%**, mean **45.1%**) across all seven Kathmandu basin stations.",
+        "Cross-basin HVSR-to-amplification benchmark (`OpenAmp v1.0`, 1,742 K-NET/KiK-net sites, CC BY 4.0; Zhu et al. [32, 33]) and blind zero-tuning transfer to Kathmandu Valley (primary event windows + 5% Tukey cosine taper). *(a)* Global ratio $c(f) = A_{\\mathrm{GIT}}(f)/\\mathrm{HVSR}(f)$ stratified by $f_0$, rising to 2.0–3.7x at deep-basin sites ($f_0 \\le 0.50$ Hz, $n = 96$). *(b)* 1D-like ($I_{\\mathrm{1D3D}} \\le 0.30$) versus 2D/3D-like ($I_{\\mathrm{1D3D}} \\ge 0.50$) envelopes overlaid with Kathmandu weak-event $c_{\\mathrm{obs}}$. *(c)* Blind zero-tuning prediction $c_{\\mathrm{M1}}(f, f_0)\\cdot\\mathrm{HVSR}(f)$ vs. observed Fourier `FAS/KTP` at TVU and THM. *(d)* Out-of-country RMSE reduction (**35.2–52.6%**; paired 7-site mean **44.0% [38.6–47.8%]**) across all seven Kathmandu basin stations.",
     ),
     "Fig9": (
         FIG_DIR / "Fig9_Bijukchhen2017_Station_EQL_vs_Observed.png",
@@ -906,6 +907,25 @@ def build_elsarticle_tex(md_path: Path, tex_path: Path) -> None:
         body_tex.append(md_to_tex_inline(ln) + "\n")
         idx += 1
 
+    # Parse authors, affiliation, and email directly from Revised_Manuscript_Final.md header (no hardcoded placeholders!)
+    m_auth = re.search(r"\*\*Authors:\*\*\s*(.+)", raw)
+    m_aff = re.search(r"\*\*Affiliation:\*\*\s*(.+)", raw)
+    m_mail = re.search(r"\*\*Corresponding Author:\*\*\s*(.+)", raw)
+    auth_raw = m_auth.group(1).strip() if m_auth else "[AUTHOR_LIST]"
+    aff_raw = m_aff.group(1).strip() if m_aff else "[AFFILIATION]"
+    mail_raw = m_mail.group(1).strip() if m_mail else "[EMAIL]"
+    tex_authors = []
+    for a_i, a_name in enumerate(x.strip() for x in auth_raw.split(",") if x.strip()):
+        is_cor = a_name.endswith("*")
+        clean = a_name.rstrip("*").strip()
+        if is_cor:
+            tex_authors.append(rf"\author[inst1]{{{md_to_tex_inline(clean)}\corref{{cor1}}}}")
+            tex_authors.append(rf"\ead{{{mail_raw}}}")
+        else:
+            tex_authors.append(rf"\author[inst1]{{{md_to_tex_inline(clean)}}}")
+    if not tex_authors:
+        tex_authors = [r"\author[inst1]{[AUTHOR_LIST]}"]
+
     tex = [
         r"\documentclass[preprint,12pt,number]{elsarticle}",
         r"\usepackage[utf8]{inputenc}",
@@ -915,11 +935,9 @@ def build_elsarticle_tex(md_path: Path, tex_path: Path) -> None:
         r"\begin{document}",
         r"\begin{frontmatter}",
         rf"\title{{{md_to_tex_inline(title)}}}",
-        r"\author[inst1]{Author One\corref{cor1}}",
-        r"\ead{corresponding.author@example.edu}",
-        r"\author[inst1]{Author Two}",
+    ] + tex_authors + [
         r"\cortext[cor1]{Corresponding author.}",
-        r"\affiliation[inst1]{organization={Department of Civil and Earthquake Engineering}, city={Kathmandu}, country={Nepal}}",
+        rf"\affiliation[inst1]{{organization={{{md_to_tex_inline(aff_raw)}}}}}",
         r"",
         r"\begin{highlights}",
     ]
@@ -938,11 +956,18 @@ def build_elsarticle_tex(md_path: Path, tex_path: Path) -> None:
         r"\end{frontmatter}",
         r"\linenumbers",
         r"",
-    ] + body_tex + [
-        r"\begin{thebibliography}{30}",
+    ] + body_tex
+    ref_lines = [
+        rline.strip()
+        for rline in refs_part.splitlines()
+        if re.match(r"^(\d+)\.\s+(.*)$", rline.strip())
     ]
-    for rline in refs_part.splitlines():
-        m = re.match(r"^(\d+)\.\s+(.*)$", rline.strip())
+    bib_width = "99" if len(ref_lines) >= 10 else "9"
+    tex += [
+        rf"\begin{{thebibliography}}{{{bib_width}}}",
+    ]
+    for rline in ref_lines:
+        m = re.match(r"^(\d+)\.\s+(.*)$", rline)
         if m:
             tex.append(rf"\bibitem{{ref{m.group(1)}}} {md_to_tex_inline(m.group(2))}")
     tex += [r"\end{thebibliography}", r"\end{document}"]

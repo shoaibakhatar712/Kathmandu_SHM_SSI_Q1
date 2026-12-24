@@ -1,3 +1,5 @@
+> **Synced Snapshot (`2026-12-24`, post-review):** Reflects full pipeline `01–04 → 06–09 → 05 LAST`, **12 tables**, **9 figures (`Fig1–Fig9`)**, **Tables S1–S8**, **27 CSVs**, **37 references**, primary-windowed multi-event analysis (10/108 traces trimmed), `pyStrata` VD91 curves, 5% Tukey taper, `M1/M2/M3` (`R² = 0.532 / 0.554 / 0.569`), paired event-block + site-cluster bootstrap (`44.0% [38.6–47.8%]`), conformal 95% PI (`±0.492 dex`, **95.0%** blind Kathmandu coverage), and `Bijukchhen et al. (2017)` station 1D verification (`Fig9`, `Table 12`).
+
 # Graph Report - Kathmandu_SHM_SSI_Q1  (2026-12-24)
 
 ## Corpus Check
@@ -23,7 +25,7 @@
 2. `main()` - 12 edges
 3. `main()` - 11 edges
 4. `main()` - 10 edges
-5. `Revised_Manuscript_Final.md (11,741 words, 11 tables, 33 refs)` - 10 edges
+5. `Revised_Manuscript_Final.md (11,741 words, 11 tables, 37 refs)` - 10 edges
 6. `Full_Q1_Publishable_Manuscript.{pdf,docx,tex}` - 9 edges
 7. `compute_hvsr_with_azimuth()` - 7 edges
 8. `run_equivalent_linear_1d()` - 7 edges
@@ -53,7 +55,7 @@ Nodes (48): Survey2015 Tromino Archive (70 entries, 16/32-bit, 128 Hz), Survey20
 
 ### Community 1 - "19-Event Aftershock Analysis"
 Cohesion: 0.10
-Nodes (33): 01_Deep_Research..04_Peer_Review & 06_Process_Record, Revised_Manuscript_Final.md (11,741 words, 11 tables, 33 refs), Full_Q1_Publishable_Manuscript.{pdf,docx,tex}, README.md & llms.txt (Full Repo Guide & AI-Agent Index), Supplementary_Information.{md,docx,pdf} (Tables S1-S7), Fig1: Study Context & Sensor Calibration (1 vs 4.5 Hz, GRILLA31 fit), Fig2: Downtown 14F OMA, Polarization & Unsigned Mode Shapes, Fig3: TimeCollege 7F, Apeiron 2F & Multi-Estimator Damping (+25 more)
+Nodes (33): 01_Deep_Research..04_Peer_Review & 06_Process_Record, Revised_Manuscript_Final.md (11,741 words, 11 tables, 37 refs), Full_Q1_Publishable_Manuscript.{pdf,docx,tex}, README.md & llms.txt (Full Repo Guide & AI-Agent Index), Supplementary_Information.{md,docx,pdf} (Tables S1-S8), Fig1: Study Context & Sensor Calibration (1 vs 4.5 Hz, GRILLA31 fit), Fig2: Downtown 14F OMA, Polarization & Unsigned Mode Shapes, Fig3: TimeCollege 7F, Apeiron 2F & Multi-Estimator Damping (+25 more)
 
 ### Community 2 - "Manuscript & Compilation Pipeline"
 Cohesion: 0.14
@@ -73,7 +75,7 @@ Nodes (23): audit_report2015(), bcd_to_int(), compute_overlaps(), decode_datacub
 
 ### Community 6 - "OpenAmp Cross-Basin Law"
 Cohesion: 0.20
-Nodes (15): OpenAmp v1.0 (Zhu et al. 2025, 1,742 K-NET/KiK-net sites, CC BY 4.0), Fig8: OpenAmp 1,742-Site HVSR Law & Blind Kathmandu Transfer, Finding: OpenAmp M1 law raises R2(log10 A) 0.297->0.532 & cuts blind Kathmandu RMSE 32.4-48.3% (weak) / 32.2-50.3% (all 19), compute_fas_33(), design_matrix(), fit_ols(), ko_eval_at_freqs(), main() (+7 more)
+Nodes (15): OpenAmp v1.0 (Zhu et al. 2025, 1,742 K-NET/KiK-net sites, CC BY 4.0), Fig8: OpenAmp 1,742-Site HVSR Law & Blind Kathmandu Transfer, Finding: OpenAmp M1 law raises R2(log10 A) 0.297->0.532 (M3: 0.569) & cuts blind Kathmandu RMSE 35.2-52.6% (weak; paired+refit 44.0% [38.6-47.8%]) / 35.7-54.7% (all 19), compute_fas_33(), design_matrix(), fit_ols(), ko_eval_at_freqs(), main() (+7 more)
 
 ## Knowledge Gaps
 - **5 isolated node(s):** `OpenAmp v1.0 (Zhu et al. 2025, 1,742 K-NET/KiK-net sites, CC BY 4.0)`, `Subsoil profiles & SAFER/GEO-591 stratigraphy (RATNA/BH2, DTPalace, MotherHood)`, `site_hvsr_peaks.csv (valley-wide f0 peaks)`, `Cover_Letter_to_Editor_SDEE.{md,docx,pdf}`, `01_Deep_Research..04_Peer_Review & 06_Process_Record`
@@ -82,7 +84,7 @@ Nodes (15): OpenAmp v1.0 (Zhu et al. 2025, 1,742 K-NET/KiK-net sites, CC BY 4.0)
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Revised_Manuscript_Final.md (11,741 words, 11 tables, 33 refs)` connect `19-Event Aftershock Analysis` to `Structural OMA & Damping`, `Manuscript & Compilation Pipeline`, `19-Event Aftershock Analysis`, `OpenAmp Cross-Basin Law`?**
+- **Why does `Revised_Manuscript_Final.md (11,741 words, 11 tables, 37 refs)` connect `19-Event Aftershock Analysis` to `Structural OMA & Damping`, `Manuscript & Compilation Pipeline`, `19-Event Aftershock Analysis`, `OpenAmp Cross-Basin Law`?**
   _High betweenness centrality (0.396) - this node is a cross-community bridge._
 - **Why does `Finding: Coupled Downtown 14F (0.98/1.03-1.10 Hz); ENBW floor 1.26-1.29%; gamma2<=0.124 unsigned shapes` connect `Structural OMA & Damping` to `19-Event Aftershock Analysis`?**
   _High betweenness centrality (0.299) - this node is a cross-community bridge._

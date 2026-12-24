@@ -1,0 +1,4 @@
+n_stations,n_shared_events,propagate_openamp_coef,m1_red_mean_pct,m1_red_ci95_lo,m1_red_ci95_hi,const_red_ci95_lo,const_red_ci95_hi,fmean_red_ci95_lo,fmean_red_ci95_hi,m1_rmse_ci95_lo,m1_rmse_ci95_hi,raw_rmse_ci95_lo,raw_rmse_ci95_hi
+7,6,True,44.0,38.6,47.8,11.2,12.5,20.7,24.7,0.2534,0.3131,0.4813,0.5219
+7,6,False,44.1,38.8,47.3,11.2,12.5,20.7,24.7,0.2545,0.3128,0.4813,0.5233
+3,11,True,46.4,43.7,49.0,10.2,10.9,21.7,23.9,0.265,0.309,0.5153,0.555

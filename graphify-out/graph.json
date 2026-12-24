@@ -2133,13 +2133,13 @@
       "norm_label": "01_deep_research..04_peer_review & 06_process_record"
     },
     {
-      "label": "Revised_Manuscript_Final.md (11,741 words, 11 tables, 33 refs)",
+      "label": "Revised_Manuscript_Final.md (11,741 words, 11 tables, 37 refs)",
       "file_type": "document",
       "source_file": "05_Final_Paper/Revised_Manuscript_Final.md",
       "id": "doc_ms_md",
       "community": 1,
       "community_name": "19-Event Aftershock Analysis",
-      "norm_label": "revised_manuscript_final.md (11,741 words, 11 tables, 33 refs)"
+      "norm_label": "revised_manuscript_final.md (11,741 words, 11 tables, 37 refs)"
     },
     {
       "label": "README.md & llms.txt (Full Repo Guide & AI-Agent Index)",
@@ -2160,7 +2160,7 @@
       "norm_label": "full_q1_publishable_manuscript.{pdf,docx,tex}"
     },
     {
-      "label": "Supplementary_Information.{md,docx,pdf} (Tables S1-S7)",
+      "label": "Supplementary_Information.{md,docx,pdf} (Tables S1-S8)",
       "file_type": "paper",
       "source_file": "05_Final_Paper/Supplementary_Information.md",
       "id": "doc_si",
@@ -2295,13 +2295,13 @@
       "norm_label": "fig8: openamp 1,742-site hvsr law & blind kathmandu transfer"
     },
     {
-      "label": "Finding: OpenAmp M1 law raises R2(log10 A) 0.297->0.532 & cuts blind Kathmandu RMSE 32.4-48.3% (weak) / 32.2-50.3% (all 19)",
+      "label": "Finding: OpenAmp M1 law raises R2(log10 A) 0.297->0.532 (M3: 0.569) & cuts blind Kathmandu RMSE 35.2-52.6% (weak; paired+refit 44.0% [38.6-47.8%]) / 35.7-54.7% (all 19)",
       "file_type": "concept",
       "source_file": "05_Final_Paper/Revised_Manuscript_Final.md",
       "id": "find_openamp",
       "community": 6,
       "community_name": "OpenAmp Cross-Basin Law",
-      "norm_label": "finding: openamp m1 law raises r2(log10 a) 0.297->0.532 & cuts blind kathmandu rmse 32.4-48.3% (weak) / 32.2-50.3% (all 19)"
+      "norm_label": "finding: openamp m1 law raises r2(log10 a) 0.297->0.532 & cuts blind kathmandu rmse 35.2-52.6% (weak; paired+refit 44.0% [38.6-47.8%]) / 35.7-54.7% (all 19)"
     },
     {
       "label": "openamp_kathmandu_blind_transfer.csv (7-site zero-tuned test)",
@@ -2329,6 +2329,36 @@
       "community": 6,
       "community_name": "OpenAmp Cross-Basin Law",
       "norm_label": "openamp_law_coefficients_and_cv.csv (67-prefecture lopo cv)"
+    },
+    {
+      "id": "script_09_bijukchhen",
+      "label": "scripts/09_bijukchhen_station_eql.py (114 EQL runs + linear Q=0.1Vs)",
+      "type": "script",
+      "community": 0
+    },
+    {
+      "id": "fig9_bijukchhen",
+      "label": "Fig9: Bijukchhen et al. (2017) Station 1D Linear & EQL vs Observed",
+      "type": "figure",
+      "community": 0
+    },
+    {
+      "id": "finding_bijukchhen",
+      "label": "Finding: 1D linear matches Mw7.8 THM 1.07x / PTN 1.15x (TVU 1.67-1.80x); EQL leaves B_bij(3s)=2.15-4.61",
+      "type": "finding",
+      "community": 0
+    },
+    {
+      "id": "finding_window_snr",
+      "label": "Fix: STA/LTA primary event windowing trims 10/108 multi-event traces; PTN D5-95 ratio 1.85x [1.47-2.20]",
+      "type": "finding",
+      "community": 2
+    },
+    {
+      "id": "finding_conformal_pi",
+      "label": "Finding: OpenAmp conformal 95% PI (\u00b10.492 dex) hits 95.0% blind Kathmandu coverage (97.3% deep); M3 R2=0.569",
+      "type": "finding",
+      "community": 5
     }
   ],
   "links": [
@@ -6699,6 +6729,31 @@
       "source": "tbl_vs20",
       "target": "find_eql_bias",
       "confidence_score": 1.0
+    },
+    {
+      "source": "script_09_bijukchhen",
+      "target": "doc_ms_md",
+      "relation": "supports_synced_manuscript"
+    },
+    {
+      "source": "fig9_bijukchhen",
+      "target": "doc_ms_md",
+      "relation": "supports_synced_manuscript"
+    },
+    {
+      "source": "finding_bijukchhen",
+      "target": "doc_ms_md",
+      "relation": "supports_synced_manuscript"
+    },
+    {
+      "source": "finding_window_snr",
+      "target": "doc_ms_md",
+      "relation": "supports_synced_manuscript"
+    },
+    {
+      "source": "finding_conformal_pi",
+      "target": "doc_ms_md",
+      "relation": "supports_synced_manuscript"
     }
   ],
   "hyperedges": [],

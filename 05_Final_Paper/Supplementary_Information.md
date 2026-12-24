@@ -135,14 +135,15 @@
 
 ---
 
-## Table S7: OpenAmp (1,742 Sites) Closed-Form Law Coefficients & Spatial CV (`openamp_law_coefficients_and_cv.csv`)
+## Table S7: OpenAmp v1.0 (1,742 Sites) Closed-Form Law Coefficients, Spatial CV & Uncertainty (`openamp_law_coefficients_and_cv.csv`)
 
 | Model | Predictors | Pairs / Sites / Prefectures | $R^2(\log_{10} A)$ Raw → LOPO CV | RMSE Raw → CV | Deep Basin ($f_0 \le 0.5$ Hz) RMSE Raw → CV | Deep Bias Raw → CV |
 |---|---|---|---|---|---|---|
 | `M1` | $[1, x, x^2, x^3, \log_{10} f_0]$ | 47,520 / 1,440 / 67 | 0.2966 → **0.5322** | 0.3057 → **0.2493** (−18.5%) | 0.4227 → **0.2715** (−35.8%) | −0.2699 → **−0.0435** |
 | `M2` | `M1` + $[I_{\mathrm{1D3D}}, \log_{10} c_s, x \cdot I_{\mathrm{1D3D}}]$ | 44,748 / 1,356 / 63 | 0.2895 → **0.5537** | 0.3033 → **0.2404** (−20.7%) | 0.4244 → **0.2717** (−36.0%) | −0.2607 → **−0.0476** |
+| `M3` | `M2` + $[hv_{\mathrm{std}}, \kappa_{0,\mathrm{ave}}]$ | 39,171 / 1,187 / 61 | 0.3017 → **0.5694** | 0.2933 → **0.2304** (−21.5%) | 0.4161 → **0.2554** (−38.6%) | −0.2752 → **−0.0467** |
 
-*Lookup, Baselines & Reuse:* Full 198-row `c(f) = A_GIT/HVSR` table is archived in `tables/openamp_global_cf_table.csv`, coefficients in `data/processed/openamp_law_summary.json`, 7-station blind Kathmandu transfer results (5% Tukey taper) in `tables/openamp_kathmandu_blind_transfer.csv`, and Japan-wide baseline comparison in `tables/openamp_baseline_comparison.csv` (`M1` weak 7-site mean RMSE reduction: **45.1% [42.1–46.1%]** vs. single Japan constant `c = 1.195`: **12.2% [11.5–12.3%]** and frequency-wise Japan mean: **23.2% [21.9–23.8%]**; `OpenAmp v1.0`, CC BY 4.0, Zhu et al. 2021, 2025).
+*Lookup, Paired Bootstrap & Conformal 95% PIs:* Full 198-row `c(f) = A_GIT/HVSR` table (`tables/openamp_global_cf_table.csv`), site-cluster bootstrap coefficient CIs (`data/processed/openamp_law_summary.json`), primary-window blind Kathmandu transfer (`tables/openamp_kathmandu_blind_transfer.csv`), baselines (`tables/openamp_baseline_comparison.csv`), paired event-block + site-cluster refit 95% CIs (`tables/openamp_uncertainty_summary.csv`: 7 shared sites `M1` **44.0% [38.6–47.8%]** vs. constant **[11.2–12.5%]** and freq-mean **[20.7–24.7%]**; 3 core sites `n=11` **46.4% [43.7–49.0%]**), and conformal 95% PI coverage (`tables/openamp_conformal_pi_coverage.csv`: `±0.4919 dex` all-site mean **95.0%**; `±0.5301 dex` deep-basin mean **97.3%**). Multi-event windowing sensitivity: `tables/event_window_d595_sensitivity.csv` (10/108 traces trimmed).
 
 ---
 
