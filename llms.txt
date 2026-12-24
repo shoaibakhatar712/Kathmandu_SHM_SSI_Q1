@@ -1,0 +1,66 @@
+# Kathmandu_SHM_SSI_Q1 — AI-Agent Manifest (llms.txt)
+
+> Deterministic SHM, sensor-bandwidth audit, 19-earthquake Kathmandu Basin validation, 1D EQL bias benchmark, and cross-basin OpenAmp v1.0 (1,742 sites) HVSR-to-amplification law with blind zero-tuning transfer to Kathmandu Valley.
+> Target journal: Soil Dynamics and Earthquake Engineering (Elsevier).
+> Latest commit family: Step 8 (OpenAmp cross-basin law) integrated into main manuscript (11,741 words, 224-word abstract, 11 tables, 8 figures, Tables S1-S7, 33 refs).
+
+## Quick Navigation (Read These First)
+- Manuscript (source of truth): `05_Final_Paper/Revised_Manuscript_Final.md`
+- Compiled submission package: `05_Final_Paper/Full_Q1_Publishable_Manuscript.{pdf,docx,tex}`
+- Supplementary info (Tables S1-S7): `05_Final_Paper/Supplementary_Information.md`
+- Cover letter: `05_Final_Paper/Cover_Letter_to_Editor_SDEE.md`
+- Knowledge graph (code + data + findings): `graphify-out/GRAPH_REPORT.md` and `graphify-out/graph.json` (211 nodes, 404 edges, 7 communities)
+- Human overview: `README.md`
+
+## Pipeline Scripts (run in order with `py` on Windows / `python3` on POSIX)
+1. `scripts/01_decode_and_audit_signals.py` -> `tables/signal_audit_inventory.csv`, `data/processed/audit_summary_details.json`
+2. `scripts/02_shm_oma_analysis.py` -> `tables/site_hvsr_peaks.csv`, `tables/oma_building_modal_summary.csv`, `tables/oma_ssi_efdd_damping.csv`, `tables/downtown_mode_shapes.csv`, `tables/coherence_bias_audit.csv`, `data/processed/shm_oma_detailed_results.json`
+3. `scripts/03_site_response_and_ssi.py` -> `tables/site_response_1d_summary.csv`, `tables/eql_depth_vsrock_sensitivity.csv`, `tables/soil_column_definitions.csv`, `tables/soil_structure_resonance_matrix.csv`, `data/processed/site_response_detailed.json`
+4. `scripts/04_generate_figures.py` -> `figures/Fig1..Fig5.png`
+5. `scripts/05_compile_q1_package.py` -> compiles `05_Final_Paper/*.{docx,pdf,tex}` (embeds `Fig1..Fig8` inline)
+6. `scripts/06_multievent_19eq_analysis.py` -> 19 events (108 3C records, 8 stations) -> `tables/multievent_19eq_records.csv`, `tables/multievent_19eq_ssr_stats.csv`, `tables/multievent_nonlinearity_summary.csv`, `data/processed/multievent_19eq_detailed.json`, `figures/Fig6_19Event_Basin_SSR_Nonlinearity_Duration.png`
+7. `scripts/07_eql_vs_19eq_validation.py` -> Vs +/-20% (18 runs), 19-event 1D EQL (`nfft=32768`), true 2/5/10% PSA -> `tables/eql_vs_pm20_sensitivity.csv`, `tables/eql_19eq_runs.csv`, `tables/eql_19eq_basin_factor_stats.csv`, `tables/true_multidamping_psa_ratios.csv`, `figures/Fig7_19Event_EQL_Validation_and_Vs_Sensitivity.png`
+8. `scripts/08_openamp_global_hvsr_law.py` -> OpenAmp v1.0 (1,742 sites) closed-form law, 67-prefecture LOPO CV, blind Kathmandu transfer -> `tables/openamp_global_cf_table.csv`, `tables/openamp_law_coefficients_and_cv.csv`, `tables/openamp_kathmandu_blind_transfer.csv`, `data/processed/openamp_law_summary.json`, `figures/Fig8_Global_OpenAmp_HVSR_Law_and_Kathmandu_Transfer.png`
+
+## Verified Key Numbers (Do Not Drift)
+- Archived entries audited: 163 (Survey2015 Tromino: 70; Survey2018 DataCube: 88; Report2015 Gorkha mainshock: 5)
+- Tromino 16 vs 32-bit gain divisor: 65,536x; GRILLA31 fit coherence >= 0.9992; vertical Z-SSR: 0.785-1.110
+- DataCube 1 vs 4.5 Hz ratio (0.30-0.50 Hz): 33.5-126.5x (median 67x, IQR 50-100x; SPREAD across 108 samples, NOT CI); RATNA gamma2_Z = 0.016 (< 0.024) at 0.25 Hz
+- Downtown 14F: Mode 1a 0.977-0.989 Hz EFDD / 0.971-0.978 SSI-COV (GRILLA31 NS bootstrap 0.986 Hz [0.980-0.999], HPB 2.37% [1.52-3.59%]); Mode 1b 1.090-1.100 EFDD / 1.029-1.050 SSI-COV (EW peak 1.001 Hz [0.989-1.015], HPB 3.16% [2.31-4.09%]); ENBW floor 1.26-1.29%; coherence <= 0.124 (unsigned amplitudes only)
+- Resonance compatibility R_T = T_bldg / T_site (Gallipoli/Mucciarelli screening band 0.75-1.33): deep <= 0.265 (P=0%); Downtown shallow DT_Point4_FF (1.4067 s) = 0.722 (fixed-site bootstrap 0.721 [0.712-0.725]; assumed CV=0.10: P=34.7%, rising to 71.5/83.9/91.0% at +10/+15/+20% lengthening)
+- Mw 7.8 mainshock corrected PSA GM vs Soil D (Z=ag=0.35g): THM 541.6 cm/s2 @ 4.0 s (3.30x NBC-D, 4.68x EC8-D; 2.12-4.86x over 10-2% damping); TVU 495.7 @ 3.0 s (1.625->1.62x NBC-D, 2.41x EC8-D; 1.23-2.01x over 10-2%); PTN 284.5 @ 4.0 s (1.73x / 2.46x); T<=2.0 s below both codes (crosses NBC-D at 2.46/3.18/3.28 s)
+- 1D EQL PI=30 matrix (120/240/340 m x 760/1000/1500 m/s): gamma_max = 0.206-0.543% (0.491% primary 120 m, 0.466% primary 340 m); PI=0 bound: gamma_max=1.788%, T_eq=4.681-4.965 s; raw DTPalace rho2=0.4 error: T_eq=9.638 s, 3.85-4.04x PSA collapse
+- Vs +/-20% (18 runs): PSA(3.0 s)=90.1-207.1 cm/s2 (2.4-5.5x below TVU); PSA(4.0 s)=95.0-200.6 cm/s2 (2.7-5.7x below THM); elongation 1.38-2.25x
+- 19-event Gorkha sequence (1 mainshock + 18 Shigefuji 2022 aftershocks, 108 3C records, 8 stations):
+  - TVU (n=19): SSR peak 20.9x @ 2.32 s -> 13.7x @ 2.42 s (Mw 7.3) -> 5.76x @ 3.20 s (Mw 7.8, -72%)
+  - PTN (n=19): 14.3x @ 3.02 s -> 7.80x @ 3.00 s -> 3.52x @ 3.86 s (-75%)
+  - THM (n=19): 13.0x @ 3.30 s -> 11.3x @ 3.58 s -> 6.64x @ 4.00 s (still rising, -49%)
+  - 0.2 s deamplification Mw 7.8/weak: TVU 0.288, PTN 0.379, THM 0.167 (1D EQL over-damps to 0.073)
+  - 1D EQL over-predicts softening: 2.00x vs 1.21-1.38x (Mw 7.8); median B(3.0 s)=3.31 TVU (sigma_ln=0.211), 4.03 PTN, 4.04 THM
+  - D5-95 duration ratio vs KTP (29.0 s): PTN 2.00x, BKT 1.71x, TVU 1.56x, THM 1.49x, PPR 1.29x, RNB 1.14x, KPN 1.06x
+- OpenAmp v1.0 universal law (CC BY 4.0, Zhu et al. 2021, 2025):
+  - M1: log10(c) = 0.2734 - 0.1633*x - 0.0721*x^2 - 0.0547*x^3 - 0.4231*log10(f0), x = clip(log10(f/f0), -1.5, 1.8)
+  - M2 (+ I_1D3D, log10(cs)): [0.1469, -0.08367, -0.06254, -0.05714, -0.3675, 0.3028, -0.07218, -0.1705]
+  - 67-prefecture LOPO CV: M1 R2(log10 A) 0.2966 -> 0.5322 (M2: 0.5537); deep-basin (f0<=0.5 Hz) RMSE -35.8% (0.4227->0.2715), bias -0.2699 -> -0.0435
+  - Blind zero-tuning Kathmandu Fourier transfer (0.2-10 Hz): ALL 7/7 stations improved; weak RMSE -32.4% to -48.3%, all 19/8 events RMSE -32.2% to -50.3%
+
+## Raw/External Data & Citations
+- `data/raw_selected/Survey2015`, `Survey2018`: NSET-OGS https://hdl.handle.net/20.500.14083/29864
+- `data/raw_selected/Report2015`: Gorkha Mw 7.8 mainshock (Takai et al. 2016; Bhattarai et al. 2015)
+- `data/external/shigefuji_2022`: 18 aftershocks, doi:10.1038/s41597-022-01634-6 / doi:10.6084/m9.figshare.19809052.v2
+- `data/external/openamp`: OpenAmp v1.0, CC BY 4.0, doi:10.25398/rd.northumbria.29649008 (Zhu et al. 2021, 2025)
+
+## Open Manual Items (Before Journal Submission)
+- Real author names, affiliations, corresponding email, CRediT statement, data permissions
+- Truthful AI-use disclosure (`[AUTHOR TO CONFIRM]` placeholder in `Revised_Manuscript_Final.md`)
+- Visual layout check of `05_Final_Paper/Full_Q1_Publishable_Manuscript.pdf`
+- Persistent Zenodo DOI release
+
+## Known Residual Limitations
+- Sequential floor records & low ambient coherence (gamma2 <= 0.124) -> unsigned mode shapes only
+- No structural/foundation drawings -> SSI lengthening scenario-based
+- Non-co-located soil columns in B(T); station soil classes at THM/TVU/PTN not borehole-verified here
+- THM E spectrum still rising at 4.0 s grid edge
+- Probabilistic R_T uses assumed CV=0.10 site-period spread pending window-level HVSR data
+- OpenAmp blind transfer residual bias (-0.06 to -0.20 log10) reflects Kathmandu's extreme upper-tail 2D/3D soft-clay amplification; margin KPN LP RMSE rises slightly (0.173->0.285)
+- `video/` ignored by `.gitignore`
