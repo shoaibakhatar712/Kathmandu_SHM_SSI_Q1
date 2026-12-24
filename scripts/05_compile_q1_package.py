@@ -62,7 +62,7 @@ FIG_SPECS: dict[str, tuple[Path, str, str]] = {
     "Fig4": (
         FIG_DIR / "Fig4_1D_EQL_SiteResponse_vs_Gorkha_and_Codes.png",
         "Figure 4.",
-        "*(a)* Uniformly Mitutoyo-corrected 5%-damped geometric-mean PSA at Gorkha strong-motion stations (KTP, PTN, THM, TVU) versus KTP-driven 1D EQL surface predictions (RATNA_BH2_120m, RATNA_BH2_Basin_340m, MotherHood_49m) and NBC 105:2020 / Eurocode 8 Type 1 Soil D ($Z = a_g = 0.35g$) elastic spectra, showing the unclipped EC8 peak (1,158.4 cm/s²) and 1.63–4.68x exceedance at 3–4 s. *(b1–b2)* Depth profiles of peak shear strain $\\gamma_{\\max}(z)$ and modulus reduction $G/G_{\\max}(z)$, contrasting realistic DTPalace density ($\\rho_2 = 2.0$ g/cm³) against the raw archive density sensitivity ($\\rho_2 = 0.4$ g/cm³, 156–326 m).",
+        "*(a)* Uniformly Mitutoyo-corrected 5%-damped geometric-mean PSA at Gorkha strong-motion stations (KTP, PTN, THM, TVU) versus KTP-driven 1D EQL surface predictions (RATNA_BH2_120m, RATNA_BH2_Basin_340m, MotherHood_49m) and NBC 105:2020 / Eurocode 8 Type 1 Soil D ($Z = a_g = 0.35g$) elastic spectra, showing the unclipped EC8 peak (1,158.4 cm/s²) and 1.62–4.68x exceedance at 3–4 s. *(b1–b2)* Depth profiles of peak shear strain $\\gamma_{\\max}(z)$ and modulus reduction $G/G_{\\max}(z)$, contrasting realistic DTPalace density ($\\rho_2 = 2.0$ g/cm³) against the raw archive density sensitivity ($\\rho_2 = 0.4$ g/cm³, 156–326 m).",
     ),
     "Fig5": (
         FIG_DIR / "Fig5_Soil_Structure_Resonance_Matrix.png",

@@ -65,3 +65,22 @@
 | 340 | 760 | N / E | 1.928 | 4.551 / 4.096 | 2.361 / 2.125 | 78.43 / 133.22 | 0.206 / 0.364 | 0.184 / 0.247 | 190.37 / 266.90 | 164.60 / 173.75 | 146.36 / 118.01 |
 | 340 | 1000 | N / E | 2.185 | 4.681 / 4.201 | 2.143 / 1.923 | 81.42 / 138.11 | 0.246 / 0.412 | 0.168 / 0.224 | 199.94 / 292.38 | 178.61 / 182.66 | 155.37 / 130.48 |
 | 340 | 1500 | N / E | 2.308 | 4.819 / 4.428 | 2.088 / 1.919 | 84.37 / 142.88 | 0.293 / 0.466 | 0.151 / 0.205 | 214.92 / 318.77 | 194.80 / 192.35 | 164.42 / 143.05 |
+
+---
+
+## Table S4: Literature Gap Positioning Against Prior Kathmandu and Methodological Studies
+
+| Study | Scope / Method | Key Reported Result | Gap Relative to This Study | What This Study Adds |
+|---|---|---|---|---|
+| Nakamura (1989) [14] | Single-station microtremor HVSR | H/V approximates surface transfer peak $f_0$ | Assumes undistorted vertical component; not Kathmandu | Tests 1 vs. 4.5 Hz roll-off (33.5–126.5x spread at 0.30–0.50 Hz; $\gamma^2_Z = 0.016$ at 0.25 Hz) |
+| Brincker et al. (2001) [19, 25] | Output-only FDD and EFDD damping | SVD separates close modes beyond raw DFT | Does not bound ENBW HPB floor or compare SSI-COV on low-coherence floors | Joint FDD/EFDD/SSI-COV with 1.26–1.29% ENBW floor and $\gamma^2$ phase limits |
+| Paudyal et al. (2012–2013) [11–13] | 172 microtremor HVSR sites | Valley periods 0.11–2.05 s; basement map | Soil-only, pre-Gorkha, short-period sensors | Separates shallow $R_T = 0.722$ from deep-basin $R_T \le 0.265$ with bandwidth limits |
+| Galetzka et al. (2015) [2] | 5 Hz GPS + InSAR slip inversion | Whole-basin 4–5 s resonance during Gorkha | Geodetic/basin scale; no building OMA or code benchmark | Connects 3–4 s spectra to building $R_T$, 1D EQL $B(T)$, and NBC/EC8 shape mismatch |
+| Takai et al. (2016) [1] | 4 strong-motion stations (KTP, PTN, THM, TVU) | Long-period amplification (~10) in basin | No ambient-archive audit or 1D EQL/code shape matrix | Uniform Mitutoyo deconvolution, 18-run EQL matrix, $B(T)$ up to 3.23, and $S(T)$ comparison |
+| Yu et al. (2017) [9] | Post-Gorkha ambient + lidar + FE (18F RC) | Close modes near 0.6 Hz; apparent damping 5.1% (Setup 1), 7.5% (Setup 2) | Single FE-centered building; no soil $R_T$ or ENBW/sensor audit | Multi-building (2F/7F/14F) non-FE OMA, ENBW floor, separate NS/EW bootstrap CIs |
+| Gautam (2018) [10] | Ambient vibration in Kathmandu RC frames | Representative post-Gorkha building periods | Building-only; not linked to sensor audit, EQL, or code shape | Integrates building modes into audited shallow/deep $R_T$ and code-benchmarking chain |
+| Sandron et al. (2019) [7] | NSET–OGS 2015 Lalitpur HVSR + ReMi | Lower basin $f_0$ than prior surveys | Ground-focused source archive; mixed-epoch scaling/OMA unaudited | Audits 163 entries; verifies 65,536x bit scaling ($\gamma^2 \ge 0.9992$) and building modes |
+| Gilder et al. (2020) [16] | SAFER/GEO-591 geotechnical database | Harmonized borehole/$V_s$ data; sparse deep $V_s$ | No vibration audit, OMA, or site-response benchmark | Uses stratigraphy in 1D EQL sensitivity matrix and flags $\rho_2 = 0.4$ g/cm³ archive error |
+| Pettenati et al. (2023) [8] | NSET–OGS 2015+2018 basin HVSR/arrays | Preliminary basin structure and period map | Qualitative soil scope; no building OMA, $R_T$, or code ratios | Adds engineering layer: OMA, damping reconciliation, $R_T$, $B(T)$, and 1.62–4.68x shape audit |
+
+*Note on Uncertainty & Rounding:* Independent component window bootstrapping (Downtown 12F `GRILLA31`, 18 × 60 s Hann windows, 2,000 resamples, seed `20261224`, NS and EW resampled separately without pooling correlated channels) yields NS $f = 0.986$ Hz (95% CI: 0.980–0.999 Hz; HPB 2.37% [1.52–3.59%]) and EW $f = 1.001$ Hz (95% CI: 0.989–1.015 Hz; HPB 3.16% [2.31–4.09%]). Exact processed TVU/NBC-D ratio at 3.0 s is `1.625` (`495.71 / 305.10 = 1.6247`), reported consistently as `1.62x` across the revised manuscript.
